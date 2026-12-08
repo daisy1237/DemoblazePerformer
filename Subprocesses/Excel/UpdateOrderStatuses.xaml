@@ -1,0 +1,500 @@
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" mc:Ignorable="sap sap2010" x:Class="UpdateOrderStatuses">
+  <x:Members>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))"/>
+    <x:Property Name="in_itemsDt" Type="InArgument(sd:DataTable)"/>
+    <x:Property Name="in_expectedStatus" Type="InArgument(x:String)"/>
+    <x:Property Name="in_targetStatus" Type="InArgument(x:String)"/>
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null/>
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>UpdateOrderStatuses_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="UpdateOrderStatuses" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable Name="inputFilePath" x:TypeArguments="x:String"/>
+      <Variable Name="temporaryFilePath" x:TypeArguments="x:String"/>
+      <Variable Name="inputDt" x:TypeArguments="sd:DataTable"/>
+      <Variable Name="expectedColumns" x:TypeArguments="s:String[]"/>
+      <Variable Name="referenceColumn" x:TypeArguments="x:String"/>
+      <Variable Name="statusColumn" x:TypeArguments="x:String"/>
+      <Variable Name="orderReference" x:TypeArguments="x:String"/>
+      <Variable Name="matchingRows" x:TypeArguments="sd:DataRow[]"/>
+      <Variable Name="existingReferences" x:TypeArguments="scg:HashSet(x:String)"/>
+      <Variable Name="updateReferences" x:TypeArguments="scg:HashSet(x:String)"/>
+      <Variable Name="referenceAdded" x:TypeArguments="x:Boolean"/>
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage Level="Info" Message="[&quot;Order status update workflow started.&quot;]" DisplayName="Log Message - Workflow started" sap2010:WorkflowViewState.IdRef="LogMessage_1"/>
+    <If Condition="[in_Config Is Nothing OrElse in_itemsDt Is Nothing OrElse String.IsNullOrWhiteSpace(in_expectedStatus) OrElse String.IsNullOrWhiteSpace(in_targetStatus)]" DisplayName="If - Invalid update arguments" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Then - Invalid update arguments" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Throw Exception="[New ArgumentException(&quot;Order status update arguments are incomplete.&quot;)]" DisplayName="Throw - Invalid update arguments" sap2010:WorkflowViewState.IdRef="Throw_1"/>
+        </Sequence>
+      </If.Then>
+    </If>
+    <If Condition="[in_itemsDt.Rows.Count &gt; 0]" DisplayName="If - Items to update exist" sap2010:WorkflowViewState.IdRef="If_2">
+      <If.Then>
+        <Sequence DisplayName="Then - Items to update exist" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign DisplayName="Assign - Get input file path" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[inputFilePath]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), in_Config("InputFolderName").ToString, in_Config("InputFileName").ToString)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign - Get reference column" sap2010:WorkflowViewState.IdRef="Assign_2">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[referenceColumn]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[in_Config("ReferenceColumn").ToString]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign - Get status column" sap2010:WorkflowViewState.IdRef="Assign_3">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[statusColumn]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[in_Config("StatusColumn").ToString]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <If Condition="[Not System.IO.File.Exists(inputFilePath)]" DisplayName="If - Input file does not exist" sap2010:WorkflowViewState.IdRef="If_3">
+            <If.Then>
+              <Sequence DisplayName="Then - Input file does not exist" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Throw Exception="[New System.IO.FileNotFoundException(&quot;The validated orders file was not found.&quot;, inputFilePath)]" DisplayName="Throw - Input file not found" sap2010:WorkflowViewState.IdRef="Throw_2"/>
+              </Sequence>
+            </If.Then>
+          </If>
+          <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[inputDt]" SheetName="[in_Config(&quot;InputSheetName&quot;).ToString]" WorkbookPath="[inputFilePath]" DisplayName="Read Range Workbook - Validated orders" sap2010:WorkflowViewState.IdRef="ReadRange_1"/>
+          <Assign DisplayName="Assign - Get expected columns" sap2010:WorkflowViewState.IdRef="Assign_4">
+            <Assign.To>
+              <OutArgument x:TypeArguments="s:String[]">[expectedColumns]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="s:String[]">[in_Config("RequiredColumns").ToString.Split(","c).Select(Function(columnName) columnName.Trim()).ToArray()]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <If Condition="[inputDt Is Nothing OrElse inputDt.Columns.Count &lt;&gt; expectedColumns.Length OrElse Not expectedColumns.All(Function(columnName) inputDt.Columns.Contains(columnName)) OrElse Not inputDt.Columns.Contains(referenceColumn) OrElse Not inputDt.Columns.Contains(statusColumn)]" DisplayName="If - Input file has invalid structure" sap2010:WorkflowViewState.IdRef="If_4">
+            <If.Then>
+              <Sequence DisplayName="Then - Input file has invalid structure" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Throw Exception="[New InvalidOperationException(&quot;The validated orders file has an invalid structure.&quot;)]" DisplayName="Throw - Invalid input file structure" sap2010:WorkflowViewState.IdRef="Throw_3"/>
+              </Sequence>
+            </If.Then>
+          </If>
+          <If Condition="[Not in_itemsDt.Columns.Contains(referenceColumn)]" DisplayName="If - Update table has no reference column" sap2010:WorkflowViewState.IdRef="If_5">
+            <If.Then>
+              <Sequence DisplayName="Then - Update table has no reference column" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Throw Exception="[New InvalidOperationException(&quot;The update table does not contain the reference column.&quot;)]" DisplayName="Throw - Missing reference column" sap2010:WorkflowViewState.IdRef="Throw_4"/>
+              </Sequence>
+            </If.Then>
+          </If>
+          <Assign DisplayName="Assign - Initialize existing references" sap2010:WorkflowViewState.IdRef="Assign_5">
+            <Assign.To>
+              <OutArgument x:TypeArguments="scg:HashSet(x:String)">[existingReferences]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="scg:HashSet(x:String)">[New HashSet(Of String)(StringComparer.Ordinal)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[inputDt]" DisplayName="For Each Row in Data Table - Validate existing order references" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+            <ui:ForEachRow.Body>
+              <ActivityAction x:TypeArguments="sd:DataRow">
+                <ActivityAction.Argument>
+                  <DelegateInArgument Name="existingRow" x:TypeArguments="sd:DataRow"/>
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Sequence - Validate existing order references" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Assign DisplayName="Assign - Get existing order reference" sap2010:WorkflowViewState.IdRef="Assign_6">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[orderReference]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[existingRow(referenceColumn).ToString]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <If Condition="[String.IsNullOrWhiteSpace(orderReference) OrElse String.IsNullOrWhiteSpace(existingRow(statusColumn).ToString)]" DisplayName="If - Existing order metadata is invalid" sap2010:WorkflowViewState.IdRef="If_6">
+                    <If.Then>
+                      <Sequence DisplayName="Then - Existing order metadata is invalid" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Throw Exception="[New InvalidOperationException(&quot;An existing order has a missing reference or status.&quot;)]" DisplayName="Throw - Missing order reference or status" sap2010:WorkflowViewState.IdRef="Throw_5"/>
+                      </Sequence>
+                    </If.Then>
+                  </If>
+                  <Assign DisplayName="Assign - Register existing order reference" sap2010:WorkflowViewState.IdRef="Assign_7">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Boolean">[referenceAdded]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Boolean">[existingReferences.Add(orderReference)]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <If Condition="[Not referenceAdded]" DisplayName="If - Duplicate existing reference found" sap2010:WorkflowViewState.IdRef="If_7">
+                    <If.Then>
+                      <Sequence DisplayName="Then - Duplicate existing reference found" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Throw Exception="[New InvalidOperationException(String.Format(&quot;Duplicate reference found in the validated orders file: {0}.&quot;, orderReference))]" DisplayName="Throw - Duplicate existing order reference" sap2010:WorkflowViewState.IdRef="Throw_6"/>
+                      </Sequence>
+                    </If.Then>
+                  </If>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEachRow.Body>
+          </ui:ForEachRow>
+          <Assign DisplayName="Assign - Initialize update references" sap2010:WorkflowViewState.IdRef="Assign_8">
+            <Assign.To>
+              <OutArgument x:TypeArguments="scg:HashSet(x:String)">[updateReferences]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="scg:HashSet(x:String)">[New HashSet(Of String)(StringComparer.Ordinal)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[in_itemsDt]" DisplayName="For Each Row in Data Table - Update order statuses" sap2010:WorkflowViewState.IdRef="ForEachRow_2">
+            <ui:ForEachRow.Body>
+              <ActivityAction x:TypeArguments="sd:DataRow">
+                <ActivityAction.Argument>
+                  <DelegateInArgument Name="currentRow" x:TypeArguments="sd:DataRow"/>
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Sequence - Update order statuses" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Assign DisplayName="Assign - Get order reference" sap2010:WorkflowViewState.IdRef="Assign_9">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[orderReference]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[currentRow(referenceColumn).ToString]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <If Condition="[String.IsNullOrWhiteSpace(orderReference)]" DisplayName="If - Update reference is missing" sap2010:WorkflowViewState.IdRef="If_8">
+                    <If.Then>
+                      <Sequence DisplayName="Then - Update reference is missing" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Throw Exception="[New InvalidOperationException(&quot;An order to update has a missing reference.&quot;)]" DisplayName="Throw - Missing update reference" sap2010:WorkflowViewState.IdRef="Throw_7"/>
+                      </Sequence>
+                    </If.Then>
+                  </If>
+                  <Assign DisplayName="Assign - Register update reference" sap2010:WorkflowViewState.IdRef="Assign_10">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Boolean">[referenceAdded]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Boolean">[updateReferences.Add(orderReference)]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <If Condition="[Not referenceAdded]" DisplayName="If - Duplicate update reference found" sap2010:WorkflowViewState.IdRef="If_9">
+                    <If.Then>
+                      <Sequence DisplayName="Then - Duplicate update reference found" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Throw Exception="[New InvalidOperationException(String.Format(&quot;Duplicate reference found in the update table: {0}.&quot;, orderReference))]" DisplayName="Throw - Duplicate update reference" sap2010:WorkflowViewState.IdRef="Throw_8"/>
+                      </Sequence>
+                    </If.Then>
+                  </If>
+                  <Assign DisplayName="Assign - Find matching order" sap2010:WorkflowViewState.IdRef="Assign_11">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="sd:DataRow[]">[matchingRows]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="sd:DataRow[]">[inputDt.AsEnumerable().Where(Function(row) row(referenceColumn).ToString.Equals(orderReference, StringComparison.Ordinal)).ToArray()]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <If Condition="[matchingRows.Length &lt;&gt; 1]" DisplayName="If - Order reference is not unique" sap2010:WorkflowViewState.IdRef="If_10">
+                    <If.Then>
+                      <Sequence DisplayName="Then - Order reference is not unique" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Throw Exception="[New InvalidOperationException(String.Format(&quot;Expected exactly one order with reference {0}.&quot;, orderReference))]" DisplayName="Throw - Invalid order reference" sap2010:WorkflowViewState.IdRef="Throw_9"/>
+                      </Sequence>
+                    </If.Then>
+                  </If>
+                  <If Condition="[Not matchingRows(0)(statusColumn).ToString.Trim().Equals(in_expectedStatus, StringComparison.OrdinalIgnoreCase)]" DisplayName="If - Existing order status is unexpected" sap2010:WorkflowViewState.IdRef="If_11">
+                    <If.Then>
+                      <Sequence DisplayName="Then - Existing order status is unexpected" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Throw Exception="[New InvalidOperationException(String.Format(&quot;Unexpected status for order reference {0}. Expected: {1}. Found: {2}.&quot;, orderReference, in_expectedStatus, matchingRows(0)(statusColumn).ToString))]" DisplayName="Throw - Unexpected order status" sap2010:WorkflowViewState.IdRef="Throw_10"/>
+                      </Sequence>
+                    </If.Then>
+                  </If>
+                  <Assign DisplayName="Assign - Update order status" sap2010:WorkflowViewState.IdRef="Assign_12">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[matchingRows(0)(statusColumn)]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[in_targetStatus]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEachRow.Body>
+          </ui:ForEachRow>
+          <Assign DisplayName="Assign - Generate temporary file path" sap2010:WorkflowViewState.IdRef="Assign_13">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[temporaryFilePath]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(System.IO.Path.GetDirectoryName(inputFilePath), String.Format("{0}_{1}{2}", System.IO.Path.GetFileNameWithoutExtension(inputFilePath), Guid.NewGuid().ToString("N"), System.IO.Path.GetExtension(inputFilePath)))]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <TryCatch DisplayName="Try Catch - Save updated orders" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+            <TryCatch.Try>
+              <Sequence DisplayName="Sequence - Save updated orders" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:WriteRange AddHeaders="True" DataTable="[inputDt]" SheetName="[in_Config(&quot;InputSheetName&quot;).ToString]" StartingCell="A1" WorkbookPath="[temporaryFilePath]" DisplayName="Write Range Workbook - Updated orders" sap2010:WorkflowViewState.IdRef="WriteRange_1"/>
+                <InvokeMethod MethodName="Replace" TargetType="si:File" DisplayName="Invoke Method - Replace existing input file" sap2010:WorkflowViewState.IdRef="InvokeMethod_1">
+                  <InArgument x:TypeArguments="x:String">
+                    <VisualBasicValue x:TypeArguments="x:String" ExpressionText="temporaryFilePath"/>
+                  </InArgument>
+                  <InArgument x:TypeArguments="x:String">
+                    <VisualBasicValue x:TypeArguments="x:String" ExpressionText="inputFilePath"/>
+                  </InArgument>
+                  <InArgument x:TypeArguments="x:String">
+                    <VisualBasicValue x:TypeArguments="x:String" ExpressionText="CType(Nothing, String)"/>
+                  </InArgument>
+                </InvokeMethod>
+              </Sequence>
+            </TryCatch.Try>
+            <TryCatch.Catches>
+              <Catch x:TypeArguments="s:Exception">
+                <ActivityAction x:TypeArguments="s:Exception">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument Name="saveException" x:TypeArguments="s:Exception"/>
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Sequence - Handle save failure" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:LogMessage Level="Error" Message="[String.Format(&quot;Order status update could not be saved: {0}&quot;, saveException.Message)]" DisplayName="Log Message - Save failed" sap2010:WorkflowViewState.IdRef="LogMessage_2"/>
+                    <TryCatch DisplayName="Try Catch - Clean temporary file" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+                      <TryCatch.Try>
+                        <Sequence DisplayName="Sequence - Clean temporary file" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <If Condition="[System.IO.File.Exists(temporaryFilePath)]" DisplayName="If - Temporary file exists" sap2010:WorkflowViewState.IdRef="If_12">
+                            <If.Then>
+                              <Sequence DisplayName="Then - Temporary file exists" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <InvokeMethod MethodName="Delete" TargetType="si:File" DisplayName="Invoke Method - Delete temporary file" sap2010:WorkflowViewState.IdRef="InvokeMethod_2">
+                                  <InArgument x:TypeArguments="x:String">
+                                    <VisualBasicValue x:TypeArguments="x:String" ExpressionText="temporaryFilePath"/>
+                                  </InArgument>
+                                </InvokeMethod>
+                              </Sequence>
+                            </If.Then>
+                          </If>
+                        </Sequence>
+                      </TryCatch.Try>
+                      <TryCatch.Catches>
+                        <Catch x:TypeArguments="s:Exception">
+                          <ActivityAction x:TypeArguments="s:Exception">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument Name="cleanupException" x:TypeArguments="s:Exception"/>
+                            </ActivityAction.Argument>
+                            <Sequence DisplayName="Sequence - Log cleanup failure" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:LogMessage Level="Warn" Message="[String.Format(&quot;Temporary order file cleanup failed: {0}&quot;, cleanupException.Message)]" DisplayName="Log Message - Temporary cleanup failed" sap2010:WorkflowViewState.IdRef="LogMessage_3"/>
+                            </Sequence>
+                          </ActivityAction>
+                        </Catch>
+                      </TryCatch.Catches>
+                    </TryCatch>
+                    <Rethrow DisplayName="Rethrow - Order status save failure" sap2010:WorkflowViewState.IdRef="Rethrow_1"/>
+                  </Sequence>
+                </ActivityAction>
+              </Catch>
+            </TryCatch.Catches>
+          </TryCatch>
+          <ui:LogMessage Level="Info" Message="[String.Format(&quot;Updated {0} order statuses from {1} to {2}.&quot;, in_itemsDt.Rows.Count, in_expectedStatus, in_targetStatus)]" DisplayName="Log Message - Updated order statuses" sap2010:WorkflowViewState.IdRef="LogMessage_4"/>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else - No items to update" sap2010:WorkflowViewState.IdRef="Sequence_20">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:LogMessage Level="Info" Message="[&quot;No order statuses to update. Input file unchanged.&quot;]" DisplayName="Log Message - No items to update" sap2010:WorkflowViewState.IdRef="LogMessage_5"/>
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:LogMessage Level="Info" Message="[&quot;Order status update workflow completed.&quot;]" DisplayName="Log Message - Workflow completed" sap2010:WorkflowViewState.IdRef="LogMessage_6"/>
+  </Sequence>
+</Activity>

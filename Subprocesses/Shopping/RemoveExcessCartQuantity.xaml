@@ -1,0 +1,1082 @@
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" mc:Ignorable="sap sap2010" x:Class="RemoveExcessCartQuantity">
+  <x:Members>
+    <x:Property Name="in_productName" Type="InArgument(x:String)"/>
+    <x:Property Name="in_expectedQuantity" Type="InArgument(x:Int32)"/>
+    <x:Property Name="io_browser" Type="InOutArgument(ui:Browser)"/>
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null/>
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>GetCartQuantity_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>UiPath.Shared.Telemetry</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.Activities.Contracts</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Credentials.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="RemoveExcessCartQuantity" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Boolean" Name="cartPageLoaded"/>
+      <Variable x:TypeArguments="scg:IEnumerable(ui:UiElement)" Name="cartRows"/>
+      <Variable x:TypeArguments="scg:IEnumerable(ui:UiElement)" Name="rowCells"/>
+      <Variable x:TypeArguments="x:Int32" Name="rowCount"/>
+      <Variable x:TypeArguments="x:Int32" Name="matchingQuantity"/>
+      <Variable x:TypeArguments="x:String" Name="rowTitle"/>
+      <Variable x:TypeArguments="x:Decimal" Name="rowPrice"/>
+      <Variable x:TypeArguments="x:Decimal" Name="cartPriceSum"/>
+      <Variable x:TypeArguments="x:String" Name="cartTotalText"/>
+      <Variable x:TypeArguments="x:Decimal" Name="displayedTotal"/>
+      <Variable x:TypeArguments="scg:List(x:String)" Name="snapshotItems"/>
+      <Variable x:TypeArguments="x:String" Name="snapshotSignature"/>
+      <Variable x:TypeArguments="x:String" Name="lastSignature"/>
+      <Variable x:TypeArguments="x:Int32" Name="stableSamples" Default="[0]"/>
+      <Variable x:TypeArguments="x:Boolean" Name="cartConsistent" Default="[False]"/>
+      <Variable Name="selectedRow" x:TypeArguments="ui:UiElement"/>
+      <Variable Name="selectedDeleteLink" x:TypeArguments="ui:UiElement"/>
+      <Variable Name="deleteLinks" x:TypeArguments="scg:IEnumerable(ui:UiElement)"/>
+      <Variable Name="selectedItemIndex" x:TypeArguments="x:Int32"/>
+      <Variable Name="selectedUnitPrice" x:TypeArguments="x:Decimal"/>
+      <Variable Name="previousCartQuantity" x:TypeArguments="x:Int32"/>
+      <Variable Name="previousRowCount" x:TypeArguments="x:Int32"/>
+      <Variable Name="expectedTotal" x:TypeArguments="x:Decimal"/>
+      <Variable Name="expectedSignature" x:TypeArguments="x:String"/>
+    </Sequence.Variables>
+    <If DisplayName="If - Invalid cleanup arguments" Condition="[String.IsNullOrWhiteSpace(in_productName) OrElse in_expectedQuantity &lt; 0 OrElse io_browser Is Nothing]" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Throw DisplayName="Throw - Invalid cleanup arguments" Exception="[New ArgumentException(&quot;Invalid arguments for cart quantity cleanup.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_1"/>
+      </If.Then>
+    </If>
+    <ui:LogMessage DisplayName="Log Message - Workflow started" Level="Info" Message="[String.Format(&quot;Removing excess cart units of {0}. Expected quantity: {1}.&quot;, in_productName, in_expectedQuantity)]" sap2010:WorkflowViewState.IdRef="LogMessage_1"/>
+    <ui:BrowserScope DisplayName="Attach Browser - Demoblaze" SearchScope="{x:Null}" Selector="{x:Null}" TimeoutMS="{x:Null}" Browser="[io_browser]" BrowserType="Chrome" UiBrowser="[io_browser]" sap2010:WorkflowViewState.IdRef="BrowserScope_1">
+      <ui:BrowserScope.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget"/>
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Sequence - Remove excess cart units" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <ui:RetryScope DisplayName="Retry Scope - Open cart only when necessary" ContinueOnError="False" NumberOfRetries="3" RetryInterval="00:00:01" sap2010:WorkflowViewState.IdRef="RetryScope_1">
+              <ui:RetryScope.ActivityBody>
+                <ActivityAction>
+                  <Sequence DisplayName="Sequence - Open cart only when necessary" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                    <ui:UiElementExists DisplayName="Element Exists - Cart table already open" Exists="[cartPageLoaded]" ContinueOnError="False" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
+                      <ui:UiElementExists.Target>
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="&lt;html app='chrome.exe' url='*demoblaze.com/cart.html*' /&gt;&lt;webctrl id='tbodyid' tag='TBODY' /&gt;" TimeoutMS="1000" WaitForReady="COMPLETE" Id="2fe7d6ec-e2ba-4492-8fe8-b3cc6e1ab9d5"/>
+                      </ui:UiElementExists.Target>
+                    </ui:UiElementExists>
+                    <If DisplayName="If - Cart page is not open" Condition="[Not cartPageLoaded]" sap2010:WorkflowViewState.IdRef="If_2">
+                      <If.Then>
+                        <Sequence DisplayName="Sequence - Open cart page" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                          <ui:Click DisplayName="Click - Cart button" AlterIfDisabled="True" ClickType="CLICK_SINGLE" ContinueOnError="False" KeyModifiers="None" MouseButton="BTN_LEFT" SimulateClick="False" SendWindowMessages="False" DelayBefore="0" DelayMS="0" sap2010:WorkflowViewState.IdRef="Click_1">
+                            <ui:Click.Target>
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="&lt;html app='chrome.exe' url='*demoblaze.com*' /&gt;&lt;webctrl tag='A' aaname='Cart' /&gt;" TimeoutMS="15000" WaitForReady="COMPLETE" Id="d699fe71-529f-46c5-9438-696b3eeeedbc"/>
+                            </ui:Click.Target>
+                          </ui:Click>
+                          <ui:UiElementExists DisplayName="Element Exists - Cart page loaded" Exists="[cartPageLoaded]" ContinueOnError="False" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
+                            <ui:UiElementExists.Target>
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="&lt;html app='chrome.exe' url='*demoblaze.com/cart.html*' /&gt;&lt;webctrl id='tbodyid' tag='TBODY' /&gt;" TimeoutMS="15000" WaitForReady="COMPLETE" Id="56109d30-b556-4916-a8a5-a123f85473f6"/>
+                            </ui:UiElementExists.Target>
+                          </ui:UiElementExists>
+                        </Sequence>
+                      </If.Then>
+                    </If>
+                  </Sequence>
+                </ActivityAction>
+              </ui:RetryScope.ActivityBody>
+              <ui:RetryScope.Condition>
+                <ActivityFunc x:TypeArguments="x:Boolean">
+                  <ui:CheckTrue DisplayName="Check True - Open cart only when necessary" Expression="[cartPageLoaded]" ErrorMessage="[&quot;The cart page could not be opened.&quot;]" sap2010:WorkflowViewState.IdRef="CheckTrue_1"/>
+                </ActivityFunc>
+              </ui:RetryScope.Condition>
+            </ui:RetryScope>
+            <Assign DisplayName="Assign - Initialize stable observation count" sap2010:WorkflowViewState.IdRef="Assign_1">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Assign - Initialize previous snapshot signature" sap2010:WorkflowViewState.IdRef="Assign_2">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[lastSignature]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[Nothing]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:RetryScope DisplayName="Retry Scope - Verify initial cart and locate matching row" ContinueOnError="False" NumberOfRetries="12" RetryInterval="00:00:01" sap2010:WorkflowViewState.IdRef="RetryScope_2">
+              <ui:RetryScope.ActivityBody>
+                <ActivityAction>
+                  <Sequence DisplayName="Sequence - Confirm stable cart contents" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                    <TryCatch DisplayName="Try Catch - Read cart snapshot" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                      <TryCatch.Try>
+                        <Sequence DisplayName="Sequence - Read fresh cart snapshot" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                          <Assign DisplayName="Assign - Reset selected product row" sap2010:WorkflowViewState.IdRef="Assign_3">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="ui:UiElement">[selectedRow]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="ui:UiElement">[Nothing]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <Assign DisplayName="Assign - Reset selected delete link" sap2010:WorkflowViewState.IdRef="Assign_4">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="ui:UiElement">[selectedDeleteLink]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="ui:UiElement">[Nothing]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <Assign DisplayName="Assign - Reset delete link collection" sap2010:WorkflowViewState.IdRef="Assign_5">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="scg:IEnumerable(ui:UiElement)">[deleteLinks]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="scg:IEnumerable(ui:UiElement)">[Nothing]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <Assign DisplayName="Assign - Reset selected item index" sap2010:WorkflowViewState.IdRef="Assign_6">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:Int32">[selectedItemIndex]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:Int32">[-1]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <Assign DisplayName="Assign - Reset selected unit price" sap2010:WorkflowViewState.IdRef="Assign_7">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:Decimal">[selectedUnitPrice]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:Decimal">[0D]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <Assign DisplayName="Assign - Reset cart consistency" sap2010:WorkflowViewState.IdRef="Assign_8">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:Boolean">[cartConsistent]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <Assign DisplayName="Assign - Reset cart rows" sap2010:WorkflowViewState.IdRef="Assign_9">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="scg:IEnumerable(ui:UiElement)">[cartRows]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="scg:IEnumerable(ui:UiElement)">[Nothing]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <Assign DisplayName="Assign - Reset matching quantity" sap2010:WorkflowViewState.IdRef="Assign_10">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:Int32">[matchingQuantity]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <Assign DisplayName="Assign - Reset cart price sum" sap2010:WorkflowViewState.IdRef="Assign_11">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:Decimal">[cartPriceSum]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:Decimal">[0D]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <Assign DisplayName="Assign - Reset displayed total" sap2010:WorkflowViewState.IdRef="Assign_12">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:Decimal">[displayedTotal]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:Decimal">[-1D]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <Assign DisplayName="Assign - Reset snapshot items" sap2010:WorkflowViewState.IdRef="Assign_13">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="scg:List(x:String)">[snapshotItems]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="scg:List(x:String)">[New List(Of String)()]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <Assign DisplayName="Assign - Reset total text" sap2010:WorkflowViewState.IdRef="Assign_14">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[cartTotalText]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">[Nothing]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <ui:FindChildren DisplayName="Find Children - Current cart rows" Children="[cartRows]" Filter="&lt;webctrl tag='TR' /&gt;" Scope="FIND_DESCENDANTS" ContinueOnError="False" sap2010:WorkflowViewState.IdRef="FindChildren_1">
+                            <ui:FindChildren.Target>
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="&lt;html app='chrome.exe' url='*demoblaze.com/cart.html*' /&gt;&lt;webctrl id='tbodyid' tag='TBODY' /&gt;" TimeoutMS="5000" WaitForReady="COMPLETE" Id="d67bde9e-3746-4835-ab51-81f8b23def39"/>
+                            </ui:FindChildren.Target>
+                          </ui:FindChildren>
+                          <If DisplayName="If - Cart rows could not be retrieved" Condition="[cartRows Is Nothing]" sap2010:WorkflowViewState.IdRef="If_3">
+                            <If.Then>
+                              <Throw DisplayName="Throw - Cart rows unavailable" Exception="[New SystemException(&quot;The cart row collection is unavailable.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_2"/>
+                            </If.Then>
+                          </If>
+                          <Assign DisplayName="Assign - Count current cart rows" sap2010:WorkflowViewState.IdRef="Assign_15">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:Int32">[rowCount]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:Int32">[cartRows.Count()]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <ui:ForEach DisplayName="For Each - Read current cart row" CurrentIndex="{x:Null}" Values="[cartRows]" x:TypeArguments="ui:UiElement" sap2010:WorkflowViewState.IdRef="ForEach_1">
+                            <ui:ForEach.Body>
+                              <ActivityAction x:TypeArguments="ui:UiElement">
+                                <ActivityAction.Argument>
+                                  <DelegateInArgument x:TypeArguments="ui:UiElement" Name="cartRow"/>
+                                </ActivityAction.Argument>
+                                <Sequence DisplayName="Sequence - Read product name and price" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                                  <Assign DisplayName="Assign - Reset row cells" sap2010:WorkflowViewState.IdRef="Assign_16">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="scg:IEnumerable(ui:UiElement)">[rowCells]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="scg:IEnumerable(ui:UiElement)">[Nothing]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                  <ui:FindChildren DisplayName="Find Children - Cells in current cart row" Children="[rowCells]" Filter="&lt;webctrl tag='TD' /&gt;" Scope="FIND_DESCENDANTS" ContinueOnError="False" sap2010:WorkflowViewState.IdRef="FindChildren_2">
+                                    <ui:FindChildren.Target>
+                                      <ui:Target ClippingRegion="{x:Null}" Element="[cartRow]" Selector="{x:Null}" TimeoutMS="5000" WaitForReady="COMPLETE" Id="faa13b7c-6d43-49eb-a5f9-dc7a93cb0053"/>
+                                    </ui:FindChildren.Target>
+                                  </ui:FindChildren>
+                                  <If DisplayName="If - Cart row is incomplete" Condition="[rowCells Is Nothing OrElse rowCells.Count() &lt;&gt; 4]" sap2010:WorkflowViewState.IdRef="If_4">
+                                    <If.Then>
+                                      <Throw DisplayName="Throw - Cart row is incomplete" Exception="[New SystemException(&quot;The cart row has not finished loading or its structure changed.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_3"/>
+                                    </If.Then>
+                                  </If>
+                                  <Assign DisplayName="Assign - Read product name" sap2010:WorkflowViewState.IdRef="Assign_17">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:String">[rowTitle]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:String">[Convert.ToString(rowCells.ElementAt(1).Get("innertext")).Trim()]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                  <Assign DisplayName="Assign - Read unit price" sap2010:WorkflowViewState.IdRef="Assign_18">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:Decimal">[rowPrice]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:Decimal">[Decimal.Parse(Convert.ToString(rowCells.ElementAt(2).Get("innertext")).Trim(), System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                  <If DisplayName="If - Product name or price is invalid" Condition="[String.IsNullOrWhiteSpace(rowTitle) OrElse rowPrice &lt;= 0D]" sap2010:WorkflowViewState.IdRef="If_5">
+                                    <If.Then>
+                                      <Throw DisplayName="Throw - Invalid cart product" Exception="[New SystemException(&quot;The cart contains an incomplete product name or price.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_4"/>
+                                    </If.Then>
+                                  </If>
+                                  <Assign DisplayName="Assign - Sum row prices" sap2010:WorkflowViewState.IdRef="Assign_19">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:Decimal">[cartPriceSum]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:Decimal">[cartPriceSum + rowPrice]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                  <Assign DisplayName="Assign - Append product to snapshot" sap2010:WorkflowViewState.IdRef="Assign_20">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="scg:List(x:String)">[snapshotItems]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="scg:List(x:String)">[snapshotItems.Concat(New String() {rowTitle.ToUpperInvariant().Length.ToString(System.Globalization.CultureInfo.InvariantCulture) &amp; ":" &amp; rowTitle.ToUpperInvariant() &amp; ":" &amp; rowPrice.ToString(System.Globalization.CultureInfo.InvariantCulture)}).ToList()]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                  <If DisplayName="If - Product name matches" Condition="[rowTitle.Equals(in_productName.Trim(), StringComparison.OrdinalIgnoreCase)]" sap2010:WorkflowViewState.IdRef="If_6">
+                                    <If.Then>
+                                      <Sequence DisplayName="Sequence - Count and select matching row" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                                        <Assign DisplayName="Assign - Increase matching quantity" sap2010:WorkflowViewState.IdRef="Assign_21">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:Int32">[matchingQuantity]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:Int32">[matchingQuantity + 1]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <If DisplayName="If - No matching row selected" Condition="[selectedRow Is Nothing]" sap2010:WorkflowViewState.IdRef="If_7">
+                                          <If.Then>
+                                            <Sequence DisplayName="Sequence - Remember current matching row" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                                              <Assign DisplayName="Assign - Select current matching row" sap2010:WorkflowViewState.IdRef="Assign_22">
+                                                <Assign.To>
+                                                  <OutArgument x:TypeArguments="ui:UiElement">[selectedRow]</OutArgument>
+                                                </Assign.To>
+                                                <Assign.Value>
+                                                  <InArgument x:TypeArguments="ui:UiElement">[cartRow]</InArgument>
+                                                </Assign.Value>
+                                              </Assign>
+                                              <Assign DisplayName="Assign - Remember selected item index" sap2010:WorkflowViewState.IdRef="Assign_23">
+                                                <Assign.To>
+                                                  <OutArgument x:TypeArguments="x:Int32">[selectedItemIndex]</OutArgument>
+                                                </Assign.To>
+                                                <Assign.Value>
+                                                  <InArgument x:TypeArguments="x:Int32">[snapshotItems.Count - 1]</InArgument>
+                                                </Assign.Value>
+                                              </Assign>
+                                              <Assign DisplayName="Assign - Remember selected unit price" sap2010:WorkflowViewState.IdRef="Assign_24">
+                                                <Assign.To>
+                                                  <OutArgument x:TypeArguments="x:Decimal">[selectedUnitPrice]</OutArgument>
+                                                </Assign.To>
+                                                <Assign.Value>
+                                                  <InArgument x:TypeArguments="x:Decimal">[rowPrice]</InArgument>
+                                                </Assign.Value>
+                                              </Assign>
+                                            </Sequence>
+                                          </If.Then>
+                                        </If>
+                                      </Sequence>
+                                    </If.Then>
+                                  </If>
+                                </Sequence>
+                              </ActivityAction>
+                            </ui:ForEach.Body>
+                          </ui:ForEach>
+                          <ui:GetValue DisplayName="Get Text - Displayed cart total" ContinueOnError="False" sap2010:WorkflowViewState.IdRef="GetValue_1">
+                            <ui:GetValue.Target>
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="&lt;html app='chrome.exe' url='*demoblaze.com/cart.html*' /&gt;&lt;webctrl id='totalp' tag='H3' /&gt;" TimeoutMS="5000" WaitForReady="COMPLETE" Id="b46504b9-ff5d-4673-b029-d27370389e7a"/>
+                            </ui:GetValue.Target>
+                            <ui:GetValue.Value>
+                              <OutArgument x:TypeArguments="x:String">[cartTotalText]</OutArgument>
+                            </ui:GetValue.Value>
+                          </ui:GetValue>
+                          <If DisplayName="If - Empty cart displays blank total" Condition="[rowCount = 0 AndAlso String.IsNullOrWhiteSpace(cartTotalText)]" sap2010:WorkflowViewState.IdRef="If_8">
+                            <If.Then>
+                              <Assign DisplayName="Assign - Normalize empty cart total" sap2010:WorkflowViewState.IdRef="Assign_25">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Decimal">[displayedTotal]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Decimal">[0D]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                            </If.Then>
+                            <If.Else>
+                              <Assign DisplayName="Assign - Parse displayed total" sap2010:WorkflowViewState.IdRef="Assign_26">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Decimal">[displayedTotal]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Decimal">[Decimal.Parse(cartTotalText.Trim(), System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                            </If.Else>
+                          </If>
+                          <Assign DisplayName="Assign - Validate current cart snapshot" sap2010:WorkflowViewState.IdRef="Assign_27">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:Boolean">[cartConsistent]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:Boolean">[rowCount = snapshotItems.Count AndAlso displayedTotal = cartPriceSum AndAlso (rowCount &gt; 0 OrElse displayedTotal = 0D)]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <Assign DisplayName="Assign - Build full cart signature" sap2010:WorkflowViewState.IdRef="Assign_28">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[snapshotSignature]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">[String.Join("|", snapshotItems.OrderBy(Function(item) item, StringComparer.Ordinal))]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <If DisplayName="If - Snapshot matches previous verified observation" Condition="[cartConsistent AndAlso String.Equals(snapshotSignature, lastSignature, StringComparison.Ordinal)]" sap2010:WorkflowViewState.IdRef="If_9">
+                            <If.Then>
+                              <Assign DisplayName="Assign - Increase stable observation count" sap2010:WorkflowViewState.IdRef="Assign_29">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Int32">[stableSamples + 1]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                            </If.Then>
+                            <If.Else>
+                              <Assign DisplayName="Assign - Start new stable observation count" sap2010:WorkflowViewState.IdRef="Assign_30">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Int32">[If(cartConsistent, 1, 0)]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                            </If.Else>
+                          </If>
+                          <Assign DisplayName="Assign - Save verified snapshot signature" sap2010:WorkflowViewState.IdRef="Assign_31">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[lastSignature]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">[If(cartConsistent, snapshotSignature, Nothing)]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <If DisplayName="If - Verified cart requires another deletion" Condition="[cartConsistent AndAlso stableSamples &gt;= If(matchingQuantity = 0, 5, 3) AndAlso matchingQuantity &gt; in_expectedQuantity]" sap2010:WorkflowViewState.IdRef="If_10">
+                            <If.Then>
+                              <Sequence DisplayName="Sequence - Locate delete link in verified row" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                                <If DisplayName="If - Matching row selection is invalid" Condition="[selectedRow Is Nothing OrElse selectedItemIndex &lt; 0 OrElse selectedItemIndex &gt;= snapshotItems.Count OrElse selectedUnitPrice &lt;= 0D]" sap2010:WorkflowViewState.IdRef="If_11">
+                                  <If.Then>
+                                    <Throw DisplayName="Throw - Matching row unavailable" Exception="[New SystemException(&quot;A matching product row could not be selected in the verified cart.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_5"/>
+                                  </If.Then>
+                                </If>
+                                <ui:FindChildren DisplayName="Find Children - Delete link in matching row" Children="[deleteLinks]" Filter="&lt;webctrl tag='A' aaname='Delete' /&gt;" Scope="FIND_DESCENDANTS" ContinueOnError="False" sap2010:WorkflowViewState.IdRef="FindChildren_3">
+                                  <ui:FindChildren.Target>
+                                    <ui:Target ClippingRegion="{x:Null}" Element="[selectedRow]" Selector="{x:Null}" TimeoutMS="5000" WaitForReady="COMPLETE"/>
+                                  </ui:FindChildren.Target>
+                                </ui:FindChildren>
+                                <If DisplayName="If - Delete link is unavailable or ambiguous" Condition="[deleteLinks Is Nothing OrElse deleteLinks.Count() &lt;&gt; 1]" sap2010:WorkflowViewState.IdRef="If_12">
+                                  <If.Then>
+                                    <Throw DisplayName="Throw - Delete link unavailable" Exception="[New SystemException(&quot;Could not uniquely identify Delete in the verified matching cart row.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_6"/>
+                                  </If.Then>
+                                </If>
+                                <Assign DisplayName="Assign - Select current delete link" sap2010:WorkflowViewState.IdRef="Assign_32">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="ui:UiElement">[selectedDeleteLink]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="ui:UiElement">[deleteLinks.First()]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                              </Sequence>
+                            </If.Then>
+                          </If>
+                        </Sequence>
+                      </TryCatch.Try>
+                      <TryCatch.Catches>
+                        <Catch x:TypeArguments="s:Exception">
+                          <ActivityAction x:TypeArguments="s:Exception">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument Name="readException" x:TypeArguments="s:Exception"/>
+                            </ActivityAction.Argument>
+                            <Sequence DisplayName="Sequence - Reset invalid observation" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                              <Assign DisplayName="Assign - Reset stable observation count" sap2010:WorkflowViewState.IdRef="Assign_33">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <Assign DisplayName="Assign - Clear previous signature" sap2010:WorkflowViewState.IdRef="Assign_34">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[lastSignature]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">[Nothing]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <Assign DisplayName="Assign - Mark observation invalid" sap2010:WorkflowViewState.IdRef="Assign_35">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Boolean">[cartConsistent]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <Rethrow DisplayName="Rethrow - Cart snapshot unavailable" sap2010:WorkflowViewState.IdRef="Rethrow_1"/>
+                            </Sequence>
+                          </ActivityAction>
+                        </Catch>
+                      </TryCatch.Catches>
+                    </TryCatch>
+                  </Sequence>
+                </ActivityAction>
+              </ui:RetryScope.ActivityBody>
+              <ui:RetryScope.Condition>
+                <ActivityFunc x:TypeArguments="x:Boolean">
+                  <ui:CheckTrue DisplayName="Check True - Stable initial cart confirmed" Expression="[cartConsistent AndAlso stableSamples &gt;= If(matchingQuantity = 0, 5, 3) AndAlso (matchingQuantity &lt;= in_expectedQuantity OrElse selectedDeleteLink IsNot Nothing)]" ErrorMessage="[String.Format(&quot;Could not obtain a stable initial cart snapshot for {0}.&quot;, in_productName)]" sap2010:WorkflowViewState.IdRef="CheckTrue_2"/>
+                </ActivityFunc>
+              </ui:RetryScope.Condition>
+            </ui:RetryScope>
+            <If DisplayName="If - Previously added products are missing" Condition="[matchingQuantity &lt; in_expectedQuantity]" sap2010:WorkflowViewState.IdRef="If_13">
+              <If.Then>
+                <Throw DisplayName="Throw - Previously added products are missing" Exception="[New SystemException(String.Format(&quot;Previously completed units of {0} are missing. Expected at least {1}, found {2}.&quot;, in_productName, in_expectedQuantity, matchingQuantity))]" sap2010:WorkflowViewState.IdRef="Throw_7"/>
+              </If.Then>
+            </If>
+            <ui:InterruptibleWhile DisplayName="While - Excess products exist" CurrentIndex="{x:Null}" Condition="[matchingQuantity &gt; in_expectedQuantity]" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
+              <ui:InterruptibleWhile.Body>
+                <Sequence DisplayName="Sequence - Remove exactly one excess unit" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                  <Assign DisplayName="Assign - Save verified product quantity" sap2010:WorkflowViewState.IdRef="Assign_36">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Int32">[previousCartQuantity]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Int32">[matchingQuantity]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Assign - Save verified cart row count" sap2010:WorkflowViewState.IdRef="Assign_37">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Int32">[previousRowCount]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Int32">[rowCount]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Assign - Calculate expected total after deletion" sap2010:WorkflowViewState.IdRef="Assign_38">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Decimal">[expectedTotal]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Decimal">[displayedTotal - selectedUnitPrice]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Assign - Calculate expected cart contents after deleting one row" sap2010:WorkflowViewState.IdRef="Assign_39">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[expectedSignature]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[String.Join("|", snapshotItems.Where(Function(item, itemIndex) itemIndex &lt;&gt; selectedItemIndex).OrderBy(Function(item) item, StringComparer.Ordinal))]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <TryCatch DisplayName="Try Catch - Delete one verified matching unit" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+                    <TryCatch.Try>
+                      <ui:Click DelayBefore="0" DelayMS="0" SendWindowMessages="False" AlterIfDisabled="True" ClickType="CLICK_SINGLE" ContinueOnError="False" DisplayName="Click - Delete one matching product" KeyModifiers="None" MouseButton="BTN_LEFT" SimulateClick="False" sap2010:WorkflowViewState.IdRef="Click_2">
+                        <ui:Click.CursorPosition>
+                          <ui:CursorPosition Position="Center">
+                            <ui:CursorPosition.OffsetX>
+                              <InArgument x:TypeArguments="x:Int32"/>
+                            </ui:CursorPosition.OffsetX>
+                            <ui:CursorPosition.OffsetY>
+                              <InArgument x:TypeArguments="x:Int32"/>
+                            </ui:CursorPosition.OffsetY>
+                          </ui:CursorPosition>
+                        </ui:Click.CursorPosition>
+                        <ui:Click.Target>
+                          <ui:Target ClippingRegion="{x:Null}" Element="[selectedDeleteLink]" Selector="{x:Null}" TimeoutMS="10000" WaitForReady="COMPLETE"/>
+                        </ui:Click.Target>
+                      </ui:Click>
+                    </TryCatch.Try>
+                    <TryCatch.Catches>
+                      <Catch x:TypeArguments="s:Exception">
+                        <ActivityAction x:TypeArguments="s:Exception">
+                          <ActivityAction.Argument>
+                            <DelegateInArgument Name="clickException" x:TypeArguments="s:Exception"/>
+                          </ActivityAction.Argument>
+                          <If DisplayName="If - Delete element became invalid" Condition="[TypeOf clickException Is UiPath.Core.InvalidUiElementException]" sap2010:WorkflowViewState.IdRef="If_14">
+                            <If.Then>
+                              <ui:LogMessage DisplayName="Log Message - Delete result requires verification" Level="Warn" Message="[String.Format(&quot;Delete target became invalid for {0}. Verifying cart before any further action.&quot;, in_productName)]" sap2010:WorkflowViewState.IdRef="LogMessage_2"/>
+                            </If.Then>
+                            <If.Else>
+                              <Rethrow DisplayName="Rethrow - Unexpected deletion error" sap2010:WorkflowViewState.IdRef="Rethrow_2"/>
+                            </If.Else>
+                          </If>
+                        </ActivityAction>
+                      </Catch>
+                    </TryCatch.Catches>
+                  </TryCatch>
+                  <Assign DisplayName="Assign - Reset observation count after click" sap2010:WorkflowViewState.IdRef="Assign_40">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Assign - Reset previous signature after click" sap2010:WorkflowViewState.IdRef="Assign_41">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[lastSignature]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[Nothing]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <ui:RetryScope DisplayName="Retry Scope - Verify exact cart deletion" ContinueOnError="False" NumberOfRetries="12" RetryInterval="00:00:01" sap2010:WorkflowViewState.IdRef="RetryScope_3">
+                    <ui:RetryScope.ActivityBody>
+                      <ActivityAction>
+                        <Sequence DisplayName="Sequence - Confirm stable cart contents" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                          <TryCatch DisplayName="Try Catch - Read cart snapshot" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+                            <TryCatch.Try>
+                              <Sequence DisplayName="Sequence - Read fresh cart snapshot" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                                <Assign DisplayName="Assign - Reset selected product row" sap2010:WorkflowViewState.IdRef="Assign_42">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="ui:UiElement">[selectedRow]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="ui:UiElement">[Nothing]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign DisplayName="Assign - Reset selected delete link" sap2010:WorkflowViewState.IdRef="Assign_43">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="ui:UiElement">[selectedDeleteLink]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="ui:UiElement">[Nothing]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign DisplayName="Assign - Reset delete link collection" sap2010:WorkflowViewState.IdRef="Assign_44">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="scg:IEnumerable(ui:UiElement)">[deleteLinks]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="scg:IEnumerable(ui:UiElement)">[Nothing]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign DisplayName="Assign - Reset selected item index" sap2010:WorkflowViewState.IdRef="Assign_45">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:Int32">[selectedItemIndex]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:Int32">[-1]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign DisplayName="Assign - Reset selected unit price" sap2010:WorkflowViewState.IdRef="Assign_46">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:Decimal">[selectedUnitPrice]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:Decimal">[0D]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign DisplayName="Assign - Reset cart consistency" sap2010:WorkflowViewState.IdRef="Assign_47">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:Boolean">[cartConsistent]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign DisplayName="Assign - Reset cart rows" sap2010:WorkflowViewState.IdRef="Assign_48">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="scg:IEnumerable(ui:UiElement)">[cartRows]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="scg:IEnumerable(ui:UiElement)">[Nothing]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign DisplayName="Assign - Reset matching quantity" sap2010:WorkflowViewState.IdRef="Assign_49">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:Int32">[matchingQuantity]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign DisplayName="Assign - Reset cart price sum" sap2010:WorkflowViewState.IdRef="Assign_50">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:Decimal">[cartPriceSum]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:Decimal">[0D]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign DisplayName="Assign - Reset displayed total" sap2010:WorkflowViewState.IdRef="Assign_51">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:Decimal">[displayedTotal]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:Decimal">[-1D]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign DisplayName="Assign - Reset snapshot items" sap2010:WorkflowViewState.IdRef="Assign_52">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="scg:List(x:String)">[snapshotItems]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="scg:List(x:String)">[New List(Of String)()]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign DisplayName="Assign - Reset total text" sap2010:WorkflowViewState.IdRef="Assign_53">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:String">[cartTotalText]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:String">[Nothing]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <ui:FindChildren DisplayName="Find Children - Current cart rows" Children="[cartRows]" Filter="&lt;webctrl tag='TR' /&gt;" Scope="FIND_DESCENDANTS" ContinueOnError="False" sap2010:WorkflowViewState.IdRef="FindChildren_4">
+                                  <ui:FindChildren.Target>
+                                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="&lt;html app='chrome.exe' url='*demoblaze.com/cart.html*' /&gt;&lt;webctrl id='tbodyid' tag='TBODY' /&gt;" TimeoutMS="5000" WaitForReady="COMPLETE" Id="3f037516-f52d-48e6-8748-92d6bb21dc28"/>
+                                  </ui:FindChildren.Target>
+                                </ui:FindChildren>
+                                <If DisplayName="If - Cart rows could not be retrieved" Condition="[cartRows Is Nothing]" sap2010:WorkflowViewState.IdRef="If_15">
+                                  <If.Then>
+                                    <Throw DisplayName="Throw - Cart rows unavailable" Exception="[New SystemException(&quot;The cart row collection is unavailable.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_8"/>
+                                  </If.Then>
+                                </If>
+                                <Assign DisplayName="Assign - Count current cart rows" sap2010:WorkflowViewState.IdRef="Assign_54">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:Int32">[rowCount]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:Int32">[cartRows.Count()]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <ui:ForEach DisplayName="For Each - Read current cart row" CurrentIndex="{x:Null}" Values="[cartRows]" x:TypeArguments="ui:UiElement" sap2010:WorkflowViewState.IdRef="ForEach_2">
+                                  <ui:ForEach.Body>
+                                    <ActivityAction x:TypeArguments="ui:UiElement">
+                                      <ActivityAction.Argument>
+                                        <DelegateInArgument x:TypeArguments="ui:UiElement" Name="cartRow"/>
+                                      </ActivityAction.Argument>
+                                      <Sequence DisplayName="Sequence - Read product name and price" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                                        <Assign DisplayName="Assign - Reset row cells" sap2010:WorkflowViewState.IdRef="Assign_55">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="scg:IEnumerable(ui:UiElement)">[rowCells]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="scg:IEnumerable(ui:UiElement)">[Nothing]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <ui:FindChildren DisplayName="Find Children - Cells in current cart row" Children="[rowCells]" Filter="&lt;webctrl tag='TD' /&gt;" Scope="FIND_DESCENDANTS" ContinueOnError="False" sap2010:WorkflowViewState.IdRef="FindChildren_5">
+                                          <ui:FindChildren.Target>
+                                            <ui:Target ClippingRegion="{x:Null}" Element="[cartRow]" Selector="{x:Null}" TimeoutMS="5000" WaitForReady="COMPLETE" Id="ae8893f5-98b5-4189-a0e9-08fac95fd397"/>
+                                          </ui:FindChildren.Target>
+                                        </ui:FindChildren>
+                                        <If DisplayName="If - Cart row is incomplete" Condition="[rowCells Is Nothing OrElse rowCells.Count() &lt;&gt; 4]" sap2010:WorkflowViewState.IdRef="If_16">
+                                          <If.Then>
+                                            <Throw DisplayName="Throw - Cart row is incomplete" Exception="[New SystemException(&quot;The cart row has not finished loading or its structure changed.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_9"/>
+                                          </If.Then>
+                                        </If>
+                                        <Assign DisplayName="Assign - Read product name" sap2010:WorkflowViewState.IdRef="Assign_56">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[rowTitle]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">[Convert.ToString(rowCells.ElementAt(1).Get("innertext")).Trim()]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign DisplayName="Assign - Read unit price" sap2010:WorkflowViewState.IdRef="Assign_57">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:Decimal">[rowPrice]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:Decimal">[Decimal.Parse(Convert.ToString(rowCells.ElementAt(2).Get("innertext")).Trim(), System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <If DisplayName="If - Product name or price is invalid" Condition="[String.IsNullOrWhiteSpace(rowTitle) OrElse rowPrice &lt;= 0D]" sap2010:WorkflowViewState.IdRef="If_17">
+                                          <If.Then>
+                                            <Throw DisplayName="Throw - Invalid cart product" Exception="[New SystemException(&quot;The cart contains an incomplete product name or price.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_10"/>
+                                          </If.Then>
+                                        </If>
+                                        <Assign DisplayName="Assign - Sum row prices" sap2010:WorkflowViewState.IdRef="Assign_58">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:Decimal">[cartPriceSum]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:Decimal">[cartPriceSum + rowPrice]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign DisplayName="Assign - Append product to snapshot" sap2010:WorkflowViewState.IdRef="Assign_59">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="scg:List(x:String)">[snapshotItems]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="scg:List(x:String)">[snapshotItems.Concat(New String() {rowTitle.ToUpperInvariant().Length.ToString(System.Globalization.CultureInfo.InvariantCulture) &amp; ":" &amp; rowTitle.ToUpperInvariant() &amp; ":" &amp; rowPrice.ToString(System.Globalization.CultureInfo.InvariantCulture)}).ToList()]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <If DisplayName="If - Product name matches" Condition="[rowTitle.Equals(in_productName.Trim(), StringComparison.OrdinalIgnoreCase)]" sap2010:WorkflowViewState.IdRef="If_18">
+                                          <If.Then>
+                                            <Sequence DisplayName="Sequence - Count and select matching row" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                                              <Assign DisplayName="Assign - Increase matching quantity" sap2010:WorkflowViewState.IdRef="Assign_60">
+                                                <Assign.To>
+                                                  <OutArgument x:TypeArguments="x:Int32">[matchingQuantity]</OutArgument>
+                                                </Assign.To>
+                                                <Assign.Value>
+                                                  <InArgument x:TypeArguments="x:Int32">[matchingQuantity + 1]</InArgument>
+                                                </Assign.Value>
+                                              </Assign>
+                                              <If DisplayName="If - No matching row selected" Condition="[selectedRow Is Nothing]" sap2010:WorkflowViewState.IdRef="If_19">
+                                                <If.Then>
+                                                  <Sequence DisplayName="Sequence - Remember current matching row" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                                                    <Assign DisplayName="Assign - Select current matching row" sap2010:WorkflowViewState.IdRef="Assign_61">
+                                                      <Assign.To>
+                                                        <OutArgument x:TypeArguments="ui:UiElement">[selectedRow]</OutArgument>
+                                                      </Assign.To>
+                                                      <Assign.Value>
+                                                        <InArgument x:TypeArguments="ui:UiElement">[cartRow]</InArgument>
+                                                      </Assign.Value>
+                                                    </Assign>
+                                                    <Assign DisplayName="Assign - Remember selected item index" sap2010:WorkflowViewState.IdRef="Assign_62">
+                                                      <Assign.To>
+                                                        <OutArgument x:TypeArguments="x:Int32">[selectedItemIndex]</OutArgument>
+                                                      </Assign.To>
+                                                      <Assign.Value>
+                                                        <InArgument x:TypeArguments="x:Int32">[snapshotItems.Count - 1]</InArgument>
+                                                      </Assign.Value>
+                                                    </Assign>
+                                                    <Assign DisplayName="Assign - Remember selected unit price" sap2010:WorkflowViewState.IdRef="Assign_63">
+                                                      <Assign.To>
+                                                        <OutArgument x:TypeArguments="x:Decimal">[selectedUnitPrice]</OutArgument>
+                                                      </Assign.To>
+                                                      <Assign.Value>
+                                                        <InArgument x:TypeArguments="x:Decimal">[rowPrice]</InArgument>
+                                                      </Assign.Value>
+                                                    </Assign>
+                                                  </Sequence>
+                                                </If.Then>
+                                              </If>
+                                            </Sequence>
+                                          </If.Then>
+                                        </If>
+                                      </Sequence>
+                                    </ActivityAction>
+                                  </ui:ForEach.Body>
+                                </ui:ForEach>
+                                <ui:GetValue DisplayName="Get Text - Displayed cart total" ContinueOnError="False" sap2010:WorkflowViewState.IdRef="GetValue_2">
+                                  <ui:GetValue.Target>
+                                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Selector="&lt;html app='chrome.exe' url='*demoblaze.com/cart.html*' /&gt;&lt;webctrl id='totalp' tag='H3' /&gt;" TimeoutMS="5000" WaitForReady="COMPLETE" Id="5b9011d3-5b21-4e1a-a9dd-558f73f0414c"/>
+                                  </ui:GetValue.Target>
+                                  <ui:GetValue.Value>
+                                    <OutArgument x:TypeArguments="x:String">[cartTotalText]</OutArgument>
+                                  </ui:GetValue.Value>
+                                </ui:GetValue>
+                                <If DisplayName="If - Empty cart displays blank total" Condition="[rowCount = 0 AndAlso String.IsNullOrWhiteSpace(cartTotalText)]" sap2010:WorkflowViewState.IdRef="If_20">
+                                  <If.Then>
+                                    <Assign DisplayName="Assign - Normalize empty cart total" sap2010:WorkflowViewState.IdRef="Assign_64">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:Decimal">[displayedTotal]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:Decimal">[0D]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                  </If.Then>
+                                  <If.Else>
+                                    <Assign DisplayName="Assign - Parse displayed total" sap2010:WorkflowViewState.IdRef="Assign_65">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:Decimal">[displayedTotal]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:Decimal">[Decimal.Parse(cartTotalText.Trim(), System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                  </If.Else>
+                                </If>
+                                <Assign DisplayName="Assign - Validate current cart snapshot" sap2010:WorkflowViewState.IdRef="Assign_66">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:Boolean">[cartConsistent]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:Boolean">[rowCount = snapshotItems.Count AndAlso displayedTotal = cartPriceSum AndAlso (rowCount &gt; 0 OrElse displayedTotal = 0D)]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign DisplayName="Assign - Build full cart signature" sap2010:WorkflowViewState.IdRef="Assign_67">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:String">[snapshotSignature]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:String">[String.Join("|", snapshotItems.OrderBy(Function(item) item, StringComparer.Ordinal))]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <If DisplayName="If - Snapshot matches previous verified observation" Condition="[cartConsistent AndAlso String.Equals(snapshotSignature, lastSignature, StringComparison.Ordinal)]" sap2010:WorkflowViewState.IdRef="If_21">
+                                  <If.Then>
+                                    <Assign DisplayName="Assign - Increase stable observation count" sap2010:WorkflowViewState.IdRef="Assign_68">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:Int32">[stableSamples + 1]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                  </If.Then>
+                                  <If.Else>
+                                    <Assign DisplayName="Assign - Start new stable observation count" sap2010:WorkflowViewState.IdRef="Assign_69">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:Int32">[If(cartConsistent, 1, 0)]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                  </If.Else>
+                                </If>
+                                <Assign DisplayName="Assign - Save verified snapshot signature" sap2010:WorkflowViewState.IdRef="Assign_70">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:String">[lastSignature]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:String">[If(cartConsistent, snapshotSignature, Nothing)]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <If DisplayName="If - Verified cart requires another deletion" Condition="[cartConsistent AndAlso stableSamples &gt;= If(matchingQuantity = 0, 5, 3) AndAlso matchingQuantity = previousCartQuantity - 1 AndAlso rowCount = previousRowCount - 1 AndAlso displayedTotal = expectedTotal AndAlso String.Equals(snapshotSignature, expectedSignature, StringComparison.Ordinal) AndAlso matchingQuantity &gt; in_expectedQuantity]" sap2010:WorkflowViewState.IdRef="If_22">
+                                  <If.Then>
+                                    <Sequence DisplayName="Sequence - Locate delete link in verified row" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                                      <If DisplayName="If - Matching row selection is invalid" Condition="[selectedRow Is Nothing OrElse selectedItemIndex &lt; 0 OrElse selectedItemIndex &gt;= snapshotItems.Count OrElse selectedUnitPrice &lt;= 0D]" sap2010:WorkflowViewState.IdRef="If_23">
+                                        <If.Then>
+                                          <Throw DisplayName="Throw - Matching row unavailable" Exception="[New SystemException(&quot;A matching product row could not be selected in the verified cart.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_11"/>
+                                        </If.Then>
+                                      </If>
+                                      <ui:FindChildren DisplayName="Find Children - Delete link in matching row" Children="[deleteLinks]" Filter="&lt;webctrl tag='A' aaname='Delete' /&gt;" Scope="FIND_DESCENDANTS" ContinueOnError="False" sap2010:WorkflowViewState.IdRef="FindChildren_6">
+                                        <ui:FindChildren.Target>
+                                          <ui:Target ClippingRegion="{x:Null}" Element="[selectedRow]" Selector="{x:Null}" TimeoutMS="5000" WaitForReady="COMPLETE"/>
+                                        </ui:FindChildren.Target>
+                                      </ui:FindChildren>
+                                      <If DisplayName="If - Delete link is unavailable or ambiguous" Condition="[deleteLinks Is Nothing OrElse deleteLinks.Count() &lt;&gt; 1]" sap2010:WorkflowViewState.IdRef="If_24">
+                                        <If.Then>
+                                          <Throw DisplayName="Throw - Delete link unavailable" Exception="[New SystemException(&quot;Could not uniquely identify Delete in the verified matching cart row.&quot;)]" sap2010:WorkflowViewState.IdRef="Throw_12"/>
+                                        </If.Then>
+                                      </If>
+                                      <Assign DisplayName="Assign - Select current delete link" sap2010:WorkflowViewState.IdRef="Assign_71">
+                                        <Assign.To>
+                                          <OutArgument x:TypeArguments="ui:UiElement">[selectedDeleteLink]</OutArgument>
+                                        </Assign.To>
+                                        <Assign.Value>
+                                          <InArgument x:TypeArguments="ui:UiElement">[deleteLinks.First()]</InArgument>
+                                        </Assign.Value>
+                                      </Assign>
+                                    </Sequence>
+                                  </If.Then>
+                                </If>
+                              </Sequence>
+                            </TryCatch.Try>
+                            <TryCatch.Catches>
+                              <Catch x:TypeArguments="s:Exception">
+                                <ActivityAction x:TypeArguments="s:Exception">
+                                  <ActivityAction.Argument>
+                                    <DelegateInArgument Name="readException" x:TypeArguments="s:Exception"/>
+                                  </ActivityAction.Argument>
+                                  <Sequence DisplayName="Sequence - Reset invalid observation" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                                    <Assign DisplayName="Assign - Reset stable observation count" sap2010:WorkflowViewState.IdRef="Assign_72">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign DisplayName="Assign - Clear previous signature" sap2010:WorkflowViewState.IdRef="Assign_73">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:String">[lastSignature]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:String">[Nothing]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Assign DisplayName="Assign - Mark observation invalid" sap2010:WorkflowViewState.IdRef="Assign_74">
+                                      <Assign.To>
+                                        <OutArgument x:TypeArguments="x:Boolean">[cartConsistent]</OutArgument>
+                                      </Assign.To>
+                                      <Assign.Value>
+                                        <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                                      </Assign.Value>
+                                    </Assign>
+                                    <Rethrow DisplayName="Rethrow - Cart snapshot unavailable" sap2010:WorkflowViewState.IdRef="Rethrow_3"/>
+                                  </Sequence>
+                                </ActivityAction>
+                              </Catch>
+                            </TryCatch.Catches>
+                          </TryCatch>
+                        </Sequence>
+                      </ActivityAction>
+                    </ui:RetryScope.ActivityBody>
+                    <ui:RetryScope.Condition>
+                      <ActivityFunc x:TypeArguments="x:Boolean">
+                        <ui:CheckTrue DisplayName="Check True - Exact deletion confirmed" Expression="[cartConsistent AndAlso stableSamples &gt;= If(matchingQuantity = 0, 5, 3) AndAlso matchingQuantity = previousCartQuantity - 1 AndAlso rowCount = previousRowCount - 1 AndAlso displayedTotal = expectedTotal AndAlso String.Equals(snapshotSignature, expectedSignature, StringComparison.Ordinal) AndAlso (matchingQuantity &lt;= in_expectedQuantity OrElse selectedDeleteLink IsNot Nothing)]" ErrorMessage="[String.Format(&quot;Could not verify the exact deletion of one unit of {0}. Expected quantity after deletion: {1}; last observed quantity: {2}.&quot;, in_productName, previousCartQuantity - 1, matchingQuantity)]" sap2010:WorkflowViewState.IdRef="CheckTrue_3"/>
+                      </ActivityFunc>
+                    </ui:RetryScope.Condition>
+                  </ui:RetryScope>
+                  <ui:LogMessage DisplayName="Log Message - Excess unit removed" Level="Info" Message="[String.Format(&quot;Removed one excess unit of {0}. Verified quantity: {1}; target quantity: {2}.&quot;, in_productName, matchingQuantity, in_expectedQuantity)]" sap2010:WorkflowViewState.IdRef="LogMessage_3"/>
+                </Sequence>
+              </ui:InterruptibleWhile.Body>
+            </ui:InterruptibleWhile>
+            <If DisplayName="If - Final quantity is not correct" Condition="[matchingQuantity &lt;&gt; in_expectedQuantity]" sap2010:WorkflowViewState.IdRef="If_25">
+              <If.Then>
+                <Throw DisplayName="Throw - Final cart quantity mismatch" Exception="[New SystemException(String.Format(&quot;Cleanup of {0} could not be verified. Expected {1}, found {2}.&quot;, in_productName, in_expectedQuantity, matchingQuantity))]" sap2010:WorkflowViewState.IdRef="Throw_13"/>
+              </If.Then>
+            </If>
+          </Sequence>
+        </ActivityAction>
+      </ui:BrowserScope.Body>
+    </ui:BrowserScope>
+    <ui:LogMessage DisplayName="Log Message - Workflow completed" Level="Info" Message="[String.Format(&quot;Cart cleanup completed for {0}. Final verified quantity: {1}.&quot;, in_productName, matchingQuantity)]" sap2010:WorkflowViewState.IdRef="LogMessage_4"/>
+  </Sequence>
+</Activity>

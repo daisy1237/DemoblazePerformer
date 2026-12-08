@@ -1,0 +1,60 @@
+
+{
+  "Settings": {
+    "logF_BusinessProcessName": "DemoblazePerformer",
+
+    "DemoblazeUrl": "https://www.demoblaze.com/index.html",
+    "DemoblazeCredentialAsset": "DemoblazeCredentials",
+
+    "InputFolderName": "DemoblazeAutomation",
+    "InputFileName": "ValidatedOrders.xlsx",
+    "InputSheetName": "Orders",
+
+    "ReportFileName": "PerformerReport.xlsx",
+    "ReportSheetName": "Report",
+
+    "ReportMailRecipient": "alexandrachsm@gmail.com",
+    "ReportMailSubject": "Demoblaze - Performer Report",
+    "ReportMailBody": "Please find attached the performer report.",
+
+    "ReferenceColumn": "Reference",
+    "StatusColumn": "Status",
+    "IssueColumn": "Issue",
+    "ProductColumn": "Product found",
+    "UnitPriceColumn": "Unit Price",
+
+    "ConfirmationScreenshotsFolderName": "Confirmations",
+	  "OrderName": "Demoblaze Robot",
+	"OrderCountry": "Romania",
+	"OrderCity": "Cluj-Napoca",
+	"OrderMonth": "12",
+	"OrderYear": "2030",
+	"OrderPayment": "73y27hd82"
+  },
+  "Constants": {
+    "MaxRetryNumber": 2,
+    "MaxConsecutiveSystemExceptions": 0,
+    "ExScreenshotsFolderPath": "Exceptions_Screenshots",
+
+    "LogMessage_GetTransactionData": "Processing Transaction Number: ",
+    "LogMessage_GetTransactionDataError": "Error getting transaction data for Transaction Number: ",
+    "LogMessage_Success": "Transaction Successful.",
+    "LogMessage_BusinessRuleException": "Business rule exception.",
+    "LogMessage_ApplicationException": "System exception.",
+    "ExceptionMessage_ConsecutiveErrors": "The maximum number of consecutive system exceptions was reached. ",
+
+    "RetryNumberGetTransactionItem": 2,
+    "RetryNumberSetTransactionStatus": 2,
+    "ShouldMarkJobAsFaulted": true,
+
+    "RequiredColumns": "Category,Brand,Qty,Min price per unit,Max price per unit,Reference,Status",
+	  
+	"AddedToCartStatus": "Added to cart",
+	"NoMatchingProductMessage": "No product matching the filters was found.",
+    "InitialItemStatus": "New",
+    "SuccessfulItemStatus": "Successful",
+    "FailedItemStatus": "Failed",
+	  "UnconfirmedItemStatus": "Review required",
+	"UnconfirmedOrderMessage": "The purchase outcome could not be confirmed."
+  }
+}

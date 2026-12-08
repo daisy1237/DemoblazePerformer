@@ -1,0 +1,23 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "entryPoints": [
+    {
+      "filePath": "Main.xaml",
+      "uniqueId": "0400fbc0-37ea-4c89-942b-f00cfc235354",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "in_maxTransactions": {
+            "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647,
+            "x-default-expression": "5",
+            "default": 5
+          }
+        },
+        "required": []
+      }
+    }
+  ]
+}

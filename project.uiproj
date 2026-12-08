@@ -1,0 +1,6 @@
+{
+  "Name": "DemoblazePerformer",
+  "ProjectType": "Process",
+  "Description": "Robotic Enterprise Framework performer for demoblaze automation",
+  "MainFile": "Main.xaml"
+}

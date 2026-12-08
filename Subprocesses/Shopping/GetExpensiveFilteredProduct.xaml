@@ -1,0 +1,1154 @@
+<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" mc:Ignorable="sap sap2010" x:Class="GetExpensiveFilteredProduct">
+  <x:Members>
+    <x:Property Name="in_brand" Type="InArgument(x:String)"/>
+    <x:Property Name="in_minBudget" Type="InArgument(x:Decimal)"/>
+    <x:Property Name="in_maxBudget" Type="InArgument(x:Decimal)"/>
+    <x:Property Name="out_productName" Type="OutArgument(x:String)"/>
+    <x:Property Name="out_productPrice" Type="OutArgument(x:Int32)"/>
+    <x:Property Name="out_productDescription" Type="OutArgument(x:String)"/>
+    <x:Property Name="in_category" Type="InArgument(x:String)"/>
+    <x:Property Name="io_browser" Type="InOutArgument(ui:Browser)"/>
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null/>
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1254,7230</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>GetExpensiveFilteredProduct_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>UiPath.DataTableUtilities</x:String>
+      <x:String>System.Numerics</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Credentials.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="GetExpensiveFilteredProduct" sap:VirtualizedContainerService.HintSize="1197,6969" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="formattedCategory"/>
+      <Variable x:TypeArguments="sd:DataTable" Name="productsDataTable"/>
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="mostExpensivePrice"/>
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message - Workflow started" sap:VirtualizedContainerService.HintSize="820,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[String.Format(&#10;    &quot;The GetExpensiveFilteredProduct workflow has started. Category: {0}, Brand: {1}, Minimum budget: {2}, Maximum budget: {3}.&quot;,&#10;    in_category,&#10;    If(String.IsNullOrWhiteSpace(in_brand), &quot;Any&quot;, in_brand),&#10;    in_minBudget,&#10;    in_maxBudget&#10;)]"/>
+    <Sequence DisplayName="Initialize output arguments" sap:VirtualizedContainerService.HintSize="820,608" sap2010:WorkflowViewState.IdRef="Sequence_25">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Assign DisplayName="Assign - Initialize output product description" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_19">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[out_productDescription]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">
+            <Literal x:TypeArguments="x:String" Value=""/>
+          </InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Assign - Initialize output product name" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_20">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[out_productName]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">
+            <Literal x:TypeArguments="x:String" Value=""/>
+          </InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Assign - Initialize output price" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="Assign_21">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Int32">[out_productPrice]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Int32">0</InArgument>
+        </Assign.Value>
+      </Assign>
+    </Sequence>
+    <ui:BrowserScope SearchScope="{x:Null}" Selector="{x:Null}" TimeoutMS="{x:Null}" Browser="[io_browser]" BrowserType="Chrome" DisplayName="Attach Browser - Demoblaze opened page " sap:VirtualizedContainerService.HintSize="820,5382" sap2010:WorkflowViewState.IdRef="BrowserScope_2" UiBrowser="[io_browser]">
+      <ui:BrowserScope.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget"/>
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do - Scraping and filtering" sap2010:WorkflowViewState.IdRef="Sequence_16">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:Boolean" Name="nextButtonActive"/>
+              <Variable x:TypeArguments="x:Boolean" Name="hasNextPage"/>
+              <Variable x:TypeArguments="x:Int32" Name="maxCardsPerPage" Default="9"/>
+              <Variable x:TypeArguments="scg:IEnumerable(ui:UiElement)" Name="productCards"/>
+              <Variable x:TypeArguments="x:Int32" Name="cardCountBefore"/>
+              <Variable x:TypeArguments="x:Int32" Name="cardCountAfter"/>
+              <Variable x:TypeArguments="x:String" Name="pageSignature"/>
+              <Variable x:TypeArguments="x:String" Name="previousSampleSignature"/>
+              <Variable x:TypeArguments="x:String" Name="previousPageSignature"/>
+              <Variable x:TypeArguments="x:Int32" Name="stableSamples"/>
+              <Variable x:TypeArguments="x:Boolean" Name="pageSampleValid"/>
+              <Variable x:TypeArguments="x:Int32" Name="pageNumber" Default="0"/>
+              <Variable x:TypeArguments="scg:HashSet(x:String)" Name="visitedPageSignatures"/>
+              <Variable x:TypeArguments="x:Boolean" Name="pageRegistered"/>
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Sequence DisplayName="Select the category" sap2010:WorkflowViewState.IdRef="Sequence_17">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Assign DisplayName="Assign - Formatting the category name" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_13">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[formattedCategory]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[Char.ToUpper(in_category(0)) + in_category.Substring(1).ToLower]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Assign - Reset page stabilization" sap2010:WorkflowViewState.IdRef="Assign_12">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Assign - Reset previous sample signature" sap2010:WorkflowViewState.IdRef="Assign_24">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[previousSampleSignature]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:RetryScope ContinueOnError="False" NumberOfRetries="12" RetryInterval="00:00:01" DisplayName="Retry Scope - Read stable homepage products" sap2010:WorkflowViewState.IdRef="RetryScope_1">
+                <ui:RetryScope.ActivityBody>
+                  <ActivityAction>
+                    <Sequence DisplayName="Action - Read current product list" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                      <TryCatch DisplayName="Try Catch - Read complete product snapshot" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                        <TryCatch.Try>
+                          <Sequence DisplayName="Sequence - Extract and validate product cards" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                            <Assign DisplayName="Assign - Reset current page table" sap2010:WorkflowViewState.IdRef="Assign_1">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="sd:DataTable">[productsDataTable]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="sd:DataTable">[New DataTable]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                            <ui:FindChildren Children="[productCards]" Filter="&lt;webctrl tag='H4' /&gt;" Scope="FIND_DESCENDANTS" ContinueOnError="False" DisplayName="Find Children - Product cards before extraction" sap2010:WorkflowViewState.IdRef="FindChildren_1">
+                              <ui:FindChildren.Target>
+                                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="56d6219c-52e2-43b0-a3c1-7c096b632ab9" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl id='tbodyid' tag='DIV' /&gt;" TimeoutMS="5000" WaitForReady="COMPLETE"/>
+                              </ui:FindChildren.Target>
+                            </ui:FindChildren>
+                            <Assign DisplayName="Assign - Count product cards" sap2010:WorkflowViewState.IdRef="Assign_2">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:Int32">[cardCountBefore]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:Int32">[If(productCards Is Nothing, 0, productCards.Count())]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                            <ui:ExtractData NextLinkSelector="{x:Null}" sap2010:Annotation.AnnotationText="Name, Price, Description" DataTable="[productsDataTable]" DelayBetweenPagesMS="3000" DisplayName="Extract Structured Data - Current page only" ExtractMetadata="&lt;extract&gt;&lt;row exact='1'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;/row&gt;&lt;column exact='1' name='Name' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='h4' idx='1' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;/column&gt;&lt;column exact='1' name='Price' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='h5' idx='1' /&gt;&lt;/column&gt;&lt;column exact='1' name='Description' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='p' idx='1' /&gt;&lt;/column&gt;&lt;/extract&gt;" sap:VirtualizedContainerService.HintSize="648,138" sap2010:WorkflowViewState.IdRef="ExtractData_1" MaxNumberOfResults="50" SimulateClick="True" ContinueOnError="False">
+                              <ui:ExtractData.Target>
+                                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="b2970f65-51d6-42a2-8fc5-74c5119b2443" InformativeScreenshot="dec5edbfde982b505adec17727cfad5a" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl id='tbodyid' tag='DIV' /&gt;" TimeoutMS="15000" WaitForReady="COMPLETE"/>
+                              </ui:ExtractData.Target>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </ui:ExtractData>
+                            <ui:FindChildren Children="[productCards]" Filter="&lt;webctrl tag='H4' /&gt;" Scope="FIND_DESCENDANTS" ContinueOnError="False" DisplayName="Find Children - Product cards after extraction" sap2010:WorkflowViewState.IdRef="FindChildren_2">
+                              <ui:FindChildren.Target>
+                                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="f8f0a518-2321-4831-9389-0ed6b2ef95c4" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl id='tbodyid' tag='DIV' /&gt;" TimeoutMS="5000" WaitForReady="COMPLETE"/>
+                              </ui:FindChildren.Target>
+                            </ui:FindChildren>
+                            <Assign DisplayName="Assign - Count product cards" sap2010:WorkflowViewState.IdRef="Assign_3">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:Int32">[cardCountAfter]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:Int32">[If(productCards Is Nothing, 0, productCards.Count())]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                            <Assign DisplayName="Assign - Validate extracted product list" sap2010:WorkflowViewState.IdRef="Assign_4">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:Boolean">[pageSampleValid]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:Boolean">[productsDataTable IsNot Nothing AndAlso productsDataTable.Columns.Contains("Name") AndAlso productsDataTable.Columns.Contains("Price") AndAlso productsDataTable.Columns.Contains("Description") AndAlso cardCountBefore &gt; 0 AndAlso cardCountBefore &lt;= maxCardsPerPage AndAlso cardCountBefore = cardCountAfter AndAlso productsDataTable.Rows.Count = cardCountAfter AndAlso productsDataTable.AsEnumerable().All(Function(productRow) Not String.IsNullOrWhiteSpace(productRow("Name").ToString) AndAlso Not String.IsNullOrWhiteSpace(productRow("Price").ToString.Trim.Replace("$", "")) AndAlso productRow("Price").ToString.Trim.Replace("$", "").Trim.All(Function(priceChar) priceChar &gt;= "0"c AndAlso priceChar &lt;= "9"c)) AndAlso productsDataTable.AsEnumerable().Select(Function(productRow) productRow("Name").ToString.Trim).Distinct(StringComparer.OrdinalIgnoreCase).Count() = cardCountAfter]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                            <If Condition="[pageSampleValid]" DisplayName="If - Product snapshot is valid" sap2010:WorkflowViewState.IdRef="If_2">
+                              <If.Then>
+                                <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                                  <Assign DisplayName="Assign - Build current page signature" sap2010:WorkflowViewState.IdRef="Assign_5">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:String">[pageSignature]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:String">[String.Join("|", productsDataTable.AsEnumerable().Select(Function(productRow) String.Join(":", New String() {productRow("Name").ToString.Trim, productRow("Price").ToString.Trim, productRow("Description").ToString.Trim}.Select(Function(fieldValue) fieldValue.Length.ToString &amp; "#" &amp; fieldValue))))]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                  <If Condition="[pageSampleValid]" DisplayName="If - Product list is ready" sap2010:WorkflowViewState.IdRef="If_1">
+                                    <If.Then>
+                                      <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                                        <Assign DisplayName="Assign - Count consecutive stable snapshots" sap2010:WorkflowViewState.IdRef="Assign_6">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:Int32">[If(String.Equals(pageSignature, previousSampleSignature, StringComparison.Ordinal), stableSamples + 1, 1)]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign DisplayName="Assign - Remember snapshot" sap2010:WorkflowViewState.IdRef="Assign_7">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[previousSampleSignature]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">[pageSignature]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                      </Sequence>
+                                    </If.Then>
+                                    <If.Else>
+                                      <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                                        <Assign DisplayName="Assign - Reset unchanged page samples" sap2010:WorkflowViewState.IdRef="Assign_8">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign DisplayName="Assign - Clear previous sample" sap2010:WorkflowViewState.IdRef="Assign_9">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[previousSampleSignature]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                      </Sequence>
+                                    </If.Else>
+                                  </If>
+                                </Sequence>
+                              </If.Then>
+                              <If.Else>
+                                <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                                  <Assign DisplayName="Assign - Reset incomplete samples" sap2010:WorkflowViewState.IdRef="Assign_10">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                  <Assign DisplayName="Assign - Clear previous sample" sap2010:WorkflowViewState.IdRef="Assign_11">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:String">[previousSampleSignature]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                </Sequence>
+                              </If.Else>
+                            </If>
+                          </Sequence>
+                        </TryCatch.Try>
+                        <TryCatch.Catches>
+                          <Catch xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" x:TypeArguments="s:Exception">
+                            <ActivityAction x:TypeArguments="s:Exception">
+                              <ActivityAction.Argument>
+                                <DelegateInArgument x:TypeArguments="s:Exception" Name="readException"/>
+                              </ActivityAction.Argument>
+                              <Sequence DisplayName="Sequence - Reset failed snapshot" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                                <Assign DisplayName="Assign - Invalidate failed snapshot" sap2010:WorkflowViewState.IdRef="Assign_25">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:Boolean">[pageSampleValid]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign DisplayName="Assign - Reset stable samples" sap2010:WorkflowViewState.IdRef="Assign_26">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign DisplayName="Assign - Clear previous sample" sap2010:WorkflowViewState.IdRef="Assign_27">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:String">[previousSampleSignature]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <ui:LogMessage Level="[UiPath.Core.Activities.LogLevel.Trace]" Message="[String.Format(&quot;Product list is not ready: {0}&quot;, readException.Message)]" DisplayName="Log Message - Product snapshot not ready" sap2010:WorkflowViewState.IdRef="LogMessage_1"/>
+                              </Sequence>
+                            </ActivityAction>
+                          </Catch>
+                        </TryCatch.Catches>
+                      </TryCatch>
+                    </Sequence>
+                  </ActivityAction>
+                </ui:RetryScope.ActivityBody>
+                <ui:RetryScope.Condition>
+                  <ActivityFunc x:TypeArguments="x:Boolean">
+                    <ui:CheckTrue Expression="[pageSampleValid AndAlso stableSamples &gt;= 3]" ErrorMessage="[&quot;Product list did not become stable and ready within the expected time.&quot;]" DisplayName="Check True - Product list is ready" sap2010:WorkflowViewState.IdRef="CheckTrue_1"/>
+                  </ActivityFunc>
+                </ui:RetryScope.Condition>
+              </ui:RetryScope>
+              <Assign DisplayName="Assign - Remember homepage signature" sap2010:WorkflowViewState.IdRef="Assign_28">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[previousPageSignature]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[pageSignature]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" sap2010:Annotation.AnnotationText="Uses a dynamic selector." ClickType="CLICK_SINGLE" DisplayName="Click - Selected category" sap:VirtualizedContainerService.HintSize="616,170" sap2010:WorkflowViewState.IdRef="Click_4" KeyModifiers="None" MouseButton="BTN_LEFT" SimulateClick="True">
+                <ui:Click.CursorPosition>
+                  <ui:CursorPosition Position="Center">
+                    <ui:CursorPosition.OffsetX>
+                      <InArgument x:TypeArguments="x:Int32"/>
+                    </ui:CursorPosition.OffsetX>
+                    <ui:CursorPosition.OffsetY>
+                      <InArgument x:TypeArguments="x:Int32"/>
+                    </ui:CursorPosition.OffsetY>
+                  </ui:CursorPosition>
+                </ui:Click.CursorPosition>
+                <ui:Click.Target>
+                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="50b84bba-dad7-449c-9d08-2a1f2f87b512" InformativeScreenshot="bc0f386cf0303da84ee319689195964c" Selector="[string.Format(&quot;&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl aaname='{0}' tag='A' /&gt;&quot;, formattedCategory)]" TimeoutMS="7000" WaitForReady="COMPLETE"/>
+                </ui:Click.Target>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:Click>
+              <Assign DisplayName="Assign - Reset page stabilization" sap2010:WorkflowViewState.IdRef="Assign_40">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Assign - Reset previous sample signature" sap2010:WorkflowViewState.IdRef="Assign_41">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[previousSampleSignature]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:RetryScope ContinueOnError="False" NumberOfRetries="12" RetryInterval="00:00:01" DisplayName="Retry Scope - Wait for selected category products" sap2010:WorkflowViewState.IdRef="RetryScope_2">
+                <ui:RetryScope.ActivityBody>
+                  <ActivityAction>
+                    <Sequence DisplayName="Action - Read current product list" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                      <TryCatch DisplayName="Try Catch - Read complete product snapshot" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+                        <TryCatch.Try>
+                          <Sequence DisplayName="Sequence - Extract and validate product cards" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                            <Assign DisplayName="Assign - Reset current page table" sap2010:WorkflowViewState.IdRef="Assign_29">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="sd:DataTable">[productsDataTable]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="sd:DataTable">[New DataTable]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                            <ui:FindChildren Children="[productCards]" Filter="&lt;webctrl tag='H4' /&gt;" Scope="FIND_DESCENDANTS" ContinueOnError="False" DisplayName="Find Children - Product cards before extraction" sap2010:WorkflowViewState.IdRef="FindChildren_3">
+                              <ui:FindChildren.Target>
+                                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="606c53b9-ce46-4597-b5c6-8ec599446fad" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl id='tbodyid' tag='DIV' /&gt;" TimeoutMS="5000" WaitForReady="COMPLETE"/>
+                              </ui:FindChildren.Target>
+                            </ui:FindChildren>
+                            <Assign DisplayName="Assign - Count product cards" sap2010:WorkflowViewState.IdRef="Assign_30">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:Int32">[cardCountBefore]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:Int32">[If(productCards Is Nothing, 0, productCards.Count())]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                            <ui:ExtractData NextLinkSelector="{x:Null}" sap2010:Annotation.AnnotationText="Name, Price, Description" DataTable="[productsDataTable]" DelayBetweenPagesMS="3000" DisplayName="Extract Structured Data - Current page only" ExtractMetadata="&lt;extract&gt;&lt;row exact='1'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;/row&gt;&lt;column exact='1' name='Name' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='h4' idx='1' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;/column&gt;&lt;column exact='1' name='Price' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='h5' idx='1' /&gt;&lt;/column&gt;&lt;column exact='1' name='Description' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='p' idx='1' /&gt;&lt;/column&gt;&lt;/extract&gt;" sap:VirtualizedContainerService.HintSize="648,138" sap2010:WorkflowViewState.IdRef="ExtractData_2" MaxNumberOfResults="50" SimulateClick="True" ContinueOnError="False">
+                              <ui:ExtractData.Target>
+                                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d5949c9c-8930-40ff-b936-a427721ebb9f" InformativeScreenshot="dec5edbfde982b505adec17727cfad5a" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl id='tbodyid' tag='DIV' /&gt;" TimeoutMS="15000" WaitForReady="COMPLETE"/>
+                              </ui:ExtractData.Target>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </ui:ExtractData>
+                            <ui:FindChildren Children="[productCards]" Filter="&lt;webctrl tag='H4' /&gt;" Scope="FIND_DESCENDANTS" ContinueOnError="False" DisplayName="Find Children - Product cards after extraction" sap2010:WorkflowViewState.IdRef="FindChildren_4">
+                              <ui:FindChildren.Target>
+                                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="34d52229-6a1d-4497-bab3-812a9228ef06" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl id='tbodyid' tag='DIV' /&gt;" TimeoutMS="5000" WaitForReady="COMPLETE"/>
+                              </ui:FindChildren.Target>
+                            </ui:FindChildren>
+                            <Assign DisplayName="Assign - Count product cards" sap2010:WorkflowViewState.IdRef="Assign_31">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:Int32">[cardCountAfter]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:Int32">[If(productCards Is Nothing, 0, productCards.Count())]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                            <Assign DisplayName="Assign - Validate extracted product list" sap2010:WorkflowViewState.IdRef="Assign_32">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:Boolean">[pageSampleValid]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:Boolean">[productsDataTable IsNot Nothing AndAlso productsDataTable.Columns.Contains("Name") AndAlso productsDataTable.Columns.Contains("Price") AndAlso productsDataTable.Columns.Contains("Description") AndAlso cardCountBefore &gt; 0 AndAlso cardCountBefore &lt;= maxCardsPerPage AndAlso cardCountBefore = cardCountAfter AndAlso productsDataTable.Rows.Count = cardCountAfter AndAlso productsDataTable.AsEnumerable().All(Function(productRow) Not String.IsNullOrWhiteSpace(productRow("Name").ToString) AndAlso Not String.IsNullOrWhiteSpace(productRow("Price").ToString.Trim.Replace("$", "")) AndAlso productRow("Price").ToString.Trim.Replace("$", "").Trim.All(Function(priceChar) priceChar &gt;= "0"c AndAlso priceChar &lt;= "9"c)) AndAlso productsDataTable.AsEnumerable().Select(Function(productRow) productRow("Name").ToString.Trim).Distinct(StringComparer.OrdinalIgnoreCase).Count() = cardCountAfter]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                            <If Condition="[pageSampleValid]" DisplayName="If - Product snapshot is valid" sap2010:WorkflowViewState.IdRef="If_4">
+                              <If.Then>
+                                <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                                  <Assign DisplayName="Assign - Build current page signature" sap2010:WorkflowViewState.IdRef="Assign_33">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:String">[pageSignature]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:String">[String.Join("|", productsDataTable.AsEnumerable().Select(Function(productRow) String.Join(":", New String() {productRow("Name").ToString.Trim, productRow("Price").ToString.Trim, productRow("Description").ToString.Trim}.Select(Function(fieldValue) fieldValue.Length.ToString &amp; "#" &amp; fieldValue))))]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                  <If Condition="[pageSampleValid AndAlso Not String.Equals(pageSignature, previousPageSignature, StringComparison.Ordinal)]" DisplayName="If - Product list is ready" sap2010:WorkflowViewState.IdRef="If_3">
+                                    <If.Then>
+                                      <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                                        <Assign DisplayName="Assign - Count consecutive stable snapshots" sap2010:WorkflowViewState.IdRef="Assign_34">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:Int32">[If(String.Equals(pageSignature, previousSampleSignature, StringComparison.Ordinal), stableSamples + 1, 1)]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign DisplayName="Assign - Remember snapshot" sap2010:WorkflowViewState.IdRef="Assign_35">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[previousSampleSignature]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">[pageSignature]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                      </Sequence>
+                                    </If.Then>
+                                    <If.Else>
+                                      <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                                        <Assign DisplayName="Assign - Reset unchanged page samples" sap2010:WorkflowViewState.IdRef="Assign_36">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign DisplayName="Assign - Clear previous sample" sap2010:WorkflowViewState.IdRef="Assign_37">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[previousSampleSignature]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                      </Sequence>
+                                    </If.Else>
+                                  </If>
+                                </Sequence>
+                              </If.Then>
+                              <If.Else>
+                                <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                                  <Assign DisplayName="Assign - Reset incomplete samples" sap2010:WorkflowViewState.IdRef="Assign_38">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                  <Assign DisplayName="Assign - Clear previous sample" sap2010:WorkflowViewState.IdRef="Assign_39">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:String">[previousSampleSignature]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                </Sequence>
+                              </If.Else>
+                            </If>
+                          </Sequence>
+                        </TryCatch.Try>
+                        <TryCatch.Catches>
+                          <Catch xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" x:TypeArguments="s:Exception">
+                            <ActivityAction x:TypeArguments="s:Exception">
+                              <ActivityAction.Argument>
+                                <DelegateInArgument x:TypeArguments="s:Exception" Name="readException"/>
+                              </ActivityAction.Argument>
+                              <Sequence DisplayName="Sequence - Reset failed snapshot" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                                <Assign DisplayName="Assign - Invalidate failed snapshot" sap2010:WorkflowViewState.IdRef="Assign_42">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:Boolean">[pageSampleValid]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign DisplayName="Assign - Reset stable samples" sap2010:WorkflowViewState.IdRef="Assign_43">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <Assign DisplayName="Assign - Clear previous sample" sap2010:WorkflowViewState.IdRef="Assign_44">
+                                  <Assign.To>
+                                    <OutArgument x:TypeArguments="x:String">[previousSampleSignature]</OutArgument>
+                                  </Assign.To>
+                                  <Assign.Value>
+                                    <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+                                  </Assign.Value>
+                                </Assign>
+                                <ui:LogMessage Level="[UiPath.Core.Activities.LogLevel.Trace]" Message="[String.Format(&quot;Product list is not ready: {0}&quot;, readException.Message)]" DisplayName="Log Message - Product snapshot not ready" sap2010:WorkflowViewState.IdRef="LogMessage_3"/>
+                              </Sequence>
+                            </ActivityAction>
+                          </Catch>
+                        </TryCatch.Catches>
+                      </TryCatch>
+                    </Sequence>
+                  </ActivityAction>
+                </ui:RetryScope.ActivityBody>
+                <ui:RetryScope.Condition>
+                  <ActivityFunc x:TypeArguments="x:Boolean">
+                    <ui:CheckTrue Expression="[pageSampleValid AndAlso stableSamples &gt;= 3 AndAlso Not String.Equals(pageSignature, previousPageSignature, StringComparison.Ordinal)]" ErrorMessage="[&quot;Product list did not become stable and ready within the expected time.&quot;]" DisplayName="Check True - Product list is ready" sap2010:WorkflowViewState.IdRef="CheckTrue_2"/>
+                  </ActivityFunc>
+                </ui:RetryScope.Condition>
+              </ui:RetryScope>
+              <ui:LogMessage DisplayName="Log Message - Category selected" sap:VirtualizedContainerService.HintSize="434,141" sap2010:WorkflowViewState.IdRef="LogMessage_13" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[String.Format(&quot;The {0} category has been selected on the browser.&quot;,in_category)]"/>
+            </Sequence>
+            <Assign DisplayName="Assign - Has a possible next page" sap:VirtualizedContainerService.HintSize="724,82" sap2010:WorkflowViewState.IdRef="Assign_22">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Boolean">[hasNextPage]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Assign - Initialize visited product pages" sap2010:WorkflowViewState.IdRef="Assign_45">
+              <Assign.To>
+                <OutArgument x:TypeArguments="scg:HashSet(x:String)">[visitedPageSignatures]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="scg:HashSet(x:String)">[New HashSet(Of String)(StringComparer.Ordinal)]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="[hasNextPage]" DisplayName="While - There is a next page" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1" MaxIterations="15">
+              <ui:InterruptibleWhile.Body>
+                <Sequence DisplayName="Body" sap2010:WorkflowViewState.IdRef="Sequence_27">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <If Condition="[visitedPageSignatures.Contains(pageSignature)]" DisplayName="If - Page has already been processed" sap2010:WorkflowViewState.IdRef="If_5">
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                        <Throw Exception="[New SystemException(&quot;Pagination returned an already processed product page.&quot;)]" DisplayName="Throw - Repeated product page" sap2010:WorkflowViewState.IdRef="Throw_3"/>
+                      </Sequence>
+                    </If.Then>
+                  </If>
+                  <Assign DisplayName="Assign - Remember current product page" sap2010:WorkflowViewState.IdRef="Assign_46">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Int32">[pageNumber]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Int32">[pageNumber + 1]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Assign - Register current page signature" sap2010:WorkflowViewState.IdRef="Assign_47">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Boolean">[pageRegistered]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Boolean">[visitedPageSignatures.Add(pageSignature)]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <ui:LogMessage DisplayName="Log Message - Data extracted for category" sap:VirtualizedContainerService.HintSize="648,141" sap2010:WorkflowViewState.IdRef="LogMessage_14" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[String.Format(&quot;Successfully extracted {0} products from page {1} of category {2}.&quot;, productsDataTable.Rows.Count, pageNumber, formattedCategory)]"/>
+                  <Sequence DisplayName="Filter and find product" sap:VirtualizedContainerService.HintSize="648,2176" sap2010:WorkflowViewState.IdRef="Sequence_24">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If Condition="[Not productsDataTable.Columns.Contains(&quot;NumericPrice&quot;)]" DisplayName="If - No Numeric Price column" sap:VirtualizedContainerService.HintSize="586,456" sap2010:WorkflowViewState.IdRef="If_9">
+                      <If.Then>
+                        <Sequence sap:VirtualizedContainerService.HintSize="376,274" sap2010:WorkflowViewState.IdRef="Sequence_30">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:AddDataColumn x:TypeArguments="x:Int32" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="NumericPrice" DataTable="[productsDataTable]" DisplayName="Add Data Column - Numeric price" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_5">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:AddDataColumn>
+                        </Sequence>
+                      </If.Then>
+                      <If.Else>
+                        <Sequence sap2010:WorkflowViewState.IdRef="Sequence_31"/>
+                      </If.Else>
+                    </If>
+                    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[productsDataTable]" DisplayName="For Each Row in Data Table - Fill in numeric price column" sap:VirtualizedContainerService.HintSize="586,356" sap2010:WorkflowViewState.IdRef="ForEachRow_3">
+                      <ui:ForEachRow.Body>
+                        <ActivityAction x:TypeArguments="sd:DataRow">
+                          <ActivityAction.Argument>
+                            <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow"/>
+                          </ActivityAction.Argument>
+                          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="476,170" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <Assign DisplayName="Assign - Price in numeric price" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_14">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:Object">[CurrentRow("NumericPrice")]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:Int32">[Convert.ToInt32(CurrentRow("Price").ToString.Trim.Replace("$", ""))]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                          </Sequence>
+                        </ActivityAction>
+                      </ui:ForEachRow.Body>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:ForEachRow>
+                    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[productsDataTable]" DisplayName="For each row in data table - Find most expensive that matches filter" sap:VirtualizedContainerService.HintSize="586,1173" sap2010:WorkflowViewState.IdRef="ForEachRow_4">
+                      <ui:ForEachRow.Body>
+                        <ActivityAction x:TypeArguments="sd:DataRow">
+                          <ActivityAction.Argument>
+                            <DelegateInArgument x:TypeArguments="sd:DataRow" Name="product"/>
+                          </ActivityAction.Argument>
+                          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="552,987" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <If Condition="[CInt(product(&quot;NumericPrice&quot;)) &gt;= in_minBudget AndAlso CInt(product(&quot;NumericPrice&quot;)) &lt;= in_maxBudget AndAlso&#10;( String.IsNullOrWhiteSpace(in_brand) OrElse&#10;    product(&quot;Name&quot;).ToString.IndexOf(in_brand, StringComparison.OrdinalIgnoreCase) &gt;= 0 ) AndAlso&#10;&#9;CInt(product(&quot;NumericPrice&quot;)) &gt; mostExpensivePrice]" DisplayName="If - Product matches filters and is more expensive" sap:VirtualizedContainerService.HintSize="510,899" sap2010:WorkflowViewState.IdRef="If_7">
+                              <If.Then>
+                                <Sequence sap:VirtualizedContainerService.HintSize="476,717" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <Assign DisplayName="Assign - Update price for comparing" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_15">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:Int32">[mostExpensivePrice]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:Int32">[CInt(product("NumericPrice"))]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                  <Assign DisplayName="Assign - Update description" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_16">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:String">[out_productDescription]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:String">[product("Description").ToString.Trim]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                  <Assign DisplayName="Assign - Update name" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_17">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:String">[out_productName]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:String">[product("Name").ToString.Trim]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                  <Assign DisplayName="Assign - Update price" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_18">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:Int32">[out_productPrice]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:Int32">[CInt(product("NumericPrice"))]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                  <ui:LogMessage DisplayName="Log Message - New product found" sap:VirtualizedContainerService.HintSize="434,141" sap2010:WorkflowViewState.IdRef="LogMessage_15" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[String.Format(&quot;New most expensive filtered product found, priced at: {0}&quot;,out_productPrice)]"/>
+                                </Sequence>
+                              </If.Then>
+                              <If.Else>
+                                <Sequence sap2010:WorkflowViewState.IdRef="Sequence_20"/>
+                              </If.Else>
+                            </If>
+                          </Sequence>
+                        </ActivityAction>
+                      </ui:ForEachRow.Body>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:ForEachRow>
+                  </Sequence>
+                  <Assign DisplayName="Assign - Reset possible next page" sap2010:WorkflowViewState.IdRef="Assign_48">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Boolean">[hasNextPage]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <If Condition="[cardCountAfter = maxCardsPerPage AndAlso productsDataTable.Rows.Count = maxCardsPerPage]" DisplayName="If - Current page has maximum number of cards" sap2010:WorkflowViewState.IdRef="If_12">
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_36">
+                        <Assign DisplayName="Assign - Reset Next button result" sap2010:WorkflowViewState.IdRef="Assign_49">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Boolean">[nextButtonActive]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <ui:UiElementExists DisplayName="Element Exists - Next button" Exists="[nextButtonActive]" sap:VirtualizedContainerService.HintSize="648,107" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
+                          <ui:UiElementExists.Target>
+                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="19c46a09-fdf8-4bd5-98fe-fbc8cb069f5a" InformativeScreenshot="d9db7a95e964a77603f4de0e2cd6432b" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl tag='BUTTON' aaname='Next' /&gt;" TimeoutMS="3000" WaitForReady="COMPLETE"/>
+                          </ui:UiElementExists.Target>
+                        </ui:UiElementExists>
+                        <Assign DisplayName="Assign - Is there a next page" sap:VirtualizedContainerService.HintSize="648,82" sap2010:WorkflowViewState.IdRef="Assign_23">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Boolean">[hasNextPage]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Boolean">[cardCountAfter = maxCardsPerPage AndAlso productsDataTable.Rows.Count = maxCardsPerPage AndAlso nextButtonActive]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                      </Sequence>
+                    </If.Then>
+                  </If>
+                  <If Condition="[hasNextPage]" DisplayName="If - We have more products" sap2010:WorkflowViewState.IdRef="If_8">
+                    <If.Then>
+                      <Sequence sap2010:WorkflowViewState.IdRef="Sequence_28">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Assign DisplayName="Assign - Remember current page before Next" sap2010:WorkflowViewState.IdRef="Assign_50">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[previousPageSignature]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[pageSignature]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <If Condition="[pageNumber &gt;= 15]" DisplayName="If - Pagination limit reached" sap2010:WorkflowViewState.IdRef="If_13">
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_37">
+                              <Throw Exception="[New SystemException(&quot;Product pagination exceeded the maximum of 15 pages.&quot;)]" DisplayName="Throw - Pagination limit reached" sap2010:WorkflowViewState.IdRef="Throw_4"/>
+                            </Sequence>
+                          </If.Then>
+                        </If>
+                        <ui:Click AlterIfDisabled="{x:Null}" DelayBefore="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" ClickType="CLICK_SINGLE" DisplayName="Click - Next" sap:VirtualizedContainerService.HintSize="410,107" sap2010:WorkflowViewState.IdRef="Click_5" KeyModifiers="None" MouseButton="BTN_LEFT" SimulateClick="True">
+                          <ui:Click.CursorPosition>
+                            <ui:CursorPosition Position="Center">
+                              <ui:CursorPosition.OffsetX>
+                                <InArgument x:TypeArguments="x:Int32"/>
+                              </ui:CursorPosition.OffsetX>
+                              <ui:CursorPosition.OffsetY>
+                                <InArgument x:TypeArguments="x:Int32"/>
+                              </ui:CursorPosition.OffsetY>
+                            </ui:CursorPosition>
+                          </ui:Click.CursorPosition>
+                          <ui:Click.Target>
+                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="01fa2eb0-c897-4bd3-83f6-d618d403670e" InformativeScreenshot="e93703fcad091b3ddbf8ae61fcb78e7f" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl tag='BUTTON' aaname='Next' /&gt;" TimeoutMS="7000" WaitForReady="COMPLETE"/>
+                          </ui:Click.Target>
+                        </ui:Click>
+                        <Assign DisplayName="Assign - Reset page stabilization" sap2010:WorkflowViewState.IdRef="Assign_62">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign DisplayName="Assign - Reset previous sample signature" sap2010:WorkflowViewState.IdRef="Assign_63">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[previousSampleSignature]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <ui:RetryScope ContinueOnError="False" NumberOfRetries="12" RetryInterval="00:00:01" DisplayName="Retry Scope - Wait for different next page" sap2010:WorkflowViewState.IdRef="RetryScope_3">
+                          <ui:RetryScope.ActivityBody>
+                            <ActivityAction>
+                              <Sequence DisplayName="Action - Read current product list" sap2010:WorkflowViewState.IdRef="Sequence_44">
+                                <TryCatch DisplayName="Try Catch - Read complete product snapshot" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+                                  <TryCatch.Try>
+                                    <Sequence DisplayName="Sequence - Extract and validate product cards" sap2010:WorkflowViewState.IdRef="Sequence_42">
+                                      <Assign DisplayName="Assign - Reset current page table" sap2010:WorkflowViewState.IdRef="Assign_51">
+                                        <Assign.To>
+                                          <OutArgument x:TypeArguments="sd:DataTable">[productsDataTable]</OutArgument>
+                                        </Assign.To>
+                                        <Assign.Value>
+                                          <InArgument x:TypeArguments="sd:DataTable">[New DataTable]</InArgument>
+                                        </Assign.Value>
+                                      </Assign>
+                                      <ui:FindChildren Children="[productCards]" Filter="&lt;webctrl tag='H4' /&gt;" Scope="FIND_DESCENDANTS" ContinueOnError="False" DisplayName="Find Children - Product cards before extraction" sap2010:WorkflowViewState.IdRef="FindChildren_5">
+                                        <ui:FindChildren.Target>
+                                          <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="1b1a2ff2-eaac-4149-bf97-fbade2f62a4b" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl id='tbodyid' tag='DIV' /&gt;" TimeoutMS="5000" WaitForReady="COMPLETE"/>
+                                        </ui:FindChildren.Target>
+                                      </ui:FindChildren>
+                                      <Assign DisplayName="Assign - Count product cards" sap2010:WorkflowViewState.IdRef="Assign_52">
+                                        <Assign.To>
+                                          <OutArgument x:TypeArguments="x:Int32">[cardCountBefore]</OutArgument>
+                                        </Assign.To>
+                                        <Assign.Value>
+                                          <InArgument x:TypeArguments="x:Int32">[If(productCards Is Nothing, 0, productCards.Count())]</InArgument>
+                                        </Assign.Value>
+                                      </Assign>
+                                      <ui:ExtractData NextLinkSelector="{x:Null}" sap2010:Annotation.AnnotationText="Name, Price, Description" DataTable="[productsDataTable]" DelayBetweenPagesMS="3000" DisplayName="Extract Structured Data - Current page only" ExtractMetadata="&lt;extract&gt;&lt;row exact='1'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;/row&gt;&lt;column exact='1' name='Name' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='h4' idx='1' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;/column&gt;&lt;column exact='1' name='Price' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='h5' idx='1' /&gt;&lt;/column&gt;&lt;column exact='1' name='Description' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='p' idx='1' /&gt;&lt;/column&gt;&lt;/extract&gt;" sap:VirtualizedContainerService.HintSize="648,138" sap2010:WorkflowViewState.IdRef="ExtractData_4" MaxNumberOfResults="50" SimulateClick="True" ContinueOnError="False">
+                                        <ui:ExtractData.Target>
+                                          <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d317a947-e77d-4fbd-9599-76616dd8fb6a" InformativeScreenshot="dec5edbfde982b505adec17727cfad5a" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl id='tbodyid' tag='DIV' /&gt;" TimeoutMS="15000" WaitForReady="COMPLETE"/>
+                                        </ui:ExtractData.Target>
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                      </ui:ExtractData>
+                                      <ui:FindChildren Children="[productCards]" Filter="&lt;webctrl tag='H4' /&gt;" Scope="FIND_DESCENDANTS" ContinueOnError="False" DisplayName="Find Children - Product cards after extraction" sap2010:WorkflowViewState.IdRef="FindChildren_6">
+                                        <ui:FindChildren.Target>
+                                          <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="7df9b20a-39e2-4459-a818-56201558c90f" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl id='tbodyid' tag='DIV' /&gt;" TimeoutMS="5000" WaitForReady="COMPLETE"/>
+                                        </ui:FindChildren.Target>
+                                      </ui:FindChildren>
+                                      <Assign DisplayName="Assign - Count product cards" sap2010:WorkflowViewState.IdRef="Assign_53">
+                                        <Assign.To>
+                                          <OutArgument x:TypeArguments="x:Int32">[cardCountAfter]</OutArgument>
+                                        </Assign.To>
+                                        <Assign.Value>
+                                          <InArgument x:TypeArguments="x:Int32">[If(productCards Is Nothing, 0, productCards.Count())]</InArgument>
+                                        </Assign.Value>
+                                      </Assign>
+                                      <Assign DisplayName="Assign - Validate extracted product list" sap2010:WorkflowViewState.IdRef="Assign_54">
+                                        <Assign.To>
+                                          <OutArgument x:TypeArguments="x:Boolean">[pageSampleValid]</OutArgument>
+                                        </Assign.To>
+                                        <Assign.Value>
+                                          <InArgument x:TypeArguments="x:Boolean">[productsDataTable IsNot Nothing AndAlso productsDataTable.Columns.Contains("Name") AndAlso productsDataTable.Columns.Contains("Price") AndAlso productsDataTable.Columns.Contains("Description") AndAlso cardCountBefore &gt; 0 AndAlso cardCountBefore &lt;= maxCardsPerPage AndAlso cardCountBefore = cardCountAfter AndAlso productsDataTable.Rows.Count = cardCountAfter AndAlso productsDataTable.AsEnumerable().All(Function(productRow) Not String.IsNullOrWhiteSpace(productRow("Name").ToString) AndAlso Not String.IsNullOrWhiteSpace(productRow("Price").ToString.Trim.Replace("$", "")) AndAlso productRow("Price").ToString.Trim.Replace("$", "").Trim.All(Function(priceChar) priceChar &gt;= "0"c AndAlso priceChar &lt;= "9"c)) AndAlso productsDataTable.AsEnumerable().Select(Function(productRow) productRow("Name").ToString.Trim).Distinct(StringComparer.OrdinalIgnoreCase).Count() = cardCountAfter]</InArgument>
+                                        </Assign.Value>
+                                      </Assign>
+                                      <If Condition="[pageSampleValid]" DisplayName="If - Product snapshot is valid" sap2010:WorkflowViewState.IdRef="If_15">
+                                        <If.Then>
+                                          <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_40">
+                                            <Assign DisplayName="Assign - Build current page signature" sap2010:WorkflowViewState.IdRef="Assign_55">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:String">[pageSignature]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:String">[String.Join("|", productsDataTable.AsEnumerable().Select(Function(productRow) String.Join(":", New String() {productRow("Name").ToString.Trim, productRow("Price").ToString.Trim, productRow("Description").ToString.Trim}.Select(Function(fieldValue) fieldValue.Length.ToString &amp; "#" &amp; fieldValue))))]</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                            <If Condition="[pageSampleValid AndAlso Not String.Equals(pageSignature, previousPageSignature, StringComparison.Ordinal)]" DisplayName="If - Product list is ready" sap2010:WorkflowViewState.IdRef="If_14">
+                                              <If.Then>
+                                                <Sequence DisplayName="Then" sap2010:WorkflowViewState.IdRef="Sequence_38">
+                                                  <Assign DisplayName="Assign - Count consecutive stable snapshots" sap2010:WorkflowViewState.IdRef="Assign_56">
+                                                    <Assign.To>
+                                                      <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+                                                    </Assign.To>
+                                                    <Assign.Value>
+                                                      <InArgument x:TypeArguments="x:Int32">[If(String.Equals(pageSignature, previousSampleSignature, StringComparison.Ordinal), stableSamples + 1, 1)]</InArgument>
+                                                    </Assign.Value>
+                                                  </Assign>
+                                                  <Assign DisplayName="Assign - Remember snapshot" sap2010:WorkflowViewState.IdRef="Assign_57">
+                                                    <Assign.To>
+                                                      <OutArgument x:TypeArguments="x:String">[previousSampleSignature]</OutArgument>
+                                                    </Assign.To>
+                                                    <Assign.Value>
+                                                      <InArgument x:TypeArguments="x:String">[pageSignature]</InArgument>
+                                                    </Assign.Value>
+                                                  </Assign>
+                                                </Sequence>
+                                              </If.Then>
+                                              <If.Else>
+                                                <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_39">
+                                                  <Assign DisplayName="Assign - Reset unchanged page samples" sap2010:WorkflowViewState.IdRef="Assign_58">
+                                                    <Assign.To>
+                                                      <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+                                                    </Assign.To>
+                                                    <Assign.Value>
+                                                      <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                                                    </Assign.Value>
+                                                  </Assign>
+                                                  <Assign DisplayName="Assign - Clear previous sample" sap2010:WorkflowViewState.IdRef="Assign_59">
+                                                    <Assign.To>
+                                                      <OutArgument x:TypeArguments="x:String">[previousSampleSignature]</OutArgument>
+                                                    </Assign.To>
+                                                    <Assign.Value>
+                                                      <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+                                                    </Assign.Value>
+                                                  </Assign>
+                                                </Sequence>
+                                              </If.Else>
+                                            </If>
+                                          </Sequence>
+                                        </If.Then>
+                                        <If.Else>
+                                          <Sequence DisplayName="Else" sap2010:WorkflowViewState.IdRef="Sequence_41">
+                                            <Assign DisplayName="Assign - Reset incomplete samples" sap2010:WorkflowViewState.IdRef="Assign_60">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                            <Assign DisplayName="Assign - Clear previous sample" sap2010:WorkflowViewState.IdRef="Assign_61">
+                                              <Assign.To>
+                                                <OutArgument x:TypeArguments="x:String">[previousSampleSignature]</OutArgument>
+                                              </Assign.To>
+                                              <Assign.Value>
+                                                <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+                                              </Assign.Value>
+                                            </Assign>
+                                          </Sequence>
+                                        </If.Else>
+                                      </If>
+                                    </Sequence>
+                                  </TryCatch.Try>
+                                  <TryCatch.Catches>
+                                    <Catch xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" x:TypeArguments="s:Exception">
+                                      <ActivityAction x:TypeArguments="s:Exception">
+                                        <ActivityAction.Argument>
+                                          <DelegateInArgument x:TypeArguments="s:Exception" Name="readException"/>
+                                        </ActivityAction.Argument>
+                                        <Sequence DisplayName="Sequence - Reset failed snapshot" sap2010:WorkflowViewState.IdRef="Sequence_43">
+                                          <Assign DisplayName="Assign - Invalidate failed snapshot" sap2010:WorkflowViewState.IdRef="Assign_64">
+                                            <Assign.To>
+                                              <OutArgument x:TypeArguments="x:Boolean">[pageSampleValid]</OutArgument>
+                                            </Assign.To>
+                                            <Assign.Value>
+                                              <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                                            </Assign.Value>
+                                          </Assign>
+                                          <Assign DisplayName="Assign - Reset stable samples" sap2010:WorkflowViewState.IdRef="Assign_65">
+                                            <Assign.To>
+                                              <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
+                                            </Assign.To>
+                                            <Assign.Value>
+                                              <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                                            </Assign.Value>
+                                          </Assign>
+                                          <Assign DisplayName="Assign - Clear previous sample" sap2010:WorkflowViewState.IdRef="Assign_66">
+                                            <Assign.To>
+                                              <OutArgument x:TypeArguments="x:String">[previousSampleSignature]</OutArgument>
+                                            </Assign.To>
+                                            <Assign.Value>
+                                              <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
+                                            </Assign.Value>
+                                          </Assign>
+                                          <ui:LogMessage Level="[UiPath.Core.Activities.LogLevel.Trace]" Message="[String.Format(&quot;Product list is not ready: {0}&quot;, readException.Message)]" DisplayName="Log Message - Product snapshot not ready" sap2010:WorkflowViewState.IdRef="LogMessage_4"/>
+                                        </Sequence>
+                                      </ActivityAction>
+                                    </Catch>
+                                  </TryCatch.Catches>
+                                </TryCatch>
+                              </Sequence>
+                            </ActivityAction>
+                          </ui:RetryScope.ActivityBody>
+                          <ui:RetryScope.Condition>
+                            <ActivityFunc x:TypeArguments="x:Boolean">
+                              <ui:CheckTrue Expression="[pageSampleValid AndAlso stableSamples &gt;= 3 AndAlso Not String.Equals(pageSignature, previousPageSignature, StringComparison.Ordinal)]" ErrorMessage="[&quot;Product list did not become stable and ready within the expected time.&quot;]" DisplayName="Check True - Product list is ready" sap2010:WorkflowViewState.IdRef="CheckTrue_3"/>
+                            </ActivityFunc>
+                          </ui:RetryScope.Condition>
+                        </ui:RetryScope>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence sap2010:WorkflowViewState.IdRef="Sequence_29"/>
+                    </If.Else>
+                  </If>
+                </Sequence>
+              </ui:InterruptibleWhile.Body>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:InterruptibleWhile>
+          </Sequence>
+        </ActivityAction>
+      </ui:BrowserScope.Body>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:BrowserScope>
+    <If Condition="[Not String.IsNullOrWhiteSpace(out_productName)]" DisplayName="If - Match found in products" sap:VirtualizedContainerService.HintSize="820,640" sap2010:WorkflowViewState.IdRef="If_6">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence sap:VirtualizedContainerService.HintSize="376,229" sap2010:WorkflowViewState.IdRef="Sequence_22">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="334,141" sap2010:WorkflowViewState.IdRef="LogMessage_16" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[String.Format(&#10;    &quot;Most expensive matching product found: {0}, price: {1}.&quot;,&#10;    out_productName,&#10;    out_productPrice&#10;)]"/>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence sap:VirtualizedContainerService.HintSize="376,229" sap2010:WorkflowViewState.IdRef="Sequence_23">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:LogMessage DisplayName="Log Message - No product found" sap:VirtualizedContainerService.HintSize="334,141" sap2010:WorkflowViewState.IdRef="LogMessage_17" Level="[UiPath.Core.Activities.LogLevel.Warn]" Message="[String.Format(&#10;    &quot;No product was found for category {0}, brand {1}, minimum budget {2}, maximum budget {3}.&quot;,&#10;    in_category,&#10;    If(String.IsNullOrWhiteSpace(in_brand), &quot;Any&quot;, in_brand),&#10;    in_minBudget,&#10;    in_maxBudget&#10;)]"/>
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:LogMessage DisplayName="Log Message - Workflow ended" sap:VirtualizedContainerService.HintSize="820,141" sap2010:WorkflowViewState.IdRef="LogMessage_12" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;Finished GetExpensiveFilteredProduct workflow.&quot;]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:LogMessage>
+  </Sequence>
+</Activity>
