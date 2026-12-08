@@ -1,9 +1,19 @@
+.local/
 
-################################################################################
-# Added by UiPath Studio
-# Prevent caching and local artifacts from being committed
-################################################################################
-.local
-################################################################################
-# End of UiPath Studio common ignores
-################################################################################
+/Exceptions_Screenshots/
+
+/Data/Output/*
+!/Data/Output/placeholder.txt
+!/Data/Output/.gitkeep
+
+/Data/Temp/*
+!/Data/Temp/placeholder.txt
+!/Data/Temp/.gitkeep
+
+*.log
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+~$*.xlsx
