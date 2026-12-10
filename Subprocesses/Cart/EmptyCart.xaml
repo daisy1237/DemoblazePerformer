@@ -110,20 +110,20 @@
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="EmptyCart" sap:VirtualizedContainerService.HintSize="1542,2155" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="EmptyCart" sap:VirtualizedContainerService.HintSize="1542.0000000000002,2213" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:LogMessage DisplayName="Log Message - Cart Workflow started" sap:VirtualizedContainerService.HintSize="1542,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;The empty cart workflow started.&quot;]" />
-    <ui:BrowserScope SearchScope="{x:Null}" Selector="{x:Null}" TimeoutMS="{x:Null}" Browser="[io_browser]" BrowserType="Chrome" DisplayName="Attach Browser - Opened demoblaze browser" sap:VirtualizedContainerService.HintSize="1542,1791" sap2010:WorkflowViewState.IdRef="BrowserScope_1" UiBrowser="[io_browser]">
+    <ui:BrowserScope SearchScope="{x:Null}" Selector="{x:Null}" TimeoutMS="{x:Null}" Browser="[io_browser]" BrowserType="Chrome" DisplayName="Attach Browser - Opened demoblaze browser" sap:VirtualizedContainerService.HintSize="1542,1849" sap2010:WorkflowViewState.IdRef="BrowserScope_1" UiBrowser="[io_browser]">
       <ui:BrowserScope.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="1508,1650" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="1508,1708" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <Sequence.Variables>
               <Variable x:TypeArguments="x:Decimal" Name="cartPriceSum" />
               <Variable x:TypeArguments="x:String" Name="cartTotalText" />
@@ -144,21 +144,11 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:Click AlterIfDisabled="{x:Null}" SendWindowMessages="{x:Null}" ClickType="CLICK_SINGLE" ContinueOnError="False" DelayBefore="0" DelayMS="0" DisplayName="Click - Cart button" sap:VirtualizedContainerService.HintSize="1474,119" sap2010:WorkflowViewState.IdRef="Click_1" KeyModifiers="None" MouseButton="BTN_LEFT" SimulateClick="True">
-              <ui:Click.CursorPosition>
-                <ui:CursorPosition Position="Center">
-                  <ui:CursorPosition.OffsetX>
-                    <InArgument x:TypeArguments="x:Int32" />
-                  </ui:CursorPosition.OffsetX>
-                  <ui:CursorPosition.OffsetY>
-                    <InArgument x:TypeArguments="x:Int32" />
-                  </ui:CursorPosition.OffsetY>
-                </ui:CursorPosition>
-              </ui:Click.CursorPosition>
-              <ui:Click.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d2b92980-1b98-41dc-ab75-bf19f83a2d7a" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl tag='A' aaname='Cart' /&gt;" TimeoutMS="15000" WaitForReady="COMPLETE" />
-              </ui:Click.Target>
-            </ui:Click>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="NavigateToCart - Invoke Workflow File (Subprocesses\Navigation\NavigateToCart.xaml)" sap:VirtualizedContainerService.HintSize="1474,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Subprocesses\Navigation\NavigateToCart.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="ui:Browser" x:Key="io_browser">[io_browser]</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+            </ui:InvokeWorkflowFile>
             <ui:LogMessage DisplayName="Log Message - Shopping cart opened" sap:VirtualizedContainerService.HintSize="1474,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;The shopping cart page has been opened.&quot;]" />
             <Assign DisplayName="Assign - Initialize cleanup completion" sap:VirtualizedContainerService.HintSize="1474,175" sap2010:WorkflowViewState.IdRef="Assign_1">
               <Assign.To>

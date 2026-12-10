@@ -1,5 +1,6 @@
 <Activity mc:Ignorable="sap sap2010" x:Class="AddProductToCart" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
+    <x:Property Name="io_productsInCart" Type="InOutArgument(scg:Dictionary(x:String, x:Int32))" />
     <x:Property Name="in_productName" Type="InArgument(x:String)" />
     <x:Property Name="in_productPrice" Type="InArgument(x:Int32)" />
     <x:Property Name="in_productDescription" Type="InArgument(x:String)" />
@@ -97,22 +98,23 @@
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
       <AssemblyReference>System.Linq.Expressions</AssemblyReference>
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="AddProductToCart" sap:VirtualizedContainerService.HintSize="1197,6290" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="AddProductToCart" sap:VirtualizedContainerService.HintSize="1199,6465" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:LogMessage DisplayName="Log Message - workflow started" sap:VirtualizedContainerService.HintSize="718,175" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[String.Format(&quot;The AddProductToCart workflow started with {0}, {1}, {2} input arguments.&quot;,in_productName,in_productPrice,in_productDescription)]" />
-    <ui:BrowserScope SearchScope="{x:Null}" Selector="{x:Null}" TimeoutMS="{x:Null}" Browser="[io_browser]" BrowserType="Chrome" DisplayName="Attach Browser - Opened demoblaze website" sap:VirtualizedContainerService.HintSize="718,5926" sap2010:WorkflowViewState.IdRef="BrowserScope_1" UiBrowser="[io_browser]">
+    <ui:BrowserScope SearchScope="{x:Null}" Selector="{x:Null}" TimeoutMS="{x:Null}" Browser="[io_browser]" BrowserType="Chrome" DisplayName="Attach Browser - Opened demoblaze website" sap:VirtualizedContainerService.HintSize="718,6101" sap2010:WorkflowViewState.IdRef="BrowserScope_1" UiBrowser="[io_browser]">
       <ui:BrowserScope.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="684,5785" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="684,5960" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <Sequence.Variables>
               <Variable x:TypeArguments="x:Boolean" Name="pageIsLoaded" />
             </Sequence.Variables>
@@ -143,7 +145,7 @@
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
                     <ui:LogMessage DisplayName="Log Message - No product to add" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Error" Message="[&quot;There is no product identified to add to cart.&quot;]" />
-                    <Throw Exception="[New InvalidOperationException(&#xA;    &quot;Invalid arguments received when adding a product to the cart.&quot;&#xA;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_5" />
+                    <Throw DisplayName="Throw - Invalid arguments " Exception="[New InvalidOperationException(&#xA;    &quot;Invalid arguments received when adding a product to the cart.&quot;&#xA;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_5" />
                   </Sequence>
                 </If.Then>
                 <If.Else>
@@ -339,7 +341,7 @@
                 </If.Else>
               </If>
             </Sequence>
-            <Sequence DisplayName="Add product to cart" sap:VirtualizedContainerService.HintSize="650,1995" sap2010:WorkflowViewState.IdRef="Sequence_15">
+            <Sequence DisplayName="Add product to cart" sap:VirtualizedContainerService.HintSize="650,2170" sap2010:WorkflowViewState.IdRef="Sequence_15">
               <Sequence.Variables>
                 <Variable x:TypeArguments="x:Int32" Name="remainingQuantity" />
               </Sequence.Variables>
@@ -405,9 +407,9 @@
                   <InArgument x:TypeArguments="x:Int32">[in_quantity]</InArgument>
                 </Assign.Value>
               </Assign>
-              <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="[remainingQuantity&gt;0]" DisplayName="While - Add requested quantity" sap:VirtualizedContainerService.HintSize="616,849" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_2">
+              <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="[remainingQuantity&gt;0]" DisplayName="While - Add requested quantity" sap:VirtualizedContainerService.HintSize="616,1024" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_2">
                 <ui:InterruptibleWhile.Body>
-                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,727" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,902" sap2010:WorkflowViewState.IdRef="Sequence_21">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -433,8 +435,15 @@
                         <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="8691f1c6-21b1-4f74-9a7c-f36b160870a7" InformativeScreenshot="459cdde6babd1d8afd646bf8570df210" Selector="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='STORE – Google Chrome' /&gt;&lt;ctrl name='www.demoblaze.com afișează mesajul' role='dialog' /&gt;&lt;ctrl name='OK' role='push button' /&gt;" TimeoutMS="15000" WaitForReady="NONE" />
                       </ui:SendHotkey.Target>
                     </ui:SendHotkey>
-                    <ui:LogMessage DisplayName="Log Message - Product added" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[String.Format(&#xA;    &quot;{0} was added to the cart. Remaining quantity: {1}.&quot;,&#xA;    in_productName,&#xA;    remainingQuantity&#xA;)]" />
-                    <Assign DisplayName="Assign - Remove from quantity" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_2">
+                    <Assign DisplayName="Assign - Increment quantity in dictionary" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_4">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:Int32">[io_productsInCart(in_productName)]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:Int32">[io_productsInCart(in_productName)+1]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <Assign DisplayName="Assign - Remove from quantity to be added" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_2">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:Int32">[remainingQuantity]</OutArgument>
                       </Assign.To>
@@ -442,6 +451,7 @@
                         <InArgument x:TypeArguments="x:Int32">[remainingQuantity-1]</InArgument>
                       </Assign.Value>
                     </Assign>
+                    <ui:LogMessage DisplayName="Log Message - Product added" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[String.Format(&#xA;    &quot;{0} was added to the cart. Remaining quantity: {1}.&quot;,&#xA;    in_productName,&#xA;    remainingQuantity&#xA;)]" />
                   </Sequence>
                 </ui:InterruptibleWhile.Body>
               </ui:InterruptibleWhile>

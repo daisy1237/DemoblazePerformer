@@ -1,5 +1,6 @@
 <Activity mc:Ignorable="sap sap2010" x:Class="Process" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
+    <x:Property Name="io_productsInCart" Type="InOutArgument(scg:Dictionary(x:String, x:Int32))" />
     <x:Property Name="in_orderDt" Type="InArgument(sd:DataTable)" />
     <x:Property Name="io_browser" Type="InOutArgument(ui:Browser)" />
     <x:Property sap2010:Annotation.AnnotationText="Transaction item to be processed." Name="in_TransactionItem" Type="InArgument(sd:DataRow)" />
@@ -124,9 +125,11 @@
       <AssemblyReference>System.Linq.AsyncEnumerable</AssemblyReference>
       <AssemblyReference>System.Linq.Parallel</AssemblyReference>
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="1750,8350" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="1199,5658" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Int32" Name="remainingQuantity" />
       <Variable x:TypeArguments="x:Int32" Name="quantityInCart" />
@@ -147,9 +150,9 @@
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Log Message Process Start" sap:VirtualizedContainerService.HintSize="756,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Started Process&quot;]" />
-    <ui:LogMessage DisplayName="Log Message - Processing item" sap:VirtualizedContainerService.HintSize="756,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[String.Format(&#xA;    &quot;Processing order item with reference {0}.&quot;,&#xA;    in_TransactionItem(&#xA;        in_Config(&quot;ReferenceColumn&quot;).ToString&#xA;    ).ToString&#xA;)]" />
-    <Assign DisplayName="Assign - Get category" sap:VirtualizedContainerService.HintSize="756,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+    <ui:LogMessage DisplayName="Log Message Process Start" sap:VirtualizedContainerService.HintSize="720,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Started Process&quot;]" />
+    <ui:LogMessage DisplayName="Log Message - Processing item" sap:VirtualizedContainerService.HintSize="720,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[String.Format(&#xA;    &quot;Processing order item with reference {0}.&quot;,&#xA;    in_TransactionItem(&#xA;        in_Config(&quot;ReferenceColumn&quot;).ToString&#xA;    ).ToString&#xA;)]" />
+    <Assign DisplayName="Assign - Get category" sap:VirtualizedContainerService.HintSize="720,175" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[category]</OutArgument>
       </Assign.To>
@@ -157,7 +160,7 @@
         <InArgument x:TypeArguments="x:String">[in_TransactionItem("Category").ToString.Trim]</InArgument>
       </Assign.Value>
     </Assign>
-    <Assign DisplayName="Assign - Get brand" sap:VirtualizedContainerService.HintSize="756,175" sap2010:WorkflowViewState.IdRef="Assign_2">
+    <Assign DisplayName="Assign - Get brand" sap:VirtualizedContainerService.HintSize="720,175" sap2010:WorkflowViewState.IdRef="Assign_2">
       <Assign.To>
         <OutArgument x:TypeArguments="x:String">[brand]</OutArgument>
       </Assign.To>
@@ -165,7 +168,7 @@
         <InArgument x:TypeArguments="x:String">[in_TransactionItem("Brand").ToString.Trim]</InArgument>
       </Assign.Value>
     </Assign>
-    <Assign DisplayName="Assign - Get quantity" sap:VirtualizedContainerService.HintSize="756,175" sap2010:WorkflowViewState.IdRef="Assign_3">
+    <Assign DisplayName="Assign - Get quantity" sap:VirtualizedContainerService.HintSize="720,175" sap2010:WorkflowViewState.IdRef="Assign_3">
       <Assign.To>
         <OutArgument x:TypeArguments="x:Int32">[quantity]</OutArgument>
       </Assign.To>
@@ -173,7 +176,7 @@
         <InArgument x:TypeArguments="x:Int32">[Convert.ToInt32(in_TransactionItem("Qty"))]</InArgument>
       </Assign.Value>
     </Assign>
-    <Assign DisplayName="Assign - Get minBudget" sap:VirtualizedContainerService.HintSize="756,175" sap2010:WorkflowViewState.IdRef="Assign_5">
+    <Assign DisplayName="Assign - Get minBudget" sap:VirtualizedContainerService.HintSize="720,175" sap2010:WorkflowViewState.IdRef="Assign_5">
       <Assign.To>
         <OutArgument x:TypeArguments="x:Decimal">[minBudget]</OutArgument>
       </Assign.To>
@@ -181,7 +184,7 @@
         <InArgument x:TypeArguments="x:Decimal">[Convert.ToDecimal(in_TransactionItem("Min price per unit"))]</InArgument>
       </Assign.Value>
     </Assign>
-    <Assign DisplayName="Assign - Get maxBudget" sap:VirtualizedContainerService.HintSize="756,175" sap2010:WorkflowViewState.IdRef="Assign_6">
+    <Assign DisplayName="Assign - Get maxBudget" sap:VirtualizedContainerService.HintSize="720,175" sap2010:WorkflowViewState.IdRef="Assign_6">
       <Assign.To>
         <OutArgument x:TypeArguments="x:Decimal">[maxBudget]</OutArgument>
       </Assign.To>
@@ -189,7 +192,7 @@
         <InArgument x:TypeArguments="x:Decimal">[Convert.ToDecimal(in_TransactionItem("Max price per unit"))]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:BrowserScope BrowserType="{x:Null}" SearchScope="{x:Null}" Selector="{x:Null}" TimeoutMS="{x:Null}" Browser="[io_browser]" DisplayName="Attach Browser - Demoblaze" sap:VirtualizedContainerService.HintSize="756,310" sap2010:WorkflowViewState.IdRef="BrowserScope_1" UiBrowser="[io_browser]">
+    <ui:BrowserScope BrowserType="{x:Null}" SearchScope="{x:Null}" Selector="{x:Null}" TimeoutMS="{x:Null}" Browser="[io_browser]" DisplayName="Attach Browser - Demoblaze" sap:VirtualizedContainerService.HintSize="720,310" sap2010:WorkflowViewState.IdRef="BrowserScope_1" UiBrowser="[io_browser]">
       <ui:BrowserScope.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
@@ -206,7 +209,7 @@
         </ActivityAction>
       </ui:BrowserScope.Body>
     </ui:BrowserScope>
-    <If Condition="[String.IsNullOrWhiteSpace(&#xA;    in_TransactionItem(&#xA;        in_Config(&quot;ProductColumn&quot;).ToString&#xA;    ).ToString&#xA;)]" DisplayName="If - Product has not been identified" sap:VirtualizedContainerService.HintSize="756,975" sap2010:WorkflowViewState.IdRef="If_2">
+    <If Condition="[String.IsNullOrWhiteSpace(&#xA;    in_TransactionItem(&#xA;        in_Config(&quot;ProductColumn&quot;).ToString&#xA;    ).ToString&#xA;)]" DisplayName="If - Product has not been identified" sap:VirtualizedContainerService.HintSize="720,975" sap2010:WorkflowViewState.IdRef="If_2">
       <If.Then>
         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,228" sap2010:WorkflowViewState.IdRef="Sequence_5">
           <sap:WorkflowViewStateService.ViewState>
@@ -269,15 +272,15 @@
         </Sequence>
       </If.Else>
     </If>
-    <If Condition="[String.IsNullOrWhiteSpace(productName) AndAlso&#xA;productPrice = 0]" DisplayName="If - No matching product found" sap:VirtualizedContainerService.HintSize="756,5574" sap2010:WorkflowViewState.IdRef="If_1">
+    <If Condition="[String.IsNullOrWhiteSpace(productName) AndAlso&#xA;productPrice = 0]" DisplayName="If - No matching product found" sap:VirtualizedContainerService.HintSize="720,2882" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
-        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="754,874" sap2010:WorkflowViewState.IdRef="Sequence_3">
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="718,874" sap2010:WorkflowViewState.IdRef="Sequence_3">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Assign DisplayName="Assign - Product column" sap:VirtualizedContainerService.HintSize="720,175" sap2010:WorkflowViewState.IdRef="Assign_7">
+          <Assign DisplayName="Assign - Product column" sap:VirtualizedContainerService.HintSize="684,175" sap2010:WorkflowViewState.IdRef="Assign_7">
             <Assign.To>
               <OutArgument x:TypeArguments="x:Object">[in_TransactionItem(in_Config("ProductColumn").ToString)]</OutArgument>
             </Assign.To>
@@ -285,7 +288,7 @@
               <InArgument x:TypeArguments="x:Object">[DBNull.Value]</InArgument>
             </Assign.Value>
           </Assign>
-          <Assign DisplayName="Assign - Product price" sap:VirtualizedContainerService.HintSize="720,175" sap2010:WorkflowViewState.IdRef="Assign_8">
+          <Assign DisplayName="Assign - Product price" sap:VirtualizedContainerService.HintSize="684,175" sap2010:WorkflowViewState.IdRef="Assign_8">
             <Assign.To>
               <OutArgument x:TypeArguments="x:Object">[in_TransactionItem(in_Config("UnitPriceColumn").ToString)]</OutArgument>
             </Assign.To>
@@ -293,7 +296,7 @@
               <InArgument x:TypeArguments="x:Object">[DBNull.Value]</InArgument>
             </Assign.Value>
           </Assign>
-          <Assign DisplayName="Assign - Issue" sap:VirtualizedContainerService.HintSize="720,175" sap2010:WorkflowViewState.IdRef="Assign_9">
+          <Assign DisplayName="Assign - Issue" sap:VirtualizedContainerService.HintSize="684,175" sap2010:WorkflowViewState.IdRef="Assign_9">
             <Assign.To>
               <OutArgument x:TypeArguments="x:Object">[in_TransactionItem(in_Config("IssueColumn").ToString)]</OutArgument>
             </Assign.To>
@@ -301,7 +304,7 @@
               <InArgument x:TypeArguments="x:Object">[in_Config("NoMatchingProductMessage").ToString]</InArgument>
             </Assign.Value>
           </Assign>
-          <Assign DisplayName="Assign - Status" sap:VirtualizedContainerService.HintSize="720,175" sap2010:WorkflowViewState.IdRef="Assign_10">
+          <Assign DisplayName="Assign - Status" sap:VirtualizedContainerService.HintSize="684,175" sap2010:WorkflowViewState.IdRef="Assign_10">
             <Assign.To>
               <OutArgument x:TypeArguments="x:Object">[in_TransactionItem(in_Config("StatusColumn").ToString)]</OutArgument>
             </Assign.To>
@@ -309,18 +312,18 @@
               <InArgument x:TypeArguments="x:Object">[in_Config("FailedItemStatus").ToString]</InArgument>
             </Assign.Value>
           </Assign>
-          <Throw DisplayName="Throw - No match found" Exception="[New BusinessRuleException(&#xA;    in_Config(&quot;NoMatchingProductMessage&quot;).ToString&#xA;)]" sap:VirtualizedContainerService.HintSize="720,114" sap2010:WorkflowViewState.IdRef="Throw_1" />
+          <Throw DisplayName="Throw - No match found" Exception="[New BusinessRuleException(&#xA;    in_Config(&quot;NoMatchingProductMessage&quot;).ToString&#xA;)]" sap:VirtualizedContainerService.HintSize="684,114" sap2010:WorkflowViewState.IdRef="Throw_1" />
         </Sequence>
       </If.Then>
       <If.Else>
-        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="754,4529" sap2010:WorkflowViewState.IdRef="Sequence_4">
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="718,1837" sap2010:WorkflowViewState.IdRef="Sequence_4">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               <x:Boolean x:Key="IsPinned">False</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Assign DisplayName="Assign - Set product found" sap:VirtualizedContainerService.HintSize="720,175" sap2010:WorkflowViewState.IdRef="Assign_11">
+          <Assign DisplayName="Assign - Set product found" sap:VirtualizedContainerService.HintSize="684,175" sap2010:WorkflowViewState.IdRef="Assign_11">
             <Assign.To>
               <OutArgument x:TypeArguments="x:Object">[in_TransactionItem(in_Config("ProductColumn").ToString)]</OutArgument>
             </Assign.To>
@@ -328,7 +331,7 @@
               <InArgument x:TypeArguments="x:Object">[productName]</InArgument>
             </Assign.Value>
           </Assign>
-          <Assign DisplayName="Assign - Set unit price" sap:VirtualizedContainerService.HintSize="720,175" sap2010:WorkflowViewState.IdRef="Assign_12">
+          <Assign DisplayName="Assign - Set unit price" sap:VirtualizedContainerService.HintSize="684,175" sap2010:WorkflowViewState.IdRef="Assign_12">
             <Assign.To>
               <OutArgument x:TypeArguments="x:Object">[in_TransactionItem(in_Config("UnitPriceColumn").ToString)]</OutArgument>
             </Assign.To>
@@ -336,53 +339,26 @@
               <InArgument x:TypeArguments="x:Object">[CDec(productPrice)]</InArgument>
             </Assign.Value>
           </Assign>
-          <Assign DisplayName="Assign - Previously added quantity" sap:VirtualizedContainerService.HintSize="720,175" sap2010:WorkflowViewState.IdRef="Assign_19">
-            <Assign.To>
-              <OutArgument x:TypeArguments="x:Int32">[previousQuantity]</OutArgument>
-            </Assign.To>
-            <Assign.Value>
-              <InArgument x:TypeArguments="x:Int32" xml:space="preserve">[in_orderDt.AsEnumerable().
-    Where(Function(row) _
-        row(in_Config("StatusColumn").ToString).ToString.Equals(
-            in_Config("AddedToCartStatus").ToString,
-            StringComparison.OrdinalIgnoreCase
-        ) AndAlso
-        row(in_Config("ProductColumn").ToString).ToString.Trim.Equals(
-            productName.Trim,
-            StringComparison.OrdinalIgnoreCase
-        )
-    ).
-    Sum(Function(row) Convert.ToInt32(row("Qty")))]</InArgument>
-            </Assign.Value>
-          </Assign>
-          <Assign DisplayName="Assign - Get expected quantity" sap:VirtualizedContainerService.HintSize="720,175" sap2010:WorkflowViewState.IdRef="Assign_20">
-            <Assign.To>
-              <OutArgument x:TypeArguments="x:Int32">[expectedQuantity]</OutArgument>
-            </Assign.To>
-            <Assign.Value>
-              <InArgument x:TypeArguments="x:Int32">[previousQuantity + quantity]</InArgument>
-            </Assign.Value>
-          </Assign>
-          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="GetCartQuantity - Invoke Workflow File (Subprocesses\Shopping\GetCartQuantity.xaml)" sap:VirtualizedContainerService.HintSize="720,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Subprocesses\Cart\GetCartQuantity.xaml">
-            <ui:InvokeWorkflowFile.Arguments>
-              <OutArgument x:TypeArguments="x:Int32" x:Key="out_quantity">[quantityInCart]</OutArgument>
-              <InOutArgument x:TypeArguments="ui:Browser" x:Key="io_browser">[io_browser]</InOutArgument>
-              <InArgument x:TypeArguments="x:String" x:Key="in_productName">[productName]</InArgument>
-            </ui:InvokeWorkflowFile.Arguments>
-          </ui:InvokeWorkflowFile>
-          <If Condition="[quantityInCart &lt; previousQuantity]" DisplayName="If - Previously added products are missing" sap:VirtualizedContainerService.HintSize="720,370" sap2010:WorkflowViewState.IdRef="If_3">
+          <If Condition="[Not io_productsInCart.ContainsKey(productName)]" DisplayName="If - Product not in dictionary" sap:VirtualizedContainerService.HintSize="684,422" sap2010:WorkflowViewState.IdRef="If_7">
             <If.Then>
-              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_7">
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_17">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <Throw DisplayName="Throw - Previously added products are missing" Exception="[New SystemException(String.Format(&quot;Previously completed units are missing for {0}. Expected at least {1}, found {2}.&quot;, productName, previousQuantity, quantityInCart))]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_2" />
+                <Assign DisplayName="Assign - Initialize product in dictionary" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_22">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Int32">[io_productsInCart(productName)]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+                  </Assign.Value>
+                </Assign>
               </Sequence>
             </If.Then>
             <If.Else>
-              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_8">
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_18">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -391,142 +367,50 @@
               </Sequence>
             </If.Else>
           </If>
-          <Assign DisplayName="Assign - Get remaining quantity" sap:VirtualizedContainerService.HintSize="720,175" sap2010:WorkflowViewState.IdRef="Assign_21">
-            <Assign.To>
-              <OutArgument x:TypeArguments="x:Int32">[remainingQuantity]</OutArgument>
-            </Assign.To>
-            <Assign.Value>
-              <InArgument x:TypeArguments="x:Int32">[Math.Max(0, expectedQuantity - quantityInCart)]</InArgument>
-            </Assign.Value>
-          </Assign>
-          <ui:LogMessage DisplayName="Log Message - Quantity situation" sap:VirtualizedContainerService.HintSize="720,175" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[String.Format(&#xA;    &quot;Product: {0}. Expected quantity: {1}. Current quantity: {2}. Remaining quantity: {3}.&quot;,&#xA;    productName,&#xA;    expectedQuantity,&#xA;    quantityInCart,&#xA;    remainingQuantity&#xA;)]" />
-          <If Condition="[remainingQuantity &gt;0]" DisplayName="If - More units need to be added" sap:VirtualizedContainerService.HintSize="720,1451" sap2010:WorkflowViewState.IdRef="If_4">
-            <If.Then>
-              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="718,1054" sap2010:WorkflowViewState.IdRef="Sequence_9">
-                <sap:WorkflowViewStateService.ViewState>
-                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                  </scg:Dictionary>
-                </sap:WorkflowViewStateService.ViewState>
-                <ui:BrowserScope BrowserType="{x:Null}" SearchScope="{x:Null}" Selector="{x:Null}" TimeoutMS="{x:Null}" Browser="[io_browser]" DisplayName="Attach Browser - Demoblaze - navigate to homepage" sap:VirtualizedContainerService.HintSize="684,310" sap2010:WorkflowViewState.IdRef="BrowserScope_3" UiBrowser="[io_browser]">
-                  <ui:BrowserScope.Body>
-                    <ActivityAction x:TypeArguments="x:Object">
-                      <ActivityAction.Argument>
-                        <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
-                      </ActivityAction.Argument>
-                      <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,169" sap2010:WorkflowViewState.IdRef="Sequence_11">
-                        <sap:WorkflowViewStateService.ViewState>
-                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                          </scg:Dictionary>
-                        </sap:WorkflowViewStateService.ViewState>
-                        <ui:NavigateTo Browser="{x:Null}" DisplayName="Navigate To - Home page for adding more product units" sap:VirtualizedContainerService.HintSize="616,109" sap2010:WorkflowViewState.IdRef="NavigateTo_2" Url="[in_Config(&quot;DemoblazeUrl&quot;).tostring]" />
-                      </Sequence>
-                    </ActivityAction>
-                  </ui:BrowserScope.Body>
-                </ui:BrowserScope>
-                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="AddProductToCart - Invoke Workflow File (Subprocesses\Shopping\AddProductToCart.xaml)" sap:VirtualizedContainerService.HintSize="684,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Subprocesses\Shopping\AddProductToCart.xaml">
-                  <ui:InvokeWorkflowFile.Arguments>
-                    <InArgument x:TypeArguments="x:String" x:Key="in_productName">[productName]</InArgument>
-                    <InArgument x:TypeArguments="x:Int32" x:Key="in_productPrice">[productPrice]</InArgument>
-                    <InArgument x:TypeArguments="x:String" x:Key="in_productDescription">[productDescription]</InArgument>
-                    <InOutArgument x:TypeArguments="ui:Browser" x:Key="io_browser">[io_browser]</InOutArgument>
-                    <InArgument x:TypeArguments="x:String" x:Key="in_productCategory">[category]</InArgument>
-                    <InArgument x:TypeArguments="x:Int32" x:Key="in_quantity">[remainingQuantity]</InArgument>
-                  </ui:InvokeWorkflowFile.Arguments>
-                </ui:InvokeWorkflowFile>
-                <ui:RetryScope LogRetriedExceptions="{x:Null}" RetriedExceptionsLogLevel="{x:Null}" ContinueOnError="False" DisplayName="Retry Scope - Verify added quantity" sap:VirtualizedContainerService.HintSize="684,507" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="5" RetryInterval="00:00:02">
-                  <ui:RetryScope.ActivityBody>
-                    <ActivityAction>
-                      <Sequence DisplayName="Action - Read current cart quantity" sap:VirtualizedContainerService.HintSize="450,228" sap2010:WorkflowViewState.IdRef="Sequence_14">
-                        <sap:WorkflowViewStateService.ViewState>
-                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                          </scg:Dictionary>
-                        </sap:WorkflowViewStateService.ViewState>
-                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="GetCartQuantity - Invoke Workflow File (Subprocesses\Shopping\GetCartQuantity.xaml) for quantity verification" sap:VirtualizedContainerService.HintSize="416,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Subprocesses\Cart\GetCartQuantity.xaml">
-                          <ui:InvokeWorkflowFile.Arguments>
-                            <OutArgument x:TypeArguments="x:Int32" x:Key="out_quantity">[quantityInCart]</OutArgument>
-                            <InOutArgument x:TypeArguments="ui:Browser" x:Key="io_browser">[io_browser]</InOutArgument>
-                            <InArgument x:TypeArguments="x:String" x:Key="in_productName">[productName]</InArgument>
-                          </ui:InvokeWorkflowFile.Arguments>
-                        </ui:InvokeWorkflowFile>
-                      </Sequence>
-                    </ActivityAction>
-                  </ui:RetryScope.ActivityBody>
-                  <ui:RetryScope.Condition>
-                    <ActivityFunc x:TypeArguments="x:Boolean">
-                      <ui:CheckTrue DisplayName="Check True - Required quantity reached" ErrorMessage="[String.Format(&quot;Insufficient quantity for product {0}. Expected at least {1}, found {2}.&quot;, productName, expectedQuantity, quantityInCart)]" Expression="[quantityInCart &gt;= expectedQuantity]" sap:VirtualizedContainerService.HintSize="426,131" sap2010:WorkflowViewState.IdRef="CheckTrue_1" />
-                    </ActivityFunc>
-                  </ui:RetryScope.Condition>
+          <ui:BrowserScope BrowserType="{x:Null}" SearchScope="{x:Null}" Selector="{x:Null}" TimeoutMS="{x:Null}" Browser="[io_browser]" DisplayName="Attach Browser - Demoblaze" sap:VirtualizedContainerService.HintSize="684,310" sap2010:WorkflowViewState.IdRef="BrowserScope_4" UiBrowser="[io_browser]">
+            <ui:BrowserScope.Body>
+              <ActivityAction x:TypeArguments="x:Object">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,169" sap2010:WorkflowViewState.IdRef="Sequence_19">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                </ui:RetryScope>
-              </Sequence>
-            </If.Then>
-            <If.Else>
-              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="718,226" sap2010:WorkflowViewState.IdRef="Sequence_10">
-                <sap:WorkflowViewStateService.ViewState>
-                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
-                  </scg:Dictionary>
-                </sap:WorkflowViewStateService.ViewState>
-                <ui:LogMessage DisplayName="Log Message - No additional units required" sap:VirtualizedContainerService.HintSize="684,166" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[String.Format(&quot;No additional units required for {0}. Expected: {1}, found: {2}.&quot;, productName, expectedQuantity, quantityInCart)]" />
-              </Sequence>
-            </If.Else>
-          </If>
-          <If Condition="[quantityInCart &gt; expectedQuantity]" DisplayName="If - Excess cart quantity exists" sap:VirtualizedContainerService.HintSize="720,743" sap2010:WorkflowViewState.IdRef="If_5">
-            <If.Then>
-              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,580" sap2010:WorkflowViewState.IdRef="Sequence_15">
-                <sap:WorkflowViewStateService.ViewState>
-                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                  </scg:Dictionary>
-                </sap:WorkflowViewStateService.ViewState>
-                <ui:LogMessage DisplayName="Log Message - Excess cart quantity detected" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Warn" Message="[String.Format(&quot;Excess quantity detected for {0}. Expected: {1}, found: {2}. Removing surplus only.&quot;, productName, expectedQuantity, quantityInCart)]" />
-                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Workflow File - Remove excess cart quantity" sap:VirtualizedContainerService.HintSize="416,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="Subprocesses\Cart\RemoveExcessCartQuantity.xaml">
-                  <ui:InvokeWorkflowFile.Arguments>
-                    <InOutArgument x:TypeArguments="ui:Browser" x:Key="io_browser">[io_browser]</InOutArgument>
-                    <InArgument x:TypeArguments="x:String" x:Key="in_productName">[productName]</InArgument>
-                    <InArgument x:TypeArguments="x:Int32" x:Key="in_expectedQuantity">[expectedQuantity]</InArgument>
-                  </ui:InvokeWorkflowFile.Arguments>
-                </ui:InvokeWorkflowFile>
-                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Workflow File - Verify quantity after excess removal" sap:VirtualizedContainerService.HintSize="416,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="Subprocesses\Cart\GetCartQuantity.xaml">
-                  <ui:InvokeWorkflowFile.Arguments>
-                    <OutArgument x:TypeArguments="x:Int32" x:Key="out_quantity">[quantityInCart]</OutArgument>
-                    <InOutArgument x:TypeArguments="ui:Browser" x:Key="io_browser">[io_browser]</InOutArgument>
-                    <InArgument x:TypeArguments="x:String" x:Key="in_productName">[productName]</InArgument>
-                  </ui:InvokeWorkflowFile.Arguments>
-                </ui:InvokeWorkflowFile>
-              </Sequence>
-            </If.Then>
-          </If>
-          <If Condition="[quantityInCart &lt;&gt; expectedQuantity]" DisplayName="If - Final cart quantity is incorrect" sap:VirtualizedContainerService.HintSize="720,337" sap2010:WorkflowViewState.IdRef="If_6">
-            <If.Then>
-              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_16">
-                <sap:WorkflowViewStateService.ViewState>
-                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                  </scg:Dictionary>
-                </sap:WorkflowViewStateService.ViewState>
-                <Throw DisplayName="Throw - Final cart quantity mismatch" Exception="[New SystemException(String.Format(&quot;Incorrect final quantity for product {0}. Expected: {1}, found: {2}.&quot;, productName, expectedQuantity, quantityInCart))]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_3" />
-              </Sequence>
-            </If.Then>
-          </If>
-          <Assign DisplayName="Assign - Clear item issue" sap:VirtualizedContainerService.HintSize="720,175" sap2010:WorkflowViewState.IdRef="Assign_13">
+                  <ui:NavigateTo Browser="{x:Null}" DisplayName="Navigate To - Home page before processing" sap:VirtualizedContainerService.HintSize="616,109" sap2010:WorkflowViewState.IdRef="NavigateTo_3" Url="[in_Config(&quot;DemoblazeUrl&quot;).tostring]" />
+                </Sequence>
+              </ActivityAction>
+            </ui:BrowserScope.Body>
+          </ui:BrowserScope>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="AddProductToCart - Invoke Workflow File (Subprocesses\Shopping\AddProductToCart.xaml)" sap:VirtualizedContainerService.HintSize="684,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="Subprocesses\Shopping\AddProductToCart.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InOutArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)" x:Key="io_productsInCart">[io_productsInCart]</InOutArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_productName">[productName]</InArgument>
+              <InArgument x:TypeArguments="x:Int32" x:Key="in_productPrice">[productPrice]</InArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_productDescription">[productDescription]</InArgument>
+              <InOutArgument x:TypeArguments="ui:Browser" x:Key="io_browser">[io_browser]</InOutArgument>
+              <InArgument x:TypeArguments="x:String" x:Key="in_productCategory">[category]</InArgument>
+              <InArgument x:TypeArguments="x:Int32" x:Key="in_quantity">[quantity]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke Workflow File - ValidateCartAfterTransaction" sap:VirtualizedContainerService.HintSize="684,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_8" UnSafe="False" WorkflowFileName="Subprocesses\Cart\ValidateCartAfterTransacrtion.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="x:String" x:Key="in_productName">[productName]</InArgument>
+              <InOutArgument x:TypeArguments="ui:Browser" x:Key="io_browser">[io_browser]</InOutArgument>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Int32)" x:Key="in_productsInCart">[io_productsInCart]</InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+          </ui:InvokeWorkflowFile>
+          <Assign DisplayName="Assign - Clear item issue" sap:VirtualizedContainerService.HintSize="684,175" sap2010:WorkflowViewState.IdRef="Assign_23">
             <Assign.To>
               <OutArgument x:TypeArguments="x:Object">[in_TransactionItem(in_Config("IssueColumn").ToString)]</OutArgument>
             </Assign.To>
             <Assign.Value>
-              <InArgument x:TypeArguments="x:Object">[String.Empty]</InArgument>
+              <InArgument x:TypeArguments="x:Object">[string.Empty]</InArgument>
             </Assign.Value>
           </Assign>
-          <Assign DisplayName="Assign - Set status" sap:VirtualizedContainerService.HintSize="720,166" sap2010:WorkflowViewState.IdRef="Assign_14">
+          <Assign DisplayName="Assign - Set item status" sap:VirtualizedContainerService.HintSize="684,166" sap2010:WorkflowViewState.IdRef="Assign_24">
             <Assign.To>
               <OutArgument x:TypeArguments="x:Object">[in_TransactionItem(in_Config("StatusColumn").ToString)]</OutArgument>
             </Assign.To>
@@ -537,6 +421,6 @@
         </Sequence>
       </If.Else>
     </If>
-    <ui:LogMessage DisplayName="Log Message - Workflow ended" sap:VirtualizedContainerService.HintSize="756,166" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[String.Format(&#xA;    &quot;Order item {0} was successfully added to the cart.&quot;,&#xA;    in_TransactionItem(&#xA;        in_Config(&quot;ReferenceColumn&quot;).ToString&#xA;    ).ToString&#xA;)]" />
+    <ui:LogMessage DisplayName="Log Message - Workflow ended" sap:VirtualizedContainerService.HintSize="720,166" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[String.Format(&#xA;    &quot;Order item {0} was successfully added to the cart.&quot;,&#xA;    in_TransactionItem(&#xA;        in_Config(&quot;ReferenceColumn&quot;).ToString&#xA;    ).ToString&#xA;)]" />
   </Sequence>
 </Activity>

@@ -154,7 +154,7 @@
                 <PickBranch.Trigger>
                   <ui:WaitUiElementAppear FoundElement="{x:Null}" ContinueOnError="False" DisplayName="Find Element - Visible login button" sap:VirtualizedContainerService.HintSize="650,87" sap2010:WorkflowViewState.IdRef="WaitUiElementAppear_8" WaitActive="False" WaitVisible="True">
                     <ui:WaitUiElementAppear.Target>
-                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="a0e59a38-258a-43b4-a087-5a61bf0f8eae" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl id='login2' tag='A' /&gt;" TimeoutMS="30000" WaitForReady="COMPLETE" />
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="a0e59a38-258a-43b4-a087-5a61bf0f8eae" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl id='login2' tag='A' /&gt;" TimeoutMS="25000" WaitForReady="COMPLETE" />
                     </ui:WaitUiElementAppear.Target>
                   </ui:WaitUiElementAppear>
                 </PickBranch.Trigger>
@@ -184,7 +184,7 @@
                 <PickBranch.Trigger>
                   <ui:WaitUiElementAppear ContinueOnError="False" DisplayName="Find Element - Visible welcome label" FoundElement="[usernameLabel]" sap:VirtualizedContainerService.HintSize="650,87" sap2010:WorkflowViewState.IdRef="WaitUiElementAppear_7" WaitActive="False" WaitVisible="True">
                     <ui:WaitUiElementAppear.Target>
-                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="73f36836-a20f-4f5c-9a84-d1da93d1a9ec" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl id='nameofuser' tag='A' /&gt;" TimeoutMS="30000" WaitForReady="COMPLETE" />
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="73f36836-a20f-4f5c-9a84-d1da93d1a9ec" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl id='nameofuser' tag='A' /&gt;" TimeoutMS="25000" WaitForReady="COMPLETE" />
                     </ui:WaitUiElementAppear.Target>
                   </ui:WaitUiElementAppear>
                 </PickBranch.Trigger>
@@ -245,7 +245,7 @@
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
                 <PickBranch.Trigger>
-                  <Delay DisplayName="Delay - Unexpected state timeout" Duration="00:00:29" sap:VirtualizedContainerService.HintSize="650,91" sap2010:WorkflowViewState.IdRef="Delay_2" />
+                  <Delay DisplayName="Delay - Unexpected state timeout" Duration="00:00:24" sap:VirtualizedContainerService.HintSize="650,91" sap2010:WorkflowViewState.IdRef="Delay_2" />
                 </PickBranch.Trigger>
                 <Sequence DisplayName="Handle unexpected browser state" sap:VirtualizedContainerService.HintSize="650,174" sap2010:WorkflowViewState.IdRef="Sequence_18">
                   <sap:WorkflowViewStateService.ViewState>

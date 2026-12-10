@@ -32,7 +32,7 @@
 	"OrderPayment": "73y27hd82"
   },
   "Constants": {
-    "MaxRetryNumber": 2,
+    "MaxRetryNumber": 0,
     "MaxConsecutiveSystemExceptions": 0,
     "ExScreenshotsFolderPath": "Exceptions_Screenshots",
 
