@@ -105,7 +105,7 @@
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Open applications used in the process and do necessary initialization procedures (e.g., login)." DisplayName="Initialize All Applications" sap:VirtualizedContainerService.HintSize="1197,2849" sap2010:WorkflowViewState.IdRef="Sequence_9">
+  <Sequence sap2010:Annotation.AnnotationText="Open applications used in the process and do necessary initialization procedures (e.g., login)." DisplayName="Initialize All Applications" sap:VirtualizedContainerService.HintSize="1750,2849" sap2010:WorkflowViewState.IdRef="Sequence_9">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Int32" Name="expectedQuantity" />
       <Variable x:TypeArguments="x:String" Name="failedProductName" />
@@ -142,7 +142,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="EmptyCart - Invoke Workflow File (Subprocesses\Shopping\EmptyCart.xaml)" sap:VirtualizedContainerService.HintSize="416,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Subprocesses\Shopping\EmptyCart.xaml">
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="EmptyCart - Invoke Workflow File (Subprocesses\Shopping\EmptyCart.xaml)" sap:VirtualizedContainerService.HintSize="416,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Subprocesses\Cart\EmptyCart.xaml">
             <ui:InvokeWorkflowFile.Arguments>
               <InOutArgument x:TypeArguments="ui:Browser" x:Key="io_browser">[io_browser]</InOutArgument>
             </ui:InvokeWorkflowFile.Arguments>
@@ -206,7 +206,7 @@
     Sum(Function(row) Convert.ToInt32(row("Qty")))]</InArgument>
             </Assign.Value>
           </Assign>
-          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="RemoveExcessCartQuantity - Invoke Workflow File (Subprocesses\Shopping\RemoveExcessCartQuantity.xaml)" sap:VirtualizedContainerService.HintSize="416,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Subprocesses\Shopping\RemoveExcessCartQuantity.xaml">
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="RemoveExcessCartQuantity - Invoke Workflow File (Subprocesses\Shopping\RemoveExcessCartQuantity.xaml)" sap:VirtualizedContainerService.HintSize="416,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Subprocesses\Cart\RemoveExcessCartQuantity.xaml">
             <ui:InvokeWorkflowFile.Arguments>
               <InArgument x:TypeArguments="x:Int32" x:Key="in_expectedQuantity">[expectedQuantity]</InArgument>
               <InOutArgument x:TypeArguments="ui:Browser" x:Key="io_browser">[io_browser]</InOutArgument>

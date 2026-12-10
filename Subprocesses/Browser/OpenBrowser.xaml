@@ -1,10 +1,10 @@
-<Activity xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" mc:Ignorable="sap sap2010" x:Class="OpenBrowser">
+<Activity mc:Ignorable="sap sap2010" x:Class="OpenBrowser" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
-    <x:Property Name="in_url" Type="InArgument(x:String)"/>
-    <x:Property Name="out_browser" Type="OutArgument(ui:Browser)"/>
+    <x:Property Name="in_url" Type="InArgument(x:String)" />
+    <x:Property Name="out_browser" Type="OutArgument(ui:Browser)" />
   </x:Members>
   <VisualBasic.Settings>
-    <x:Null/>
+    <x:Null />
   </VisualBasic.Settings>
   <sap:VirtualizedContainerService.HintSize>760,900</sap:VirtualizedContainerService.HintSize>
   <sap2010:WorkflowViewState.IdRef>OpenBrowser_1</sap2010:WorkflowViewState.IdRef>
@@ -86,35 +86,35 @@
       <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="OpenBrowser" sap:VirtualizedContainerService.HintSize="546,770" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="OpenBrowser" sap:VirtualizedContainerService.HintSize="1806,749" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Log Message - Workflow started" sap:VirtualizedContainerService.HintSize="484,141" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;The open browser workflow has started.&quot;]"/>
-    <ui:OpenBrowser AutomaticallyDownloadWebDriver="{x:Null}" CommunicationMethod="{x:Null}" Hidden="{x:Null}" NewSession="{x:Null}" BrowserType="Chrome" DisplayName="Open Browser - Demoblaze" sap:VirtualizedContainerService.HintSize="484,450" sap2010:WorkflowViewState.IdRef="OpenBrowser_2" Private="True" UiBrowser="[out_browser]" Url="[If(String.IsNullOrWhiteSpace(in_url), &quot;https://www.demoblaze.com/index.html&quot;, in_url)]">
+    <ui:LogMessage DisplayName="Log Message - Workflow started" sap:VirtualizedContainerService.HintSize="684,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;The open browser workflow has started.&quot;]" />
+    <ui:OpenBrowser AutomaticallyDownloadWebDriver="{x:Null}" CommunicationMethod="{x:Null}" Hidden="{x:Null}" NewSession="{x:Null}" BrowserType="Chrome" DisplayName="Open Browser - Demoblaze" sap:VirtualizedContainerService.HintSize="684,385" sap2010:WorkflowViewState.IdRef="OpenBrowser_2" Private="True" UiBrowser="[out_browser]" Url="[If(String.IsNullOrWhiteSpace(in_url), &quot;https://www.demoblaze.com/index.html&quot;, in_url)]">
       <ui:OpenBrowser.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
-            <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget"/>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,320" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,227" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:MaximizeWindow Window="{x:Null}" DisplayName="Maximize Window" sap:VirtualizedContainerService.HintSize="388,25" sap2010:WorkflowViewState.IdRef="MaximizeWindow_2"/>
-            <ui:WaitUiElementAppear WaitActive="False" WaitVisible="True" DisplayName="Find Element - Wait for Demoblaze homepage" ContinueOnError="False" sap2010:WorkflowViewState.IdRef="WaitUiElementAppear_1" sap:VirtualizedContainerService.HintSize="388,139">
+            <ui:MaximizeWindow Window="{x:Null}" DisplayName="Maximize Window - Demoblaze tab" sap:VirtualizedContainerService.HintSize="616,57" sap2010:WorkflowViewState.IdRef="MaximizeWindow_2" />
+            <ui:WaitUiElementAppear FoundElement="{x:Null}" ContinueOnError="False" DisplayName="Find Element - Wait for Demoblaze homepage" sap:VirtualizedContainerService.HintSize="616,110" sap2010:WorkflowViewState.IdRef="WaitUiElementAppear_1" WaitActive="False" WaitVisible="True">
               <ui:WaitUiElementAppear.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="81e6b5d2-b1f6-4f31-8acf-64a25f62bbad" Selector="&lt;html app='chrome.exe' url='*demoblaze.com*' /&gt;&lt;webctrl tag='A' aaname='CATEGORIES' /&gt;" TimeoutMS="30000" WaitForReady="COMPLETE"/>
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="81e6b5d2-b1f6-4f31-8acf-64a25f62bbad" Selector="&lt;html app='chrome.exe' url='*demoblaze.com*' /&gt;&lt;webctrl tag='A' aaname='CATEGORIES' /&gt;" TimeoutMS="30000" WaitForReady="COMPLETE" />
               </ui:WaitUiElementAppear.Target>
             </ui:WaitUiElementAppear>
           </Sequence>
         </ActivityAction>
       </ui:OpenBrowser.Body>
     </ui:OpenBrowser>
-    <ui:LogMessage DisplayName="Log Message - Workflow ended" sap:VirtualizedContainerService.HintSize="484,141" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;The open browser workflow has reached the end.&quot;]"/>
+    <ui:LogMessage DisplayName="Log Message - Workflow ended" sap:VirtualizedContainerService.HintSize="684,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="[UiPath.Core.Activities.LogLevel.Info]" Message="[&quot;The open browser workflow has reached the end.&quot;]" />
   </Sequence>
 </Activity>
