@@ -117,15 +117,10 @@
       <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="ValidateOrderCart" sap:VirtualizedContainerService.HintSize="1199,2865" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="ValidateOrderCart" sap:VirtualizedContainerService.HintSize="1067,2865" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Boolean" Name="cartMatches" />
-      <Variable x:TypeArguments="x:String" Name="cartTotalText" />
-      <Variable x:TypeArguments="x:Decimal" Name="actualAmount" />
-      <Variable x:TypeArguments="x:Decimal" Name="expectedAmount" />
       <Variable x:TypeArguments="x:Int32" Name="expectedTotal" />
-      <Variable x:TypeArguments="x:Int32" Name="expectedQuantity" />
-      <Variable x:TypeArguments="x:Int32" Name="quantityInCart" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -154,7 +149,6 @@
           </ActivityAction.Argument>
           <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,2008" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <Sequence.Variables>
-              <Variable x:TypeArguments="x:Boolean" Name="pageLoaded" />
               <Variable x:TypeArguments="sd:DataTable" Name="cartDataTable" />
               <Variable x:TypeArguments="x:Int32" Name="actualTotal" />
             </Sequence.Variables>
@@ -181,9 +175,9 @@
                         <InArgument x:TypeArguments="sd:DataTable">[Nothing]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <ui:ExtractData DelayBetweenPagesMS="{x:Null}" MaxNumberOfResults="{x:Null}" NextLinkSelector="{x:Null}" SimulateClick="{x:Null}" ContinueOnError="False" DataTable="[cartDataTable]" DisplayName="Extract Structured Data - Products in cart" ExtractMetadata="[&quot;&lt;extract&gt;&quot; &amp;&#xA;&quot;&lt;row exact='1'&gt;&lt;webctrl tag='TR' /&gt;&lt;/row&gt;&quot; &amp;&#xA;&quot;&lt;column exact='1' name='Title' attr='text'&gt;&quot; &amp;&#xA;&quot;&lt;webctrl tag='TR' /&gt;&quot; &amp;&#xA;&quot;&lt;webctrl tag='TD' idx='2' /&gt;&quot; &amp;&#xA;&quot;&lt;/column&gt;&quot; &amp;&#xA;&quot;&lt;column exact='1' name='Price' attr='text'&gt;&quot; &amp;&#xA;&quot;&lt;webctrl tag='TR' /&gt;&quot; &amp;&#xA;&quot;&lt;webctrl tag='TD' idx='3' /&gt;&quot; &amp;&#xA;&quot;&lt;/column&gt;&quot; &amp;&#xA;&quot;&lt;/extract&gt;&quot;]" sap:VirtualizedContainerService.HintSize="488,139" sap2010:WorkflowViewState.IdRef="ExtractData_3">
+                    <ui:ExtractData DelayBetweenPagesMS="{x:Null}" MaxNumberOfResults="{x:Null}" NextLinkSelector="{x:Null}" ContinueOnError="False" DataTable="[cartDataTable]" DisplayName="Extract Structured Data - Products in cart" ExtractMetadata="[&quot;&lt;extract&gt;&quot; &amp;&#xA;&quot;&lt;row exact='1'&gt;&lt;webctrl tag='TR' /&gt;&lt;/row&gt;&quot; &amp;&#xA;&quot;&lt;column exact='1' name='Title' attr='text'&gt;&quot; &amp;&#xA;&quot;&lt;webctrl tag='TR' /&gt;&quot; &amp;&#xA;&quot;&lt;webctrl tag='TD' idx='2' /&gt;&quot; &amp;&#xA;&quot;&lt;/column&gt;&quot; &amp;&#xA;&quot;&lt;column exact='1' name='Price' attr='text'&gt;&quot; &amp;&#xA;&quot;&lt;webctrl tag='TR' /&gt;&quot; &amp;&#xA;&quot;&lt;webctrl tag='TD' idx='3' /&gt;&quot; &amp;&#xA;&quot;&lt;/column&gt;&quot; &amp;&#xA;&quot;&lt;/extract&gt;&quot;]" sap:VirtualizedContainerService.HintSize="488,139" sap2010:WorkflowViewState.IdRef="ExtractData_3" SimulateClick="True">
                       <ui:ExtractData.Target>
-                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="4ef0f0e9-4db6-4155-b1a6-690e742dab25" InformativeScreenshot="6d8c2a2cad7d85c32e90407d3451c98c" Selector="&lt;html app='chrome.exe' url='*demoblaze*cart*' /&gt;&lt;webctrl id='tbodyid' tag='TBODY' /&gt;" TimeoutMS="30000" WaitForReady="COMPLETE" />
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="4ef0f0e9-4db6-4155-b1a6-690e742dab25" InformativeScreenshot="6d8c2a2cad7d85c32e90407d3451c98c" Selector="&lt;webctrl id='tbodyid' tag='TBODY' /&gt;" TimeoutMS="30000" WaitForReady="COMPLETE" />
                       </ui:ExtractData.Target>
                     </ui:ExtractData>
                     <Assign DisplayName="Assign - Actual total qty" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_6">
@@ -246,7 +240,7 @@
                                       <InArgument x:TypeArguments="x:Boolean">[cartMatches AndAlso actualQuantity = product.Value]</InArgument>
                                     </Assign.Value>
                                   </Assign>
-                                  <ui:LogMessage DisplayName="Log Message - Product validation details" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_11" Level="Trace" Message="[String.Format(&#xD;&#xA;    &quot;Product: {0}. Quantity in cart: {1}. Expected: {2}.&quot;,&#xD;&#xA;    product.Key,&#xD;&#xA;    actualQuantity,&#xD;&#xA;    product.Value&#xD;&#xA;)]" />
+                                  <ui:LogMessage DisplayName="Log Message - Product validation details" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_11" Level="Trace" Message="[String.Format(&#xA;    &quot;Product: {0}. Quantity in cart: {1}. Expected: {2}.&quot;,&#xA;    product.Key,&#xA;    actualQuantity,&#xA;    product.Value&#xA;)]" />
                                 </Sequence>
                               </ActivityAction>
                             </ui:ForEach.Body>
@@ -268,7 +262,7 @@
               </ui:RetryScope.ActivityBody>
               <ui:RetryScope.Condition>
                 <ActivityFunc x:TypeArguments="x:Boolean">
-                  <ui:CheckTrue DisplayName="Check True - Cart matches expected order" ErrorMessage="[String.Format(&#xD;&#xA;    &quot;Final cart validation failed. Expected total: {0}. Actual total: {1}. Product quantities match: {2}.&quot;,&#xD;&#xA;    expectedTotal,&#xD;&#xA;    actualTotal,&#xD;&#xA;    cartMatches&#xD;&#xA;)]" Expression="[cartMatches]" sap:VirtualizedContainerService.HintSize="498,131" sap2010:WorkflowViewState.IdRef="CheckTrue_1" />
+                  <ui:CheckTrue DisplayName="Check True - Cart matches expected order" ErrorMessage="[String.Format(&#xA;    &quot;Final cart validation failed. Expected total: {0}. Actual total: {1}. Product quantities match: {2}.&quot;,&#xA;    expectedTotal,&#xA;    actualTotal,&#xA;    cartMatches&#xA;)]" Expression="[cartMatches]" sap:VirtualizedContainerService.HintSize="498,131" sap2010:WorkflowViewState.IdRef="CheckTrue_1" />
                 </ActivityFunc>
               </ui:RetryScope.Condition>
             </ui:RetryScope>

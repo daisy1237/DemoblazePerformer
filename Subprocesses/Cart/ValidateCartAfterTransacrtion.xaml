@@ -105,7 +105,7 @@
       <AssemblyReference>System.Data.SqlClient</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="ValidateCartAfterTransacrtion" sap:VirtualizedContainerService.HintSize="1199,2300" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="ValidateCartAfterTransacrtion" sap:VirtualizedContainerService.HintSize="1067,2300" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Int32" Name="expectedTotal" />
       <Variable x:TypeArguments="x:Int32" Name="expectedQuantityForProduct" />
@@ -173,7 +173,7 @@
                 <InArgument x:TypeArguments="sd:DataTable">[Nothing]</InArgument>
               </Assign.Value>
             </Assign>
-            <ui:ExtractData DelayBetweenPagesMS="{x:Null}" MaxNumberOfResults="{x:Null}" NextLinkSelector="{x:Null}" SimulateClick="{x:Null}" ContinueOnError="False" DataTable="[cartDt]" DisplayName="Extract Structured Data - Products in cart" ExtractMetadata="[&quot;&lt;extract&gt;&quot; &amp;&#xA;&quot;&lt;row exact='1'&gt;&lt;webctrl tag='TR' /&gt;&lt;/row&gt;&quot; &amp;&#xA;&quot;&lt;column exact='1' name='Title' attr='text'&gt;&quot; &amp;&#xA;&quot;&lt;webctrl tag='TR' /&gt;&quot; &amp;&#xA;&quot;&lt;webctrl tag='TD' idx='2' /&gt;&quot; &amp;&#xA;&quot;&lt;/column&gt;&quot; &amp;&#xA;&quot;&lt;column exact='1' name='Price' attr='text'&gt;&quot; &amp;&#xA;&quot;&lt;webctrl tag='TR' /&gt;&quot; &amp;&#xA;&quot;&lt;webctrl tag='TD' idx='3' /&gt;&quot; &amp;&#xA;&quot;&lt;/column&gt;&quot; &amp;&#xA;&quot;&lt;/extract&gt;&quot;]" sap:VirtualizedContainerService.HintSize="416,139" sap2010:WorkflowViewState.IdRef="ExtractData_1">
+            <ui:ExtractData DelayBetweenPagesMS="{x:Null}" MaxNumberOfResults="{x:Null}" NextLinkSelector="{x:Null}" ContinueOnError="False" DataTable="[cartDt]" DisplayName="Extract Structured Data - Products in cart" ExtractMetadata="[&quot;&lt;extract&gt;&quot; &amp;&#xA;&quot;&lt;row exact='1'&gt;&lt;webctrl tag='TR' /&gt;&lt;/row&gt;&quot; &amp;&#xA;&quot;&lt;column exact='1' name='Title' attr='text'&gt;&quot; &amp;&#xA;&quot;&lt;webctrl tag='TR' /&gt;&quot; &amp;&#xA;&quot;&lt;webctrl tag='TD' idx='2' /&gt;&quot; &amp;&#xA;&quot;&lt;/column&gt;&quot; &amp;&#xA;&quot;&lt;column exact='1' name='Price' attr='text'&gt;&quot; &amp;&#xA;&quot;&lt;webctrl tag='TR' /&gt;&quot; &amp;&#xA;&quot;&lt;webctrl tag='TD' idx='3' /&gt;&quot; &amp;&#xA;&quot;&lt;/column&gt;&quot; &amp;&#xA;&quot;&lt;/extract&gt;&quot;]" sap:VirtualizedContainerService.HintSize="416,139" sap2010:WorkflowViewState.IdRef="ExtractData_1" SimulateClick="True">
               <ui:ExtractData.Target>
                 <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="4ef0f0e9-4db6-4155-b1a6-690e742dab25" InformativeScreenshot="6d8c2a2cad7d85c32e90407d3451c98c" Selector="&lt;html app='chrome.exe' url='*demoblaze*cart*' /&gt;&lt;webctrl id='tbodyid' tag='TBODY' /&gt;" TimeoutMS="30000" WaitForReady="COMPLETE" />
               </ui:ExtractData.Target>

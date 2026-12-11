@@ -91,7 +91,7 @@
       <AssemblyReference>System.Linq.Expressions</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="OpenBrowser" sap:VirtualizedContainerService.HintSize="1199,749" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="OpenBrowser" sap:VirtualizedContainerService.HintSize="1067,749" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -113,7 +113,7 @@
             <ui:MaximizeWindow Window="{x:Null}" DisplayName="Maximize Window - Demoblaze tab" sap:VirtualizedContainerService.HintSize="616,57" sap2010:WorkflowViewState.IdRef="MaximizeWindow_2" />
             <ui:WaitUiElementAppear FoundElement="{x:Null}" ContinueOnError="False" DisplayName="Find Element - Wait for Demoblaze homepage" sap:VirtualizedContainerService.HintSize="616,110" sap2010:WorkflowViewState.IdRef="WaitUiElementAppear_1" WaitActive="False" WaitVisible="True">
               <ui:WaitUiElementAppear.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="81e6b5d2-b1f6-4f31-8acf-64a25f62bbad" Selector="&lt;html app='chrome.exe' url='*demoblaze.com*' /&gt;&lt;webctrl tag='A' aaname='CATEGORIES' /&gt;" TimeoutMS="30000" WaitForReady="COMPLETE" />
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="81e6b5d2-b1f6-4f31-8acf-64a25f62bbad" Selector="&lt;webctrl tag='A' aaname='CATEGORIES' /&gt;" TimeoutMS="30000" WaitForReady="COMPLETE" />
               </ui:WaitUiElementAppear.Target>
             </ui:WaitUiElementAppear>
           </Sequence>

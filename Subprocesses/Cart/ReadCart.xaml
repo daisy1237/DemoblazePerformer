@@ -95,7 +95,7 @@
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="ReadCart" sap:VirtualizedContainerService.HintSize="1750,3824" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="ReadCart" sap:VirtualizedContainerService.HintSize="1067,3824" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Decimal" Name="rowPrice" />
       <Variable x:TypeArguments="scg:IEnumerable(ui:UiElement)" Name="rowCells" />
@@ -161,7 +161,7 @@
             </Assign>
             <ui:FindChildren Children="[cartRows]" ContinueOnError="False" DisplayName="Find Children - Current cart rows" Filter="&lt;webctrl tag='TR' /&gt;" sap:VirtualizedContainerService.HintSize="616,119" sap2010:WorkflowViewState.IdRef="FindChildren_1" Scope="FIND_DESCENDANTS">
               <ui:FindChildren.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="61644a54-583c-4f5f-b415-ef616c4b1c51" Selector="&lt;html app='chrome.exe' url='*demoblaze*cart*' /&gt;&lt;webctrl id='tbodyid' tag='TBODY' /&gt;" TimeoutMS="5000" WaitForReady="COMPLETE" />
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="61644a54-583c-4f5f-b415-ef616c4b1c51" Selector="&lt;webctrl id='tbodyid' tag='TBODY' /&gt;" TimeoutMS="5000" WaitForReady="COMPLETE" />
               </ui:FindChildren.Target>
             </ui:FindChildren>
             <If Condition="[cartRows Is Nothing]" DisplayName="If - Cart rows unavailable" sap:VirtualizedContainerService.HintSize="616,276" sap2010:WorkflowViewState.IdRef="If_1">
@@ -226,7 +226,7 @@
             </ui:ForEach>
             <ui:GetValue ContinueOnError="False" DisplayName="Get Text - Displayed cart total" sap:VirtualizedContainerService.HintSize="452,119" sap2010:WorkflowViewState.IdRef="GetValue_1">
               <ui:GetValue.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="ebf89fa8-7be0-4d8f-9bf6-c2440cdb922a" Selector="&lt;html app='chrome.exe' url='*demoblaze*cart*' /&gt;&lt;webctrl id='totalp' tag='H3' /&gt;" TimeoutMS="5000" WaitForReady="COMPLETE" />
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="ebf89fa8-7be0-4d8f-9bf6-c2440cdb922a" Selector="&lt;webctrl id='totalp' tag='H3' /&gt;" TimeoutMS="5000" WaitForReady="COMPLETE" />
               </ui:GetValue.Target>
               <ui:GetValue.Value>
                 <OutArgument x:TypeArguments="x:String">[out_cartTotalText]</OutArgument>

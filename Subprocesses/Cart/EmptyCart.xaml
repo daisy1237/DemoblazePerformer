@@ -110,7 +110,7 @@
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="EmptyCart" sap:VirtualizedContainerService.HintSize="1542.0000000000002,2213" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="EmptyCart" sap:VirtualizedContainerService.HintSize="1542,2213" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -125,18 +125,8 @@
           </ActivityAction.Argument>
           <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="1508,1708" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <Sequence.Variables>
-              <Variable x:TypeArguments="x:Decimal" Name="cartPriceSum" />
-              <Variable x:TypeArguments="x:String" Name="cartTotalText" />
               <Variable x:TypeArguments="x:Decimal" Name="currentCartTotal" />
-              <Variable x:TypeArguments="x:Decimal" Name="previousCartTotal" />
               <Variable x:TypeArguments="x:Int32" Name="currentCartCount" />
-              <Variable x:TypeArguments="x:Int32" Name="previousCartCount" />
-              <Variable x:TypeArguments="x:Int32" Name="lastObservedCount" />
-              <Variable x:TypeArguments="x:Decimal" Name="lastObservedTotal" />
-              <Variable x:TypeArguments="x:Int32" Name="stableSamples" />
-              <Variable x:TypeArguments="x:Boolean" Name="cartConsistent" />
-              <Variable x:TypeArguments="x:Boolean" Name="clickInvalid" />
-              <Variable x:TypeArguments="x:Int32" Name="failedDeleteAttempts" />
               <Variable x:TypeArguments="x:Boolean" Name="cleanupCompleted" />
             </Sequence.Variables>
             <sap:WorkflowViewStateService.ViewState>
@@ -226,7 +216,7 @@
                 </ui:CursorPosition>
               </ui:Click.CursorPosition>
               <ui:Click.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="8e2a7c41-103f-431a-88c0-b515287d77b1" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl tag='A' aaname='Home*' /&gt;" TimeoutMS="15000" WaitForReady="COMPLETE" />
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="8e2a7c41-103f-431a-88c0-b515287d77b1" Selector="&lt;webctrl tag='A' aaname='Home*' /&gt;" TimeoutMS="15000" WaitForReady="COMPLETE" />
               </ui:Click.Target>
             </ui:Click>
           </Sequence>

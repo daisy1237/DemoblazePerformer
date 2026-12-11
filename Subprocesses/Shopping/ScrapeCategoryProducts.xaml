@@ -106,35 +106,15 @@
       <AssemblyReference>UiPath.Workflow</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="ScrapeCategoryProducts" sap:VirtualizedContainerService.HintSize="1199,4884" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="ScrapeCategoryProducts" sap:VirtualizedContainerService.HintSize="1067,5530" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Boolean" Name="pageRegistered" />
       <Variable x:TypeArguments="scg:HashSet(x:String)" Name="visitedPageSignatures" />
-      <Variable x:TypeArguments="x:Int32" Name="pageNumber">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="0" />
-        </Variable.Default>
-      </Variable>
-      <Variable x:TypeArguments="x:Int32" Name="maxCardsPerPage">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="9" />
-        </Variable.Default>
-      </Variable>
-      <Variable x:TypeArguments="x:Boolean" Name="hasNextPage">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="true" />
-        </Variable.Default>
-      </Variable>
-      <Variable x:TypeArguments="x:Boolean" Name="nextButtonActive">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="False" />
-        </Variable.Default>
-      </Variable>
-      <Variable x:TypeArguments="x:String" Name="previousPageSignature">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="string.empty" />
-        </Variable.Default>
-      </Variable>
+      <Variable x:TypeArguments="x:Int32" Default="[0]" Name="pageNumber" />
+      <Variable x:TypeArguments="x:Int32" Default="[9]" Name="maxCardsPerPage" />
+      <Variable x:TypeArguments="x:Boolean" Default="[true]" Name="hasNextPage" />
+      <Variable x:TypeArguments="x:Boolean" Default="[False]" Name="nextButtonActive" />
+      <Variable x:TypeArguments="x:String" Default="[string.empty]" Name="previousPageSignature" />
       <Variable x:TypeArguments="x:String" Name="pageSignature" />
       <Variable x:TypeArguments="sd:DataTable" Name="productsDataTable" />
       <Variable x:TypeArguments="x:String" Name="formattedCategory" />
@@ -161,13 +141,13 @@
         <InArgument x:TypeArguments="scg:HashSet(x:String)">[New HashSet(Of String)(StringComparer.Ordinal)]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:BrowserScope BrowserType="{x:Null}" SearchScope="{x:Null}" Selector="{x:Null}" TimeoutMS="{x:Null}" Browser="[io_browser]" DisplayName="Attach Browser - Demoblaze" sap:VirtualizedContainerService.HintSize="684,3541" sap2010:WorkflowViewState.IdRef="BrowserScope_1" UiBrowser="[io_browser]">
+    <ui:BrowserScope BrowserType="{x:Null}" SearchScope="{x:Null}" Selector="{x:Null}" TimeoutMS="{x:Null}" Browser="[io_browser]" DisplayName="Attach Browser - Demoblaze" sap:VirtualizedContainerService.HintSize="684,4187" sap2010:WorkflowViewState.IdRef="BrowserScope_1" UiBrowser="[io_browser]">
       <ui:BrowserScope.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,3400" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,4046" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -202,7 +182,7 @@
                 </ui:CursorPosition>
               </ui:Click.CursorPosition>
               <ui:Click.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="fe0ea94d-c35a-4b0b-a535-d212f876c722" Selector="[String.Format(&#xD;&#xA;    &quot;&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl aaname='{0}' tag='A' /&gt;&quot;,&#xD;&#xA;    formattedCategory&#xD;&#xA;)]" WaitForReady="COMPLETE">
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="fe0ea94d-c35a-4b0b-a535-d212f876c722" Selector="[String.Format(&#xD;&#xA;    &quot;&lt;webctrl aaname='{0}' tag='A' /&gt;&quot;,&#xD;&#xA;    formattedCategory&#xD;&#xA;)]" WaitForReady="COMPLETE">
                   <ui:Target.TimeoutMS>
                     <InArgument x:TypeArguments="x:Int32" />
                   </ui:Target.TimeoutMS>
@@ -225,9 +205,9 @@
                 <InArgument x:TypeArguments="sd:DataTable">[productsDataTable.clone()]</InArgument>
               </Assign.Value>
             </Assign>
-            <ui:InterruptibleWhile CurrentIndex="{x:Null}" DisplayName="While - There is a next page" sap:VirtualizedContainerService.HintSize="616,2399" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
+            <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="[hasNextPage]" DisplayName="While - There is a next page" sap:VirtualizedContainerService.HintSize="616,3045" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
               <ui:InterruptibleWhile.Body>
-                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="522,2277" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="522,2923" sap2010:WorkflowViewState.IdRef="Sequence_3">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -270,10 +250,10 @@
                       <InArgument x:TypeArguments="x:Boolean">[false]</InArgument>
                     </Assign.Value>
                   </Assign>
-                  <If Condition="[productsDataTable.Rows.Count = maxCardsPerPage]" DisplayName="If - Current page has maximum number of cards" sap:VirtualizedContainerService.HintSize="488,57" sap2010:WorkflowViewState.IdRef="If_2">
+                  <If Condition="[productsDataTable.Rows.Count = maxCardsPerPage]" DisplayName="If - Current page has maximum number of cards" sap:VirtualizedContainerService.HintSize="488,703" sap2010:WorkflowViewState.IdRef="If_2">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                         <x:Boolean x:Key="IsPinned">False</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
@@ -294,7 +274,7 @@
                         </Assign>
                         <ui:UiElementExists DisplayName="Element Exists - Next button" Exists="[nextButtonActive]" sap:VirtualizedContainerService.HintSize="416,139" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
                           <ui:UiElementExists.Target>
-                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="19c46a09-fdf8-4bd5-98fe-fbc8cb069f5a" InformativeScreenshot="d9db7a95e964a77603f4de0e2cd6432b" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl tag='BUTTON' aaname='Next' /&gt;" TimeoutMS="3000" WaitForReady="COMPLETE" />
+                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="19c46a09-fdf8-4bd5-98fe-fbc8cb069f5a" InformativeScreenshot="d9db7a95e964a77603f4de0e2cd6432b" Selector="&lt;webctrl tag='BUTTON' aaname='Next' /&gt;" TimeoutMS="3000" WaitForReady="COMPLETE" />
                           </ui:UiElementExists.Target>
                         </ui:UiElementExists>
                         <Assign DisplayName="Assign - Is there a next page" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_9">
@@ -348,7 +328,7 @@
                             </ui:CursorPosition>
                           </ui:Click.CursorPosition>
                           <ui:Click.Target>
-                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="01fa2eb0-c897-4bd3-83f6-d618d403670e" InformativeScreenshot="e93703fcad091b3ddbf8ae61fcb78e7f" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl tag='BUTTON' aaname='Next' /&gt;" TimeoutMS="7000" WaitForReady="COMPLETE" />
+                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="01fa2eb0-c897-4bd3-83f6-d618d403670e" InformativeScreenshot="e93703fcad091b3ddbf8ae61fcb78e7f" Selector="&lt;webctrl tag='BUTTON' aaname='Next' /&gt;" TimeoutMS="7000" WaitForReady="COMPLETE" />
                           </ui:Click.Target>
                         </ui:Click>
                         <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ReadProductsPage - Invoke Workflow File (next page)" sap:VirtualizedContainerService.HintSize="452,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Subprocesses\Shopping\ReadProductsPage.xaml">
@@ -373,15 +353,12 @@
                   </If>
                 </Sequence>
               </ui:InterruptibleWhile.Body>
-              <ui:InterruptibleWhile.Condition>
-                <VisualBasicValue x:TypeArguments="x:Boolean" DisplayName="Visual basic value" ExpressionText="hasNextPage" />
-              </ui:InterruptibleWhile.Condition>
             </ui:InterruptibleWhile>
           </Sequence>
         </ActivityAction>
       </ui:BrowserScope.Body>
     </ui:BrowserScope>
-    <ui:AddDataColumn x:TypeArguments="x:Int32" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="NumericPrice" DataTable="[out_categoryDt]" DisplayName="Add Data Column" sap:VirtualizedContainerService.HintSize="684,221" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_2" />
+    <ui:AddDataColumn x:TypeArguments="x:Int32" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="NumericPrice" DataTable="[out_categoryDt]" DisplayName="Add Data Column - Numeric price" sap:VirtualizedContainerService.HintSize="684,221" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_2" />
     <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[out_categoryDt]" DisplayName="For Each Row in Data Table - Fill numeric price column" sap:VirtualizedContainerService.HintSize="684,408" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
       <ui:ForEachRow.Body>
         <ActivityAction x:TypeArguments="sd:DataRow">
@@ -408,6 +385,6 @@
         </ActivityAction>
       </ui:ForEachRow.Body>
     </ui:ForEachRow>
-    <ui:LogMessage DisplayName="Log Message - Workflow ended" sap:VirtualizedContainerService.HintSize="684,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[String.Format(&#xD;&#xA;    &quot;Category {0} successfully scraped. Total products: {1}.&quot;,&#xD;&#xA;    in_category,&#xD;&#xA;    out_categoryDt.Rows.Count&#xD;&#xA;)]" />
+    <ui:LogMessage DisplayName="Log Message - Workflow ended" sap:VirtualizedContainerService.HintSize="684,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[String.Format(&#xA;    &quot;Category {0} successfully scraped. Total products: {1}.&quot;,&#xA;    in_category,&#xA;    out_categoryDt.Rows.Count&#xA;)]" />
   </Sequence>
 </Activity>

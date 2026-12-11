@@ -93,7 +93,7 @@
       <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="SaveOrderConfirmation" sap:VirtualizedContainerService.HintSize="1197,1490" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="SaveOrderConfirmation" sap:VirtualizedContainerService.HintSize="1067,1490" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="ui:Image" Name="confirmationImage" />
       <Variable x:TypeArguments="x:String" Name="confirmationFolderPath" />
@@ -146,7 +146,7 @@
             </sap:WorkflowViewStateService.ViewState>
             <ui:TakeScreenshot WaitBefore="{x:Null}" DisplayName="Take Screenshot - Confirmation" sap:VirtualizedContainerService.HintSize="616,110" sap2010:WorkflowViewState.IdRef="TakeScreenshot_2" Screenshot="[confirmationImage]">
               <ui:TakeScreenshot.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="3aefbcad-fd7a-4cbf-8201-7cab521c06fb" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl tag='DIV' visibleinnertext='*Thank you for your purchase!*' /&gt;">
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="3aefbcad-fd7a-4cbf-8201-7cab521c06fb" Selector="&lt;webctrl tag='DIV' visibleinnertext='*Thank you for your purchase!*' /&gt;">
                   <ui:Target.TimeoutMS>
                     <InArgument x:TypeArguments="x:Int32" />
                   </ui:Target.TimeoutMS>

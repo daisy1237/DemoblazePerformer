@@ -102,29 +102,13 @@
       <AssemblyReference>System.Data.SqlClient</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="ReadProductCatalogPage" sap:VirtualizedContainerService.HintSize="1199,5092" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="ReadProductCatalogPage" sap:VirtualizedContainerService.HintSize="1067,5092" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
-      <Variable x:TypeArguments="x:Boolean" Name="pageSampleValid">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="false" />
-        </Variable.Default>
-      </Variable>
-      <Variable x:TypeArguments="x:Int32" Name="stableSamples">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="0" />
-        </Variable.Default>
-      </Variable>
-      <Variable x:TypeArguments="x:String" Name="previousSampleSignature">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="string.empty" />
-        </Variable.Default>
-      </Variable>
+      <Variable x:TypeArguments="x:Boolean" Default="[false]" Name="pageSampleValid" />
+      <Variable x:TypeArguments="x:Int32" Default="[0]" Name="stableSamples" />
+      <Variable x:TypeArguments="x:String" Default="[string.empty]" Name="previousSampleSignature" />
       <Variable x:TypeArguments="x:String" Name="pageSignature" />
-      <Variable x:TypeArguments="x:Int32" Name="maxCardsPerPage">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="9" />
-        </Variable.Default>
-      </Variable>
+      <Variable x:TypeArguments="x:Int32" Default="[9]" Name="maxCardsPerPage" />
       <Variable x:TypeArguments="x:Int32" Name="cardCountAfter" />
       <Variable x:TypeArguments="x:Int32" Name="cardCountBefore" />
       <Variable x:TypeArguments="scg:IEnumerable(ui:UiElement)" Name="productCards" />
@@ -175,10 +159,10 @@
                           </Assign>
                           <ui:FindChildren Children="[productCards]" ContinueOnError="False" DisplayName="Find Children - Product cards before extraction" Filter="&lt;webctrl tag='H4' /&gt;" sap:VirtualizedContainerService.HintSize="488,119" sap2010:WorkflowViewState.IdRef="FindChildren_1" Scope="FIND_DESCENDANTS">
                             <ui:FindChildren.Target>
-                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="1b1a2ff2-eaac-4149-bf97-fbade2f62a4b" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl id='tbodyid' tag='DIV' /&gt;" TimeoutMS="5000" WaitForReady="COMPLETE" />
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="1b1a2ff2-eaac-4149-bf97-fbade2f62a4b" Selector="&lt;webctrl id='tbodyid' tag='DIV' /&gt;" TimeoutMS="5000" WaitForReady="COMPLETE" />
                             </ui:FindChildren.Target>
                           </ui:FindChildren>
-                          <Assign DisplayName="Assign - Count product cards" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_2">
+                          <Assign DisplayName="Assign - Count product cards before extracting data" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_2">
                             <Assign.To>
                               <OutArgument x:TypeArguments="x:Int32">[cardCountBefore]</OutArgument>
                             </Assign.To>
@@ -188,7 +172,7 @@
                           </Assign>
                           <ui:ExtractData NextLinkSelector="{x:Null}" sap2010:Annotation.AnnotationText="Name, Price, Description" ContinueOnError="False" DataTable="[productsDataTable]" DelayBetweenPagesMS="3000" DisplayName="Extract Structured Data - Current page only" ExtractMetadata="&lt;extract&gt;&lt;row exact='1'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;/row&gt;&lt;column exact='1' name='Name' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='h4' idx='1' /&gt;&lt;webctrl tag='a' idx='1' /&gt;&lt;/column&gt;&lt;column exact='1' name='Price' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='h5' idx='1' /&gt;&lt;/column&gt;&lt;column exact='1' name='Description' attr='fulltext'&gt;&lt;webctrl tag='div' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='div' idx='1' /&gt;&lt;webctrl tag='p' idx='1' /&gt;&lt;/column&gt;&lt;/extract&gt;" sap:VirtualizedContainerService.HintSize="488,170" sap2010:WorkflowViewState.IdRef="ExtractData_1" MaxNumberOfResults="50" SimulateClick="True">
                             <ui:ExtractData.Target>
-                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d317a947-e77d-4fbd-9599-76616dd8fb6a" InformativeScreenshot="dec5edbfde982b505adec17727cfad5a" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl id='tbodyid' tag='DIV' /&gt;" TimeoutMS="15000" WaitForReady="COMPLETE" />
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d317a947-e77d-4fbd-9599-76616dd8fb6a" InformativeScreenshot="dec5edbfde982b505adec17727cfad5a" Selector="&lt;webctrl id='tbodyid' tag='DIV' /&gt;" TimeoutMS="15000" WaitForReady="COMPLETE" />
                             </ui:ExtractData.Target>
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -198,10 +182,10 @@
                           </ui:ExtractData>
                           <ui:FindChildren Children="[productCards]" ContinueOnError="False" DisplayName="Find Children - Product cards after extraction" Filter="&lt;webctrl tag='H4' /&gt;" sap:VirtualizedContainerService.HintSize="488,119" sap2010:WorkflowViewState.IdRef="FindChildren_2" Scope="FIND_DESCENDANTS">
                             <ui:FindChildren.Target>
-                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="7df9b20a-39e2-4459-a818-56201558c90f" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl id='tbodyid' tag='DIV' /&gt;" TimeoutMS="5000" WaitForReady="COMPLETE" />
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="7df9b20a-39e2-4459-a818-56201558c90f" Selector="&lt;webctrl id='tbodyid' tag='DIV' /&gt;" TimeoutMS="5000" WaitForReady="COMPLETE" />
                             </ui:FindChildren.Target>
                           </ui:FindChildren>
-                          <Assign DisplayName="Assign - Count product cards" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_55">
+                          <Assign DisplayName="Assign - Count product cards after extracting data" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_55">
                             <Assign.To>
                               <OutArgument x:TypeArguments="x:Int32">[cardCountAfter]</OutArgument>
                             </Assign.To>
@@ -233,7 +217,7 @@
                                     <InArgument x:TypeArguments="x:String">[String.Join("|", productsDataTable.AsEnumerable().Select(Function(productRow) String.Join(":", New String() {productRow("Name").ToString.Trim, productRow("Price").ToString.Trim, productRow("Description").ToString.Trim}.Select(Function(fieldValue) fieldValue.Length.ToString &amp; "#" &amp; fieldValue))))]</InArgument>
                                   </Assign.Value>
                                 </Assign>
-                                <If Condition="[pageSampleValid AndAlso&#xD;&#xA;(&#xD;&#xA;    String.IsNullOrEmpty(in_previousPageSignature) OrElse&#xD;&#xA;    Not String.Equals(&#xD;&#xA;        pageSignature,&#xD;&#xA;        in_previousPageSignature,&#xD;&#xA;        StringComparison.Ordinal&#xD;&#xA;    )&#xD;&#xA;)]" DisplayName="If - Product list is ready" sap:VirtualizedContainerService.HintSize="452,964" sap2010:WorkflowViewState.IdRef="If_1">
+                                <If Condition="[pageSampleValid AndAlso&#xA;(&#xA;    String.IsNullOrEmpty(in_previousPageSignature) OrElse&#xA;    Not String.Equals(&#xA;        pageSignature,&#xA;        in_previousPageSignature,&#xA;        StringComparison.Ordinal&#xA;    )&#xA;)]" DisplayName="If - Product list is ready" sap:VirtualizedContainerService.HintSize="452,964" sap2010:WorkflowViewState.IdRef="If_1">
                                   <If.Then>
                                     <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,401" sap2010:WorkflowViewState.IdRef="Sequence_3">
                                       <sap:WorkflowViewStateService.ViewState>
@@ -302,7 +286,7 @@
                                     <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
                                   </Assign.Value>
                                 </Assign>
-                                <Assign DisplayName="Assign - Clear previous sample" sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="Assign_63">
+                                <Assign DisplayName="Assign - Reset previous sample" sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="Assign_63">
                                   <Assign.To>
                                     <OutArgument x:TypeArguments="x:String">[previousSampleSignature]</OutArgument>
                                   </Assign.To>
@@ -371,7 +355,7 @@
               </ui:RetryScope.ActivityBody>
               <ui:RetryScope.Condition>
                 <ActivityFunc x:TypeArguments="x:Boolean">
-                  <ui:CheckTrue DisplayName="Check True - Product list is ready" ErrorMessage="[&quot;Product list did not become stable and ready within the expected time.&quot;]" Expression="[pageSampleValid AndAlso&#xD;&#xA;stableSamples &gt;= 3 AndAlso&#xD;&#xA;(&#xD;&#xA;    String.IsNullOrEmpty(in_previousPageSignature) OrElse&#xD;&#xA;    Not String.Equals(&#xD;&#xA;        pageSignature,&#xD;&#xA;        in_previousPageSignature,&#xD;&#xA;        StringComparison.Ordinal&#xD;&#xA;    )&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="534,131" sap2010:WorkflowViewState.IdRef="CheckTrue_1" />
+                  <ui:CheckTrue DisplayName="Check True - Product list is ready" ErrorMessage="[&quot;Product list did not become stable and ready within the expected time.&quot;]" Expression="[pageSampleValid AndAlso&#xA;stableSamples &gt;= 3 AndAlso&#xA;(&#xA;    String.IsNullOrEmpty(in_previousPageSignature) OrElse&#xA;    Not String.Equals(&#xA;        pageSignature,&#xA;        in_previousPageSignature,&#xA;        StringComparison.Ordinal&#xA;    )&#xA;)]" sap:VirtualizedContainerService.HintSize="534,131" sap2010:WorkflowViewState.IdRef="CheckTrue_1" />
                 </ActivityFunc>
               </ui:RetryScope.Condition>
             </ui:RetryScope>

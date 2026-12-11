@@ -104,7 +104,7 @@
       <AssemblyReference>System.Linq.Expressions</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="PlaceOrder" sap:VirtualizedContainerService.HintSize="1750,1405" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="PlaceOrder" sap:VirtualizedContainerService.HintSize="1067,1405" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -138,12 +138,12 @@
                 </ui:CursorPosition>
               </ui:Click.CursorPosition>
               <ui:Click.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="b9648ce0-93c1-496c-a559-b2574bf49116" InformativeScreenshot="63eca69d0247f077bd676fbe5f47a54f" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl tag='BUTTON' visibleinnertext='Purchase' /&gt;" TimeoutMS="4000" WaitForReady="COMPLETE" />
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="b9648ce0-93c1-496c-a559-b2574bf49116" InformativeScreenshot="63eca69d0247f077bd676fbe5f47a54f" Selector="&lt;webctrl tag='BUTTON' visibleinnertext='Purchase' /&gt;" TimeoutMS="4000" WaitForReady="COMPLETE" />
               </ui:Click.Target>
             </ui:Click>
             <ui:UiElementExists DisplayName="Element Exists - Confirmation label" Exists="[confirmationShows]" sap:VirtualizedContainerService.HintSize="616,139" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
               <ui:UiElementExists.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="517f04be-60c5-41c4-98f0-82f77e2177da" InformativeScreenshot="6b998d571ce4e6db9f833be109cbbd3c" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl tag='H2' visibleinnertext='Thank you for your purchase!' /&gt;" TimeoutMS="10000" WaitForReady="COMPLETE" />
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="517f04be-60c5-41c4-98f0-82f77e2177da" InformativeScreenshot="6b998d571ce4e6db9f833be109cbbd3c" Selector="&lt;webctrl tag='H2' visibleinnertext='Thank you for your purchase!' /&gt;" TimeoutMS="10000" WaitForReady="COMPLETE" />
               </ui:UiElementExists.Target>
             </ui:UiElementExists>
             <If Condition="[not confirmationShows]" DisplayName="If - Confirmation not displayed" sap:VirtualizedContainerService.HintSize="616,562" sap2010:WorkflowViewState.IdRef="If_2">

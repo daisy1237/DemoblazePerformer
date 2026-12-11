@@ -92,7 +92,7 @@
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="WaitForCartState" sap:VirtualizedContainerService.HintSize="1750,1272" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="WaitForCartState" sap:VirtualizedContainerService.HintSize="1067,4894" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Boolean" Name="verificationPassed" />
       <Variable x:TypeArguments="x:Boolean" Name="cartConsistent" />
@@ -107,8 +107,8 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Log Message - Workflow started" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;WaitForCartState workflow started.&quot;]" />
-    <Assign DisplayName="Assign - Reset stable observations" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+    <ui:LogMessage DisplayName="Log Message - Workflow started" sap:VirtualizedContainerService.HintSize="514,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;WaitForCartState workflow started.&quot;]" />
+    <Assign DisplayName="Assign - Initialize stable observations" sap:VirtualizedContainerService.HintSize="514,175" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
         <OutArgument x:TypeArguments="x:Int32">[stableSamples]</OutArgument>
       </Assign.To>
@@ -116,7 +116,7 @@
         <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
       </Assign.Value>
     </Assign>
-    <Assign DisplayName="Assign - Reset last observed count" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="Assign_2">
+    <Assign DisplayName="Assign - Initialize last observed count" sap:VirtualizedContainerService.HintSize="514,175" sap2010:WorkflowViewState.IdRef="Assign_2">
       <Assign.To>
         <OutArgument x:TypeArguments="x:Int32">[lastObservedCount]</OutArgument>
       </Assign.To>
@@ -124,7 +124,7 @@
         <InArgument x:TypeArguments="x:Int32">-1</InArgument>
       </Assign.Value>
     </Assign>
-    <Assign DisplayName="Assign - Reset last observed total" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="Assign_3">
+    <Assign DisplayName="Assign - Initialize last observed total" sap:VirtualizedContainerService.HintSize="514,175" sap2010:WorkflowViewState.IdRef="Assign_3">
       <Assign.To>
         <OutArgument x:TypeArguments="x:Decimal">[lastObservedTotal]</OutArgument>
       </Assign.To>
@@ -132,18 +132,18 @@
         <InArgument x:TypeArguments="x:Decimal">[-1D]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:RetryScope LogRetriedExceptions="{x:Null}" RetriedExceptionsLogLevel="{x:Null}" ContinueOnError="False" DisplayName="Retry Scope - Wait for verified cart state" sap:VirtualizedContainerService.HintSize="450,383" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="12" RetryInterval="00:00:01">
+    <ui:RetryScope LogRetriedExceptions="{x:Null}" RetriedExceptionsLogLevel="{x:Null}" ContinueOnError="False" DisplayName="Retry Scope - Wait for verified cart state" sap:VirtualizedContainerService.HintSize="514,4005" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="12" RetryInterval="00:00:01">
       <ui:RetryScope.ActivityBody>
         <ActivityAction>
-          <TryCatch DisplayName="Try Catch - Read cart snapshot" sap:VirtualizedContainerService.HintSize="334,25" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+          <TryCatch DisplayName="Try Catch - Read cart snapshot" sap:VirtualizedContainerService.HintSize="488,3647" sap2010:WorkflowViewState.IdRef="TryCatch_1">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
             <TryCatch.Try>
-              <Sequence DisplayName="Sequence - Read current cart snapshot" sap:VirtualizedContainerService.HintSize="486,2687" sap2010:WorkflowViewState.IdRef="Sequence_2">
+              <Sequence DisplayName="Sequence - Read current cart snapshot" sap:VirtualizedContainerService.HintSize="486,2705" sap2010:WorkflowViewState.IdRef="Sequence_2">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -213,7 +213,7 @@
                   </Assign.Value>
                 </Assign>
                 <ui:LogMessage DisplayName="Log Message - Cart snapshot diagnostics" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Trace" Message="[String.Format(&quot;Cart snapshot: rows={0}, sum={1}, displayed total text={2}, parsed total={3}, consistent={4}, stable samples={5}.&quot;, out_cartCount, cartPriceSum, cartTotalText, out_cartTotal, cartConsistent, stableSamples)]" />
-                <Switch x:TypeArguments="x:String" DisplayName="Switch - Cart verification mode" Expression="[in_verificationMode]" sap:VirtualizedContainerService.HintSize="452,1074" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+                <Switch x:TypeArguments="x:String" DisplayName="Switch - Cart verification mode" Expression="[in_verificationMode]" sap:VirtualizedContainerService.HintSize="452,1092" sap2010:WorkflowViewState.IdRef="Switch`1_1">
                   <Switch.Default>
                     <Sequence DisplayName="Default" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_5">
                       <sap:WorkflowViewStateService.ViewState>
@@ -237,7 +237,7 @@
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <Assign DisplayName="Assign - Verification passed " sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_13">
+                    <Assign DisplayName="Assign - Conditions for initial verification" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_13">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:Boolean">[verificationPassed]</OutArgument>
                       </Assign.To>
@@ -253,7 +253,7 @@ stableSamples &gt;= If(out_cartCount = 0, 5, 2)]</InArgument>
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <Assign DisplayName="Assign - Verification passed " sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_14">
+                    <Assign DisplayName="Assign - Conditions for after delete verification" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_14">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:Boolean">[verificationPassed]</OutArgument>
                       </Assign.To>
@@ -268,7 +268,7 @@ stableSamples &gt;= If(out_cartCount = 0, 5, 2)]</InArgument>
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <Assign DisplayName="Assign - Verification passed " sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_15">
+                    <Assign DisplayName="Assign - Conditions for empty verification" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_15">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:Boolean">[verificationPassed]</OutArgument>
                       </Assign.To>
@@ -339,10 +339,10 @@ stableSamples &gt;= 5]</InArgument>
       </ui:RetryScope.ActivityBody>
       <ui:RetryScope.Condition>
         <ActivityFunc x:TypeArguments="x:Boolean">
-          <ui:CheckTrue DisplayName="Check True - Cart state verified" ErrorMessage="[String.Format(&#xD;&#xA;    &quot;Cart verification did not meet its condition. Rows={0}, sum={1}, total={2}, consistent={3}, stable samples={4}.&quot;,&#xD;&#xA;    out_cartCount,&#xD;&#xA;    cartPriceSum,&#xD;&#xA;    out_cartTotal,&#xD;&#xA;    cartConsistent,&#xD;&#xA;    stableSamples&#xD;&#xA;)]" Expression="[verificationPassed]" sap:VirtualizedContainerService.HintSize="334,131" sap2010:WorkflowViewState.IdRef="CheckTrue_1" />
+          <ui:CheckTrue DisplayName="Check True - Cart state verified" ErrorMessage="[String.Format(&#xA;    &quot;Cart verification did not meet its condition. Rows={0}, sum={1}, total={2}, consistent={3}, stable samples={4}.&quot;,&#xA;    out_cartCount,&#xA;    cartPriceSum,&#xA;    out_cartTotal,&#xA;    cartConsistent,&#xA;    stableSamples&#xA;)]" Expression="[verificationPassed]" sap:VirtualizedContainerService.HintSize="488,131" sap2010:WorkflowViewState.IdRef="CheckTrue_1" />
         </ActivityFunc>
       </ui:RetryScope.Condition>
     </ui:RetryScope>
-    <ui:LogMessage DisplayName="Log Message - Workflow ended" sap:VirtualizedContainerService.HintSize="450,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;WaitForCartState workflow reached the end.&quot;]" />
+    <ui:LogMessage DisplayName="Log Message - Workflow ended" sap:VirtualizedContainerService.HintSize="514,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;WaitForCartState workflow reached the end.&quot;]" />
   </Sequence>
 </Activity>

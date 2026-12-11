@@ -107,7 +107,7 @@
       <AssemblyReference>System.Linq.Expressions</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="PlaceOrder" sap:VirtualizedContainerService.HintSize="1197,4140" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="PlaceOrder" sap:VirtualizedContainerService.HintSize="1067,4140" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="name" />
       <Variable x:TypeArguments="x:String" Name="city" />
@@ -170,7 +170,7 @@
         <InArgument x:TypeArguments="x:String">[in_Config("OrderPayment").ToString]</InArgument>
       </Assign.Value>
     </Assign>
-    <If Condition="[String.IsNullOrWhiteSpace(name) OrElse&#xD;&#xA; String.IsNullOrWhiteSpace(city) OrElse&#xD;&#xA; String.IsNullOrWhiteSpace(country) OrElse&#xD;&#xA; String.IsNullOrWhiteSpace(card) OrElse&#xD;&#xA; String.IsNullOrWhiteSpace(month) OrElse&#xD;&#xA; String.IsNullOrWhiteSpace(year)]" DisplayName="If - Invalid data" sap:VirtualizedContainerService.HintSize="718,435" sap2010:WorkflowViewState.IdRef="If_3">
+    <If Condition="[String.IsNullOrWhiteSpace(name) OrElse&#xA; String.IsNullOrWhiteSpace(city) OrElse&#xA; String.IsNullOrWhiteSpace(country) OrElse&#xA; String.IsNullOrWhiteSpace(card) OrElse&#xA; String.IsNullOrWhiteSpace(month) OrElse&#xA; String.IsNullOrWhiteSpace(year)]" DisplayName="If - Invalid data" sap:VirtualizedContainerService.HintSize="718,435" sap2010:WorkflowViewState.IdRef="If_3">
       <If.Then>
         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_8">
           <sap:WorkflowViewStateService.ViewState>
@@ -178,7 +178,7 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <Throw DisplayName="Throw - Invalid data exception" Exception="[New InvalidOperationException(&#xD;&#xA;    &quot;Order configuration is incomplete.&quot;&#xD;&#xA;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_3" />
+          <Throw DisplayName="Throw - Invalid data exception" Exception="[New InvalidOperationException(&#xA;    &quot;Order configuration is incomplete.&quot;&#xA;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_3" />
         </Sequence>
       </If.Then>
       <If.Else>
@@ -191,7 +191,7 @@
         </Sequence>
       </If.Else>
     </If>
-    <ui:BrowserScope SearchScope="{x:Null}" Selector="{x:Null}" TimeoutMS="{x:Null}" Browser="[io_browser]" BrowserType="Chrome" DisplayName="Attach Browser" sap:VirtualizedContainerService.HintSize="718,2291" sap2010:WorkflowViewState.IdRef="BrowserScope_1" UiBrowser="[io_browser]">
+    <ui:BrowserScope SearchScope="{x:Null}" Selector="{x:Null}" TimeoutMS="{x:Null}" Browser="[io_browser]" BrowserType="Chrome" DisplayName="Attach Browser - Demoblaze" sap:VirtualizedContainerService.HintSize="718,2291" sap2010:WorkflowViewState.IdRef="BrowserScope_1" UiBrowser="[io_browser]">
       <ui:BrowserScope.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
@@ -208,7 +208,7 @@
             </sap:WorkflowViewStateService.ViewState>
             <ui:UiElementExists DisplayName="Element Exists - Place order button" Exists="[expectedPage]" sap:VirtualizedContainerService.HintSize="650,139" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
               <ui:UiElementExists.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="efff10db-259a-414c-a78b-ad8f11fceccb" InformativeScreenshot="499a31b8eef1f3f688a13ae041e86b07" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl tag='BUTTON' visibleinnertext='Place Order' /&gt;" TimeoutMS="6000" WaitForReady="COMPLETE" />
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="efff10db-259a-414c-a78b-ad8f11fceccb" InformativeScreenshot="499a31b8eef1f3f688a13ae041e86b07" Selector="&lt;webctrl tag='BUTTON' visibleinnertext='Place Order' /&gt;" TimeoutMS="6000" WaitForReady="COMPLETE" />
               </ui:UiElementExists.Target>
             </ui:UiElementExists>
             <If Condition="[not expectedPage]" DisplayName="If - Not expected page" sap:VirtualizedContainerService.HintSize="650,610" sap2010:WorkflowViewState.IdRef="If_1">
@@ -251,7 +251,7 @@
                 </ui:CursorPosition>
               </ui:Click.CursorPosition>
               <ui:Click.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="89c5a3ad-71b7-49cc-9d11-d299c0f57a91" InformativeScreenshot="d6a24617e1b978239dd56f310478439d" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl tag='BUTTON' visibleinnertext='Place Order' /&gt;" TimeoutMS="5000" WaitForReady="COMPLETE" />
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="89c5a3ad-71b7-49cc-9d11-d299c0f57a91" InformativeScreenshot="d6a24617e1b978239dd56f310478439d" Selector="&lt;webctrl tag='BUTTON' visibleinnertext='Place Order' /&gt;" TimeoutMS="5000" WaitForReady="COMPLETE" />
               </ui:Click.Target>
             </ui:Click>
             <Sequence DisplayName="Fill out form" sap:VirtualizedContainerService.HintSize="650,1202" sap2010:WorkflowViewState.IdRef="Sequence_3">
@@ -261,34 +261,34 @@
                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
-              <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into - Name" sap:VirtualizedContainerService.HintSize="616,188" sap2010:WorkflowViewState.IdRef="TypeInto_1" Text="[name]">
+              <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Type Into - Name" sap:VirtualizedContainerService.HintSize="616,188" sap2010:WorkflowViewState.IdRef="TypeInto_1" SimulateType="True" Text="[name]">
                 <ui:TypeInto.Target>
-                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="cecfd073-2141-495f-8eac-cf7b9ac5afa8" InformativeScreenshot="56871cd2a6148cfe6269d5dc52d421e3" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl tag='DIV' visibleinnertext='Name:' /&gt;&lt;webctrl tag='INPUT' /&gt;" TimeoutMS="3000" WaitForReady="COMPLETE" />
+                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="cecfd073-2141-495f-8eac-cf7b9ac5afa8" InformativeScreenshot="56871cd2a6148cfe6269d5dc52d421e3" Selector="&lt;webctrl tag='DIV' visibleinnertext='Name:' /&gt;&lt;webctrl tag='INPUT' /&gt;" TimeoutMS="3000" WaitForReady="COMPLETE" />
                 </ui:TypeInto.Target>
               </ui:TypeInto>
-              <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into - Country" sap:VirtualizedContainerService.HintSize="616,188" sap2010:WorkflowViewState.IdRef="TypeInto_2" Text="[country]">
+              <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Type Into - Country" sap:VirtualizedContainerService.HintSize="616,188" sap2010:WorkflowViewState.IdRef="TypeInto_2" SimulateType="True" Text="[country]">
                 <ui:TypeInto.Target>
-                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="cecfd073-2141-495f-8eac-cf7b9ac5afa8" InformativeScreenshot="56871cd2a6148cfe6269d5dc52d421e3" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl tag='DIV' visibleinnertext='Country:' /&gt;&lt;webctrl tag='INPUT' /&gt;" TimeoutMS="3000" WaitForReady="COMPLETE" />
+                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="cecfd073-2141-495f-8eac-cf7b9ac5afa8" InformativeScreenshot="56871cd2a6148cfe6269d5dc52d421e3" Selector="&lt;webctrl tag='DIV' visibleinnertext='Country:' /&gt;&lt;webctrl tag='INPUT' /&gt;" TimeoutMS="3000" WaitForReady="COMPLETE" />
                 </ui:TypeInto.Target>
               </ui:TypeInto>
-              <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into - City" sap:VirtualizedContainerService.HintSize="616,188" sap2010:WorkflowViewState.IdRef="TypeInto_3" Text="[city]">
+              <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Type Into - City" sap:VirtualizedContainerService.HintSize="616,188" sap2010:WorkflowViewState.IdRef="TypeInto_3" SimulateType="True" Text="[city]">
                 <ui:TypeInto.Target>
-                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="cecfd073-2141-495f-8eac-cf7b9ac5afa8" InformativeScreenshot="56871cd2a6148cfe6269d5dc52d421e3" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl tag='DIV' visibleinnertext='City:' /&gt;&lt;webctrl tag='INPUT' /&gt;" TimeoutMS="3000" WaitForReady="COMPLETE" />
+                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="cecfd073-2141-495f-8eac-cf7b9ac5afa8" InformativeScreenshot="56871cd2a6148cfe6269d5dc52d421e3" Selector="&lt;webctrl tag='DIV' visibleinnertext='City:' /&gt;&lt;webctrl tag='INPUT' /&gt;" TimeoutMS="3000" WaitForReady="COMPLETE" />
                 </ui:TypeInto.Target>
               </ui:TypeInto>
-              <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into - Credit card" sap:VirtualizedContainerService.HintSize="616,188" sap2010:WorkflowViewState.IdRef="TypeInto_4" Text="[card]">
+              <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Type Into - Credit card" sap:VirtualizedContainerService.HintSize="616,188" sap2010:WorkflowViewState.IdRef="TypeInto_4" SimulateType="True" Text="[card]">
                 <ui:TypeInto.Target>
-                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="cecfd073-2141-495f-8eac-cf7b9ac5afa8" InformativeScreenshot="56871cd2a6148cfe6269d5dc52d421e3" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl tag='DIV' visibleinnertext='Credit card:' /&gt;&lt;webctrl tag='INPUT' /&gt;" TimeoutMS="3000" WaitForReady="COMPLETE" />
+                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="cecfd073-2141-495f-8eac-cf7b9ac5afa8" InformativeScreenshot="56871cd2a6148cfe6269d5dc52d421e3" Selector="&lt;webctrl tag='DIV' visibleinnertext='Credit card:' /&gt;&lt;webctrl tag='INPUT' /&gt;" TimeoutMS="3000" WaitForReady="COMPLETE" />
                 </ui:TypeInto.Target>
               </ui:TypeInto>
-              <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into - Month" sap:VirtualizedContainerService.HintSize="616,188" sap2010:WorkflowViewState.IdRef="TypeInto_5" Text="[month]">
+              <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Type Into - Month" sap:VirtualizedContainerService.HintSize="616,188" sap2010:WorkflowViewState.IdRef="TypeInto_5" SimulateType="True" Text="[month]">
                 <ui:TypeInto.Target>
-                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="cecfd073-2141-495f-8eac-cf7b9ac5afa8" InformativeScreenshot="56871cd2a6148cfe6269d5dc52d421e3" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl tag='DIV' visibleinnertext='Month:' /&gt;&lt;webctrl tag='INPUT' /&gt;" TimeoutMS="3000" WaitForReady="COMPLETE" />
+                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="cecfd073-2141-495f-8eac-cf7b9ac5afa8" InformativeScreenshot="56871cd2a6148cfe6269d5dc52d421e3" Selector="&lt;webctrl tag='DIV' visibleinnertext='Month:' /&gt;&lt;webctrl tag='INPUT' /&gt;" TimeoutMS="3000" WaitForReady="COMPLETE" />
                 </ui:TypeInto.Target>
               </ui:TypeInto>
-              <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into - Year" sap:VirtualizedContainerService.HintSize="616,179" sap2010:WorkflowViewState.IdRef="TypeInto_6" Text="[year]">
+              <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Type Into - Year" sap:VirtualizedContainerService.HintSize="616,179" sap2010:WorkflowViewState.IdRef="TypeInto_6" SimulateType="True" Text="[year]">
                 <ui:TypeInto.Target>
-                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="cecfd073-2141-495f-8eac-cf7b9ac5afa8" InformativeScreenshot="56871cd2a6148cfe6269d5dc52d421e3" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl tag='DIV' visibleinnertext='Year:' /&gt;&lt;webctrl tag='INPUT' /&gt;" TimeoutMS="3000" WaitForReady="COMPLETE" />
+                  <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="cecfd073-2141-495f-8eac-cf7b9ac5afa8" InformativeScreenshot="56871cd2a6148cfe6269d5dc52d421e3" Selector="&lt;webctrl tag='DIV' visibleinnertext='Year:' /&gt;&lt;webctrl tag='INPUT' /&gt;" TimeoutMS="3000" WaitForReady="COMPLETE" />
                 </ui:TypeInto.Target>
               </ui:TypeInto>
             </Sequence>

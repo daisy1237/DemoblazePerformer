@@ -87,7 +87,7 @@
       <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="NavigateToCart" sap:VirtualizedContainerService.HintSize="1199,1559" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="NavigateToCart" sap:VirtualizedContainerService.HintSize="1067,1559" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Boolean" Name="pageLoaded" />
     </Sequence.Variables>
@@ -118,16 +118,16 @@
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <ui:UiElementExists DisplayName="Element Exists - Place order button" Exists="[pageLoaded]" sap:VirtualizedContainerService.HintSize="452,139" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
+                    <ui:UiElementExists DisplayName="Element Exists - Check if cart is opened" Exists="[pageLoaded]" sap:VirtualizedContainerService.HintSize="452,139" sap2010:WorkflowViewState.IdRef="UiElementExists_1">
                       <ui:UiElementExists.Target>
-                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="ce74dc71-cc55-48b6-a823-2b262469f2ca" InformativeScreenshot="6ea6f48998edf9f127a8e5cfa260e206" Selector="&lt;html app='chrome.exe' title='STORE' /&gt;&lt;webctrl tag='BUTTON' visibleinnertext='Place Order' /&gt;" WaitForReady="COMPLETE">
+                        <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="ce74dc71-cc55-48b6-a823-2b262469f2ca" InformativeScreenshot="6ea6f48998edf9f127a8e5cfa260e206" Selector="&lt;webctrl tag='BUTTON' visibleinnertext='Place Order' /&gt;" WaitForReady="COMPLETE">
                           <ui:Target.TimeoutMS>
                             <InArgument x:TypeArguments="x:Int32" />
                           </ui:Target.TimeoutMS>
                         </ui:Target>
                       </ui:UiElementExists.Target>
                     </ui:UiElementExists>
-                    <If Condition="[not pageLoaded]" DisplayName="If - Cart page is loaded" sap:VirtualizedContainerService.HintSize="452,516" sap2010:WorkflowViewState.IdRef="If_1">
+                    <If Condition="[not pageLoaded]" DisplayName="If - Cart page is not loaded" sap:VirtualizedContainerService.HintSize="452,516" sap2010:WorkflowViewState.IdRef="If_1">
                       <If.Then>
                         <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,329" sap2010:WorkflowViewState.IdRef="Sequence_4">
                           <sap:WorkflowViewStateService.ViewState>
@@ -147,16 +147,16 @@
                               </ui:CursorPosition>
                             </ui:Click.CursorPosition>
                             <ui:Click.Target>
-                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="88c443d4-8029-4981-91f6-4743f5c7d450" InformativeScreenshot="0d289e66db287fbb1ce2b42c03b45f53" Selector="&lt;html app='chrome.exe' title='STORE' /&gt;&lt;webctrl aaname='Cart' tag='A' innertext='Cart' /&gt;" WaitForReady="COMPLETE">
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="88c443d4-8029-4981-91f6-4743f5c7d450" InformativeScreenshot="0d289e66db287fbb1ce2b42c03b45f53" Selector="&lt;webctrl aaname='Cart' tag='A' innertext='Cart' /&gt;" WaitForReady="COMPLETE">
                                 <ui:Target.TimeoutMS>
                                   <InArgument x:TypeArguments="x:Int32" />
                                 </ui:Target.TimeoutMS>
                               </ui:Target>
                             </ui:Click.Target>
                           </ui:Click>
-                          <ui:UiElementExists DisplayName="Element Exists - Place order button" Exists="[pageLoaded]" sap:VirtualizedContainerService.HintSize="416,130" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
+                          <ui:UiElementExists DisplayName="Element Exists - Wait for cart to be opened" Exists="[pageLoaded]" sap:VirtualizedContainerService.HintSize="416,130" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
                             <ui:UiElementExists.Target>
-                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="ce74dc71-cc55-48b6-a823-2b262469f2ca" InformativeScreenshot="6ea6f48998edf9f127a8e5cfa260e206" Selector="&lt;html app='chrome.exe' title='STORE' /&gt;&lt;webctrl tag='BUTTON' visibleinnertext='Place Order' /&gt;" WaitForReady="COMPLETE">
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="ce74dc71-cc55-48b6-a823-2b262469f2ca" InformativeScreenshot="6ea6f48998edf9f127a8e5cfa260e206" Selector="&lt;webctrl tag='BUTTON' visibleinnertext='Place Order' /&gt;" WaitForReady="COMPLETE">
                                 <ui:Target.TimeoutMS>
                                   <InArgument x:TypeArguments="x:Int32" />
                                 </ui:Target.TimeoutMS>

@@ -99,7 +99,7 @@
       <AssemblyReference>System.Linq.Expressions</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="LoginSteps" sap:VirtualizedContainerService.HintSize="1197,1735" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="LoginSteps" sap:VirtualizedContainerService.HintSize="1067,1735" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -133,7 +133,7 @@
                 </ui:CursorPosition>
               </ui:Click.CursorPosition>
               <ui:Click.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="6a215f8e-8022-41ad-b2b9-ba92ab780f71" InformativeScreenshot="f433d94fe0bb3b2aed3c1f984be51780" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl tag='A' aaname='Log in' /&gt;">
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="6a215f8e-8022-41ad-b2b9-ba92ab780f71" InformativeScreenshot="f433d94fe0bb3b2aed3c1f984be51780" Selector="&lt;webctrl tag='A' aaname='Log in' /&gt;">
                   <ui:Target.TimeoutMS>
                     <InArgument x:TypeArguments="x:Int32" />
                   </ui:Target.TimeoutMS>
@@ -143,9 +143,9 @@
                 </ui:Target>
               </ui:Click.Target>
             </ui:Click>
-            <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Type Into - Username Input Field" sap:VirtualizedContainerService.HintSize="616,188" sap2010:WorkflowViewState.IdRef="TypeInto_2" Text="[in_username]">
+            <ui:TypeInto AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Type Into - Username Input Field" sap:VirtualizedContainerService.HintSize="616,188" sap2010:WorkflowViewState.IdRef="TypeInto_2" SimulateType="True" Text="[in_username]">
               <ui:TypeInto.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="8d8a5b5a-4488-4405-b267-d652130fc191" InformativeScreenshot="cd937ab1a1989d85a0feb42435572607" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl tag='DIV' visibleinnertext='Username:' /&gt;&lt;webctrl tag='INPUT' isleaf='1' /&gt;">
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="8d8a5b5a-4488-4405-b267-d652130fc191" InformativeScreenshot="cd937ab1a1989d85a0feb42435572607" Selector="&lt;webctrl tag='DIV' visibleinnertext='Username:' /&gt;&lt;webctrl tag='INPUT' isleaf='1' /&gt;">
                   <ui:Target.TimeoutMS>
                     <InArgument x:TypeArguments="x:Int32" />
                   </ui:Target.TimeoutMS>
@@ -155,9 +155,9 @@
                 </ui:Target>
               </ui:TypeInto.Target>
             </ui:TypeInto>
-            <ui:TypeSecureText AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" DisplayName="Private: Type Secure Text - Password" sap:VirtualizedContainerService.HintSize="616,139" sap2010:WorkflowViewState.IdRef="TypeSecureText_2" SecureText="[in_password]">
+            <ui:TypeSecureText AlterIfDisabled="{x:Null}" ClickBeforeTyping="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" EmptyField="{x:Null}" SendWindowMessages="{x:Null}" Activate="True" DisplayName="Private: Type Secure Text - Password" sap:VirtualizedContainerService.HintSize="616,139" sap2010:WorkflowViewState.IdRef="TypeSecureText_2" SecureText="[in_password]" SimulateType="True">
               <ui:TypeSecureText.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="767b8f4a-81b5-42fc-9db1-04d2b4de387a" InformativeScreenshot="8f240ead0102370d7fcb9dee00128a91" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl tag='DIV' visibleinnertext='Password:' /&gt;&lt;webctrl tag='INPUT' isleaf='1' /&gt;">
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="767b8f4a-81b5-42fc-9db1-04d2b4de387a" InformativeScreenshot="8f240ead0102370d7fcb9dee00128a91" Selector="&lt;webctrl tag='DIV' visibleinnertext='Password:' /&gt;&lt;webctrl tag='INPUT' isleaf='1' /&gt;">
                   <ui:Target.TimeoutMS>
                     <InArgument x:TypeArguments="x:Int32" />
                   </ui:Target.TimeoutMS>
@@ -179,7 +179,7 @@
                 </ui:CursorPosition>
               </ui:Click.CursorPosition>
               <ui:Click.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="6affb7fd-e7bb-4bfe-b509-46d3699d9ceb" InformativeScreenshot="6c5807654982a98e12add82dc9d6bdfc" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl aaname='Log in' tag='BUTTON' /&gt;">
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="6affb7fd-e7bb-4bfe-b509-46d3699d9ceb" InformativeScreenshot="6c5807654982a98e12add82dc9d6bdfc" Selector="&lt;webctrl aaname='Log in' tag='BUTTON' /&gt;">
                   <ui:Target.TimeoutMS>
                     <InArgument x:TypeArguments="x:Int32" />
                   </ui:Target.TimeoutMS>
@@ -191,7 +191,7 @@
             </ui:Click>
             <ui:UiElementExists DisplayName="Element Exists - Welcome label" Exists="[loginPerformed]" sap:VirtualizedContainerService.HintSize="616,139" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
               <ui:UiElementExists.Target>
-                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="4290b66f-63ab-4fdc-a814-bdfdd1cab26e" InformativeScreenshot="5e2d6e9dec4a177fe29b46422c24a0d7" Selector="&lt;html app='chrome.exe' url='*demoblaze*' /&gt;&lt;webctrl tag='A' aaname='Welcome *' /&gt;" WaitForReady="COMPLETE">
+                <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="4290b66f-63ab-4fdc-a814-bdfdd1cab26e" InformativeScreenshot="5e2d6e9dec4a177fe29b46422c24a0d7" Selector="&lt;webctrl tag='A' aaname='Welcome *' /&gt;" WaitForReady="COMPLETE">
                   <ui:Target.TimeoutMS>
                     <InArgument x:TypeArguments="x:Int32" />
                   </ui:Target.TimeoutMS>
